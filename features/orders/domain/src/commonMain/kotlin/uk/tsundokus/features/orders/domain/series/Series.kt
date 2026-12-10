@@ -93,13 +93,13 @@ data class Series(
      * The volume field for [nextVolume], in the user's own format: the newest numbered order's
      * "Vol. 12" becomes "Vol. 13", a bare "12" becomes "13".
      */
-    val nextVolumeLabel: String?
-        get() {
-            val next = nextVolume ?: return null
-            val field = volumes.last().latestOrder.volume
-            val number = VolumeNumber.NUMBER.findAll(field).lastOrNull() ?: return next.toString()
-            return field.replaceRange(number.range, next.toString())
-        }
+    val nextVolumeLabel: String? get() = nextVolume?.let(::volumeLabel)
+
+    fun volumeLabel(number: Int): String {
+        val field = volumes.lastOrNull()?.latestOrder?.volume ?: return number.toString()
+        val match = VolumeNumber.NUMBER.findAll(field).lastOrNull() ?: return number.toString()
+        return field.replaceRange(match.range, number.toString())
+    }
 
     fun matchesQuery(query: String): Boolean =
         title.contains(query.trim(), ignoreCase = true) || orders.any { it.matchesQuery(query) }

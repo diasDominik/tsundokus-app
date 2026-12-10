@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Anulează</string>
     <string name="settings_reminders_blocked">Notificările Tsundoku sunt dezactivate.</string>
     <string name="settings_reminders_open_settings">Deschide setările</string>
+    <string name="settings_reminders_new_volumes">Volume noi anunțate</string>
+    <string name="settings_reminders_new_volumes_caption">Dimineața după ce o editură anunță unul din seriile tale</string>
+    <string name="settings_reminders_out_this_month">Apare luna aceasta</string>
+    <string name="settings_reminders_out_this_month_caption">Pe 1, pentru volumele anunțate pe care nu le-ai comandat</string>
 </resources>

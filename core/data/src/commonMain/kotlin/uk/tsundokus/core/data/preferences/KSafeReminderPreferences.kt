@@ -19,6 +19,9 @@ private data class StoredReminderSettings(
     val delayedDateReached: Boolean,
     val hour: Int,
     val minute: Int,
+    // Defaults, so settings stored before these existed still decode.
+    val newVolumes: Boolean = true,
+    val outThisMonth: Boolean = true,
 )
 
 @Single(binds = [ReminderPreferences::class])
@@ -47,7 +50,23 @@ class KSafeReminderPreferences(
 }
 
 private fun StoredReminderSettings.toSettings() =
-    ReminderSettings(enabled, overdue, delayedDateReached, hour, minute)
+    ReminderSettings(
+        enabled = enabled,
+        overdue = overdue,
+        delayedDateReached = delayedDateReached,
+        newVolumes = newVolumes,
+        outThisMonth = outThisMonth,
+        hour = hour,
+        minute = minute,
+    )
 
 private fun ReminderSettings.toStored() =
-    StoredReminderSettings(enabled, overdue, delayedDateReached, hour, minute)
+    StoredReminderSettings(
+        enabled = enabled,
+        overdue = overdue,
+        delayedDateReached = delayedDateReached,
+        hour = hour,
+        minute = minute,
+        newVolumes = newVolumes,
+        outThisMonth = outThisMonth,
+    )

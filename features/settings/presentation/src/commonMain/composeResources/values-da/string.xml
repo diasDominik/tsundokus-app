@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Annuller</string>
     <string name="settings_reminders_blocked">Notifikationer for Tsundoku er slået fra.</string>
     <string name="settings_reminders_open_settings">Åbn indstillinger</string>
+    <string name="settings_reminders_new_volumes">Nye bind annonceret</string>
+    <string name="settings_reminders_new_volumes_caption">Morgenen efter et forlag annoncerer et bind i dine serier</string>
+    <string name="settings_reminders_out_this_month">Udkommer denne måned</string>
+    <string name="settings_reminders_out_this_month_caption">Den 1., for annoncerede bind, du ikke har bestilt</string>
 </resources>

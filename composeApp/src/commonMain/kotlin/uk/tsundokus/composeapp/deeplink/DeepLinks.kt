@@ -8,6 +8,8 @@ import uk.tsundokus.features.authentication.presentation.navigation.EmailVerific
 import uk.tsundokus.features.authentication.presentation.navigation.ResetPassword
 import kotlinx.serialization.serializer
 import uk.tsundokus.features.orders.presentation.navigation.ORDER_LINK_PATH
+import uk.tsundokus.features.orders.presentation.navigation.SERIES_LINK_PATH
+import uk.tsundokus.features.orders.presentation.navigation.SeriesDetail
 import uk.tsundokus.features.orders.presentation.navigation.OrderDetail
 
 // Server-emitted link paths (see notification EmailService): {origin}{path}?token=<token>.
@@ -52,6 +54,10 @@ fun buildDeepLinkMatchers(devBaseUrl: String): List<UriDeepLinkMatcher<NavKey>> 
             UriDeepLinkMatcher(
                 uriPattern = DeepLinkUri("$scheme://$authority$ORDER_LINK_PATH/{orderId}"),
                 serializer = serializer<OrderDetail>(),
+            ),
+            UriDeepLinkMatcher(
+                uriPattern = DeepLinkUri("$scheme://$authority$SERIES_LINK_PATH/{seriesKey}"),
+                serializer = serializer<SeriesDetail>(),
             ),
         )
     }

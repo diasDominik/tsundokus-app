@@ -523,4 +523,16 @@ class AddEditOrderBookLookupTest {
             assertEquals(OrderStatus.RECEIVED, orders.saved?.status)
             assertEquals(todayIso(), orders.saved?.receivedDate)
         }
+
+    @Test
+    fun `an announced volume's ISBN is looked up on open but the order stays ordered`() =
+        runTest(dispatcher) {
+            val sut = viewModel(args = AddEditOrderArgs(prefill = OrderPrefill(title = "Mine", isbn = ISBN)))
+            advanceUntilIdle()
+
+            assertEquals(ISBN, sut.state.value.isbn)
+            assertEquals("Mine", sut.state.value.title)
+            assertEquals(ISBN, sut.state.value.coverIsbn)
+            assertEquals(OrderStatus.ORDERED, sut.state.value.status)
+        }
 }

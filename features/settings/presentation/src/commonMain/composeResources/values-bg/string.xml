@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Отказ</string>
     <string name="settings_reminders_blocked">Известията за Tsundoku са изключени.</string>
     <string name="settings_reminders_open_settings">Отваряне на настройките</string>
+    <string name="settings_reminders_new_volumes">Обявени нови томове</string>
+    <string name="settings_reminders_new_volumes_caption">Сутринта след като издател обяви том от поредиците ти</string>
+    <string name="settings_reminders_out_this_month">Излиза този месец</string>
+    <string name="settings_reminders_out_this_month_caption">На 1-во число, за обявени томове, които не си поръчал(а)</string>
 </resources>

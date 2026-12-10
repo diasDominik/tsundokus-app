@@ -380,4 +380,17 @@
         <item quantity="one">ο παλαιότερος %1$d ημέρα</item>
         <item quantity="other">ο παλαιότερος %1$d ημέρες</item>
     </plurals>
+    <string name="nav_coming_up">Προσεχώς</string>
+    <string name="series_detail_announced">Ανακοινωμένοι</string>
+    <string name="series_detail_announced_volume">Τόμος %1$d</string>
+    <string name="series_detail_announced_out">Κυκλοφορεί</string>
+    <string name="series_detail_announced_order">Παραγγελία</string>
+    <string name="coming_up_out">Κυκλοφορούν ήδη</string>
+    <string name="coming_up_empty_title">Τίποτα ανακοινωμένο ακόμα</string>
+    <string name="coming_up_empty_caption">Οι νέοι τόμοι των σειρών σου εμφανίζονται εδώ μόλις τους ανακοινώσει ένας εκδότης. Μόνο γερμανικές εκδόσεις.</string>
+    <string name="reminder_announced_title">%1$s, τόμος %2$d ανακοινώθηκε</string>
+    <string name="reminder_announced_body">Προγραμματισμένος για %1$s. Πάτησε για να δεις τη σειρά.</string>
+    <string name="reminder_announced_body_out">Κυκλοφορεί ήδη. Πάτησε για να δεις τη σειρά.</string>
+    <string name="reminder_out_title">%1$s, τόμος %2$d κυκλοφορεί αυτόν τον μήνα</string>
+    <string name="reminder_out_body">Δεν τον έχεις παραγγείλει ακόμα. Πάτησε για να δεις τη σειρά.</string>
 </resources>

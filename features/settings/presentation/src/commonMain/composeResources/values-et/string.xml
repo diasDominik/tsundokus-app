@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Tühista</string>
     <string name="settings_reminders_blocked">Tsundoku teavitused on välja lülitatud.</string>
     <string name="settings_reminders_open_settings">Ava seaded</string>
+    <string name="settings_reminders_new_volumes">Uued köited välja kuulutatud</string>
+    <string name="settings_reminders_new_volumes_caption">Hommikul pärast seda, kui kirjastus sinu sarja köite välja kuulutab</string>
+    <string name="settings_reminders_out_this_month">Ilmub sel kuul</string>
+    <string name="settings_reminders_out_this_month_caption">Kuu 1. päeval väljakuulutatud köidetest, mida sa pole tellinud</string>
 </resources>

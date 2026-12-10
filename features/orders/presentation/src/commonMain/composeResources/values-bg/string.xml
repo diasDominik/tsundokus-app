@@ -380,4 +380,17 @@
         <item quantity="one">най-старият от %1$d ден</item>
         <item quantity="other">най-старият от %1$d дни</item>
     </plurals>
+    <string name="nav_coming_up">Предстоящи</string>
+    <string name="series_detail_announced">Обявени</string>
+    <string name="series_detail_announced_volume">Том %1$d</string>
+    <string name="series_detail_announced_out">Излязъл</string>
+    <string name="series_detail_announced_order">Поръчай</string>
+    <string name="coming_up_out">Вече излезли</string>
+    <string name="coming_up_empty_title">Все още няма обявени</string>
+    <string name="coming_up_empty_caption">Новите томове от поредиците ти се появяват тук, щом издател ги обяви. Само немски издания.</string>
+    <string name="reminder_announced_title">%1$s, том %2$d е обявен</string>
+    <string name="reminder_announced_body">Планиран за %1$s. Докосни, за да видиш поредицата.</string>
+    <string name="reminder_announced_body_out">Вече е излязъл. Докосни, за да видиш поредицата.</string>
+    <string name="reminder_out_title">%1$s, том %2$d излиза този месец</string>
+    <string name="reminder_out_body">Още не си го поръчал(а). Докосни, за да видиш поредицата.</string>
 </resources>

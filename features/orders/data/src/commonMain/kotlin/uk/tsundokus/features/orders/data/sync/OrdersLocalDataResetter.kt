@@ -17,6 +17,7 @@ class OrdersLocalDataResetter(
         // leftover outbox op would otherwise replay under whoever signs in next.
         database.orderDao.clear()
         database.pendingOrderOpDao.clear()
+        database.announcementDao.clear()
         syncCursorStore.clear()
         lastServerContactStore.clear()
     }

@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Odustani</string>
     <string name="settings_reminders_blocked">Obavijesti za Tsundoku su isključene.</string>
     <string name="settings_reminders_open_settings">Otvori postavke</string>
+    <string name="settings_reminders_new_volumes">Najavljeni novi svesci</string>
+    <string name="settings_reminders_new_volumes_caption">Ujutro nakon što izdavač najavi svezak tvog serijala</string>
+    <string name="settings_reminders_out_this_month">Izlazi ovaj mjesec</string>
+    <string name="settings_reminders_out_this_month_caption">1. u mjesecu, za najavljene sveske koje nisi naručio/la</string>
 </resources>

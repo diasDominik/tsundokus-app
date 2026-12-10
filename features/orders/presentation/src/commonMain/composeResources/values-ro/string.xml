@@ -402,4 +402,17 @@
         <item quantity="few">cel mai vechi de %1$d zile</item>
         <item quantity="other">cel mai vechi de %1$d de zile</item>
     </plurals>
+    <string name="nav_coming_up">În curând</string>
+    <string name="series_detail_announced">Anunțate</string>
+    <string name="series_detail_announced_volume">Vol. %1$d</string>
+    <string name="series_detail_announced_out">Apărut</string>
+    <string name="series_detail_announced_order">Comandă</string>
+    <string name="coming_up_out">Deja apărute</string>
+    <string name="coming_up_empty_title">Nimic anunțat încă</string>
+    <string name="coming_up_empty_caption">Volumele noi ale seriilor tale apar aici imediat ce o editură le anunță. Doar ediții germane.</string>
+    <string name="reminder_announced_title">%1$s vol. %2$d anunțat</string>
+    <string name="reminder_announced_body">Programat pentru %1$s. Atinge pentru a vedea seria.</string>
+    <string name="reminder_announced_body_out">A apărut deja. Atinge pentru a vedea seria.</string>
+    <string name="reminder_out_title">%1$s vol. %2$d apare luna aceasta</string>
+    <string name="reminder_out_body">Încă nu l-ai comandat. Atinge pentru a vedea seria.</string>
 </resources>

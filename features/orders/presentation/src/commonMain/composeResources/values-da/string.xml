@@ -380,4 +380,17 @@
         <item quantity="one">ældste %1$d dag</item>
         <item quantity="other">ældste %1$d dage</item>
     </plurals>
+    <string name="nav_coming_up">Snart</string>
+    <string name="series_detail_announced">Annonceret</string>
+    <string name="series_detail_announced_volume">Bd. %1$d</string>
+    <string name="series_detail_announced_out">Udkommet</string>
+    <string name="series_detail_announced_order">Bestil</string>
+    <string name="coming_up_out">Allerede udkommet</string>
+    <string name="coming_up_empty_title">Intet annonceret endnu</string>
+    <string name="coming_up_empty_caption">Nye bind i dine serier vises her, så snart et forlag annoncerer dem. Kun tyske udgaver.</string>
+    <string name="reminder_announced_title">%1$s bd. %2$d annonceret</string>
+    <string name="reminder_announced_body">Planlagt til %1$s. Tryk for at se serien.</string>
+    <string name="reminder_announced_body_out">Allerede udkommet. Tryk for at se serien.</string>
+    <string name="reminder_out_title">%1$s bd. %2$d udkommer i denne måned</string>
+    <string name="reminder_out_body">Du har ikke bestilt det endnu. Tryk for at se serien.</string>
 </resources>

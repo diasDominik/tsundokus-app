@@ -4,6 +4,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -16,6 +17,9 @@ import uk.tsundokus.core.domain.preferences.ReminderSettings
 import uk.tsundokus.core.domain.util.DataError
 import uk.tsundokus.core.domain.util.EmptyResult
 import uk.tsundokus.core.domain.util.Result
+import uk.tsundokus.features.orders.domain.announcements.AnnouncedVolume
+import uk.tsundokus.features.orders.domain.announcements.AnnouncementRepository
+import uk.tsundokus.features.orders.domain.announcements.SeriesQuery
 import uk.tsundokus.features.orders.domain.models.Order
 import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
@@ -115,6 +119,15 @@ private val SIGNED_IN =
             ),
     )
 
+private object NoAnnouncements : AnnouncementRepository {
+    override fun announcements(): Flow<List<AnnouncedVolume>> = flowOf(emptyList())
+
+    override suspend fun refresh(
+        series: List<SeriesQuery>,
+        notifyOn: String,
+    ): Result<Boolean, DataError.Remote> = Result.Success(false)
+}
+
 /** Plain words, so the test doesn't wait on string resources loading from disk. */
 private val plainTexts =
     ReminderTexts { planned ->
@@ -140,6 +153,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             val (reminders, hour, minute) = scheduler.calls.last()
@@ -160,6 +174,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             // A new read state is a real change to the orders, but not to any reminder.
@@ -180,6 +195,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             settings.update(ReminderSettings(enabled = false))
@@ -204,6 +220,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             settings.update(ReminderSettings(enabled = false))
@@ -226,6 +243,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             assertEquals(1, scheduler.calls.size)
@@ -249,6 +267,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
             assertEquals(
                 listOf("delayed-2", "overdue-2"),
@@ -289,6 +308,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             settings.update(ReminderSettings(enabled = true, overdue = false, delayedDateReached = false))
@@ -313,6 +333,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             settings.update(ReminderSettings(enabled = true, hour = 20, minute = 15))
@@ -334,6 +355,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             orders.orders.value = listOf(shipped.copy(status = OrderStatus.RECEIVED), delayed)
@@ -359,6 +381,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             session.set(null)
@@ -385,6 +408,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             session.set(null)
@@ -408,6 +432,7 @@ class ReminderSyncTest {
                 scheduler,
                 plainTexts,
                 backgroundScope,
+                NoAnnouncements,
             ).start()
 
             assertEquals(

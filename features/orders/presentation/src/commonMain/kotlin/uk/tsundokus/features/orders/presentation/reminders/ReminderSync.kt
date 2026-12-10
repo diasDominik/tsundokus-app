@@ -12,6 +12,7 @@ import org.koin.core.annotation.Single
 import uk.tsundokus.core.data.di.APPLICATION_SCOPE
 import uk.tsundokus.core.domain.auth.SessionStorage
 import uk.tsundokus.core.domain.preferences.ReminderPreferences
+import uk.tsundokus.features.orders.domain.announcements.AnnouncementRepository
 import uk.tsundokus.features.orders.domain.dates.todayIso
 import uk.tsundokus.features.orders.domain.order.OrderRepository
 
@@ -28,6 +29,7 @@ class ReminderSync(
     private val scheduler: ReminderScheduler,
     private val texts: ReminderTexts,
     @Named(APPLICATION_SCOPE) private val appScope: CoroutineScope,
+    private val announcementRepository: AnnouncementRepository,
 ) {
     private data class Schedule(
         val reminders: List<PlannedReminder>,
@@ -46,8 +48,10 @@ class ReminderSync(
                     orderRepository.getOrders(),
                     reminderPreferences.settings(),
                     sessionStorage.authState.map { it != null },
-                ) { orders, settings, signedIn ->
-                    val planned = if (signedIn) plannedReminders(orders, settings, todayIso()) else emptyList()
+                    announcementRepository.announcements(),
+                ) { orders, settings, signedIn, announced ->
+                    val planned =
+                        if (signedIn) plannedReminders(orders, settings, todayIso(), announced) else emptyList()
                     Schedule(planned, settings.hour, settings.minute)
                 }
                     // A sync that changes nothing a reminder depends on schedules nothing.

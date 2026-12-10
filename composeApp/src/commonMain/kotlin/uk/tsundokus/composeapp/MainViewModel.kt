@@ -10,6 +10,7 @@ import uk.tsundokus.core.domain.preferences.CurrencySync
 import uk.tsundokus.core.domain.preferences.ThemeMode
 import uk.tsundokus.core.domain.sync.LocalDataResetter
 import uk.tsundokus.features.orders.data.sync.OrderRealtimeSync
+import uk.tsundokus.features.orders.presentation.announcements.AnnouncementSync
 import uk.tsundokus.features.orders.presentation.reminders.ReminderSync
 import uk.tsundokus.features.orders.presentation.widgets.WidgetSync
 import kotlinx.coroutines.flow.SharingStarted
@@ -32,6 +33,7 @@ class MainViewModel(
     appPreferencesRepository: AppPreferencesRepository,
     orderRealtimeSync: OrderRealtimeSync,
     reminderSync: ReminderSync,
+    announcementSync: AnnouncementSync,
     widgetSync: WidgetSync,
     currencySync: CurrencySync,
 ) : ViewModel() {
@@ -43,6 +45,7 @@ class MainViewModel(
         orderRealtimeSync.start()
         // Keeps the scheduled reminders in step with the orders and the reminder settings.
         reminderSync.start()
+        announcementSync.start()
         // Keeps the home-screen widgets in step with the orders, and clears them on sign-out.
         widgetSync.start()
     }

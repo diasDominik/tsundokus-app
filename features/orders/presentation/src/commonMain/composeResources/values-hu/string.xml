@@ -380,4 +380,17 @@
         <item quantity="one">a legrégebbi %1$d napja</item>
         <item quantity="other">a legrégebbi %1$d napja</item>
     </plurals>
+    <string name="nav_coming_up">Hamarosan</string>
+    <string name="series_detail_announced">Bejelentve</string>
+    <string name="series_detail_announced_volume">%1$d. kötet</string>
+    <string name="series_detail_announced_out">Megjelent</string>
+    <string name="series_detail_announced_order">Rendelés</string>
+    <string name="coming_up_out">Már megjelent</string>
+    <string name="coming_up_empty_title">Még nincs bejelentés</string>
+    <string name="coming_up_empty_caption">Sorozataid új kötetei itt jelennek meg, amint egy kiadó bejelenti őket. Csak német kiadások.</string>
+    <string name="reminder_announced_title">%1$s %2$d. kötete bejelentve</string>
+    <string name="reminder_announced_body">Tervezett megjelenés: %1$s. Koppints a sorozathoz.</string>
+    <string name="reminder_announced_body_out">Már megjelent. Koppints a sorozathoz.</string>
+    <string name="reminder_out_title">%1$s %2$d. kötete ebben a hónapban jelenik meg</string>
+    <string name="reminder_out_body">Még nem rendelted meg. Koppints a sorozathoz.</string>
 </resources>

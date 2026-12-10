@@ -380,4 +380,17 @@
         <item quantity="one">oudste %1$d dag</item>
         <item quantity="other">oudste %1$d dagen</item>
     </plurals>
+    <string name="nav_coming_up">Binnenkort</string>
+    <string name="series_detail_announced">Aangekondigd</string>
+    <string name="series_detail_announced_volume">Deel %1$d</string>
+    <string name="series_detail_announced_out">Verschenen</string>
+    <string name="series_detail_announced_order">Bestellen</string>
+    <string name="coming_up_out">Al verschenen</string>
+    <string name="coming_up_empty_title">Nog niets aangekondigd</string>
+    <string name="coming_up_empty_caption">Nieuwe delen van je series verschijnen hier zodra een uitgever ze aankondigt. Alleen Duitse edities.</string>
+    <string name="reminder_announced_title">%1$s deel %2$d aangekondigd</string>
+    <string name="reminder_announced_body">Gepland voor %1$s. Tik om de serie te zien.</string>
+    <string name="reminder_announced_body_out">Al verschenen. Tik om de serie te zien.</string>
+    <string name="reminder_out_title">%1$s deel %2$d verschijnt deze maand</string>
+    <string name="reminder_out_body">Je hebt het nog niet besteld. Tik om de serie te zien.</string>
 </resources>

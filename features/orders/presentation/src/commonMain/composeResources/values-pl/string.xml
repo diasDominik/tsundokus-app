@@ -424,4 +424,17 @@
         <item quantity="many">najstarszy od %1$d dni</item>
         <item quantity="other">najstarszy od %1$d dnia</item>
     </plurals>
+    <string name="nav_coming_up">Wkrótce</string>
+    <string name="series_detail_announced">Zapowiedziane</string>
+    <string name="series_detail_announced_volume">Tom %1$d</string>
+    <string name="series_detail_announced_out">Już wydany</string>
+    <string name="series_detail_announced_order">Zamów</string>
+    <string name="coming_up_out">Już wydane</string>
+    <string name="coming_up_empty_title">Na razie brak zapowiedzi</string>
+    <string name="coming_up_empty_caption">Nowe tomy twoich serii pojawią się tutaj, gdy wydawca je zapowie. Tylko wydania niemieckie.</string>
+    <string name="reminder_announced_title">%1$s tom %2$d zapowiedziany</string>
+    <string name="reminder_announced_body">Planowany na %1$s. Dotknij, aby zobaczyć serię.</string>
+    <string name="reminder_announced_body_out">Już wydany. Dotknij, aby zobaczyć serię.</string>
+    <string name="reminder_out_title">%1$s tom %2$d ukazuje się w tym miesiącu</string>
+    <string name="reminder_out_body">Jeszcze go nie zamówiono. Dotknij, aby zobaczyć serię.</string>
 </resources>

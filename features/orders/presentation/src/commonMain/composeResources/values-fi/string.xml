@@ -380,4 +380,17 @@
         <item quantity="one">vanhin %1$d pv</item>
         <item quantity="other">vanhin %1$d pv</item>
     </plurals>
+    <string name="nav_coming_up">Tulossa</string>
+    <string name="series_detail_announced">Ilmoitetut</string>
+    <string name="series_detail_announced_volume">Osa %1$d</string>
+    <string name="series_detail_announced_out">Ilmestynyt</string>
+    <string name="series_detail_announced_order">Tilaa</string>
+    <string name="coming_up_out">Jo ilmestyneet</string>
+    <string name="coming_up_empty_title">Ei vielä ilmoituksia</string>
+    <string name="coming_up_empty_caption">Sarjojesi uudet osat näkyvät täällä, kun kustantaja ilmoittaa niistä. Vain saksankieliset painokset.</string>
+    <string name="reminder_announced_title">%1$s osa %2$d ilmoitettu</string>
+    <string name="reminder_announced_body">Suunniteltu: %1$s. Napauta nähdäksesi sarjan.</string>
+    <string name="reminder_announced_body_out">Jo ilmestynyt. Napauta nähdäksesi sarjan.</string>
+    <string name="reminder_out_title">%1$s osa %2$d ilmestyy tässä kuussa</string>
+    <string name="reminder_out_body">Et ole vielä tilannut sitä. Napauta nähdäksesi sarjan.</string>
 </resources>

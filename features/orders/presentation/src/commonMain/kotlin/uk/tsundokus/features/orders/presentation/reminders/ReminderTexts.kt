@@ -3,13 +3,20 @@ package uk.tsundokus.features.orders.presentation.reminders
 import org.jetbrains.compose.resources.getString
 import org.koin.core.annotation.Single
 import tsundokuapp.features.orders.presentation.generated.resources.Res
+import tsundokuapp.features.orders.presentation.generated.resources.reminder_announced_body
+import tsundokuapp.features.orders.presentation.generated.resources.reminder_announced_body_out
+import tsundokuapp.features.orders.presentation.generated.resources.reminder_announced_title
 import tsundokuapp.features.orders.presentation.generated.resources.reminder_delayed_body
 import tsundokuapp.features.orders.presentation.generated.resources.reminder_delayed_title
+import tsundokuapp.features.orders.presentation.generated.resources.reminder_out_body
+import tsundokuapp.features.orders.presentation.generated.resources.reminder_out_title
 import tsundokuapp.features.orders.presentation.generated.resources.reminder_overdue_body
 import tsundokuapp.features.orders.presentation.generated.resources.reminder_overdue_body_estimated
 import tsundokuapp.features.orders.presentation.generated.resources.reminder_overdue_title
 import uk.tsundokus.features.orders.presentation.components.fmtDate
+import uk.tsundokus.features.orders.presentation.components.fmtMonth
 import uk.tsundokus.features.orders.presentation.navigation.orderDeepLink
+import uk.tsundokus.features.orders.presentation.navigation.seriesDeepLink
 
 /** Puts a planned reminder into words, in the device's language. */
 fun interface ReminderTexts {
@@ -29,10 +36,15 @@ class ResourceReminderTexts : ReminderTexts {
                     }
 
                     ReminderKind.DELAYED_DATE_REACHED -> {
-                        getString(
-                            Res.string.reminder_delayed_title,
-                            planned.orderLabel,
-                        )
+                        getString(Res.string.reminder_delayed_title, planned.orderLabel)
+                    }
+
+                    ReminderKind.NEW_VOLUME_ANNOUNCED -> {
+                        getString(Res.string.reminder_announced_title, planned.orderLabel, planned.volumeNumber)
+                    }
+
+                    ReminderKind.OUT_THIS_MONTH -> {
+                        getString(Res.string.reminder_out_title, planned.orderLabel, planned.volumeNumber)
                     }
                 },
             body =
@@ -51,7 +63,27 @@ class ResourceReminderTexts : ReminderTexts {
                     ReminderKind.DELAYED_DATE_REACHED -> {
                         getString(Res.string.reminder_delayed_body)
                     }
+
+                    ReminderKind.NEW_VOLUME_ANNOUNCED -> {
+                        fmtMonth(planned.releaseMonth)?.let { getString(Res.string.reminder_announced_body, it) }
+                            ?: getString(Res.string.reminder_announced_body_out)
+                    }
+
+                    ReminderKind.OUT_THIS_MONTH -> {
+                        getString(Res.string.reminder_out_body)
+                    }
                 },
-            deepLink = orderDeepLink(planned.orderId),
+            deepLink =
+                when (planned.kind) {
+                    ReminderKind.NEW_VOLUME_ANNOUNCED, ReminderKind.OUT_THIS_MONTH -> {
+                        seriesDeepLink(
+                            planned.seriesKey,
+                        )
+                    }
+
+                    else -> {
+                        orderDeepLink(planned.orderId)
+                    }
+                },
         )
 }

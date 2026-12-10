@@ -12,6 +12,8 @@ data class ReminderSettings(
     val overdue: Boolean = true,
     /** The morning a delayed order's new date comes round. */
     val delayedDateReached: Boolean = true,
+    val newVolumes: Boolean = true,
+    val outThisMonth: Boolean = true,
     val hour: Int = 9,
     val minute: Int = 0,
 )

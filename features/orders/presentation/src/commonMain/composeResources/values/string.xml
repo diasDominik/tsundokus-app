@@ -442,4 +442,17 @@
         <item quantity="one">oldest %1$d day</item>
         <item quantity="other">oldest %1$d days</item>
     </plurals>
+    <string name="nav_coming_up">Coming up</string>
+    <string name="series_detail_announced">Announced</string>
+    <string name="series_detail_announced_volume">Vol. %1$d</string>
+    <string name="series_detail_announced_out">Out now</string>
+    <string name="series_detail_announced_order">Order</string>
+    <string name="coming_up_out">Already out</string>
+    <string name="coming_up_empty_title">Nothing announced yet</string>
+    <string name="coming_up_empty_caption">New volumes of your series show up here once a publisher announces them. German editions only.</string>
+    <string name="reminder_announced_title">%1$s vol. %2$d announced</string>
+    <string name="reminder_announced_body">Planned for %1$s. Tap to see the series.</string>
+    <string name="reminder_announced_body_out">It's out already. Tap to see the series.</string>
+    <string name="reminder_out_title">%1$s vol. %2$d comes out this month</string>
+    <string name="reminder_out_body">You haven't ordered it yet. Tap to see the series.</string>
 </resources>

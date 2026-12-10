@@ -402,4 +402,17 @@
         <item quantity="few">seniausias %1$d d.</item>
         <item quantity="other">seniausias %1$d d.</item>
     </plurals>
+    <string name="nav_coming_up">Netrukus</string>
+    <string name="series_detail_announced">Paskelbti</string>
+    <string name="series_detail_announced_volume">%1$d tomas</string>
+    <string name="series_detail_announced_out">Išleistas</string>
+    <string name="series_detail_announced_order">Užsakyti</string>
+    <string name="coming_up_out">Jau išleisti</string>
+    <string name="coming_up_empty_title">Kol kas nieko nepaskelbta</string>
+    <string name="coming_up_empty_caption">Naujos jūsų serijų knygos atsiras čia, kai leidėjas jas paskelbs. Tik vokiški leidimai.</string>
+    <string name="reminder_announced_title">%1$s %2$d tomas paskelbtas</string>
+    <string name="reminder_announced_body">Planuojamas %1$s. Bakstelėkite, kad pamatytumėte seriją.</string>
+    <string name="reminder_announced_body_out">Jau išleistas. Bakstelėkite, kad pamatytumėte seriją.</string>
+    <string name="reminder_out_title">%1$s %2$d tomas išeina šį mėnesį</string>
+    <string name="reminder_out_body">Dar jo neužsakėte. Bakstelėkite, kad pamatytumėte seriją.</string>
 </resources>

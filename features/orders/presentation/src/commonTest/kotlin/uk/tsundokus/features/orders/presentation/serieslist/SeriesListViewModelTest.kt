@@ -14,6 +14,7 @@ import uk.tsundokus.core.domain.preferences.AppCurrency
 import uk.tsundokus.core.domain.util.DataError
 import uk.tsundokus.core.domain.util.EmptyResult
 import uk.tsundokus.core.domain.util.Result
+import uk.tsundokus.features.orders.domain.announcements.AnnouncedVolume
 import uk.tsundokus.features.orders.domain.models.Order
 import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
@@ -21,6 +22,7 @@ import uk.tsundokus.features.orders.domain.models.SortDirection
 import uk.tsundokus.features.orders.domain.order.OrderRepository
 import uk.tsundokus.features.orders.domain.series.toSeries
 import uk.tsundokus.features.orders.presentation.addeditorder.OrderPrefill
+import uk.tsundokus.features.orders.presentation.seriesdetail.announcedOrderPrefill
 import uk.tsundokus.features.orders.presentation.seriesdetail.nextOrderPrefill
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
@@ -192,6 +194,42 @@ class SeriesListViewModelTest {
                 price = "700",
             ),
             series.nextOrderPrefill(),
+        )
+    }
+
+    @Test
+    fun `ordering an announced volume takes its ISBN and list price`() {
+        val latest =
+            order("One Piece", 113, createdAt = 5).copy(
+                publisher = "Carlsen",
+                store = "Hugendubel",
+                price = 7.0,
+                currency = AppCurrency.EUR,
+            )
+        val series = listOf(latest).toSeries().single()
+        val volume =
+            AnnouncedVolume(
+                seriesKey = "onepiece",
+                number = 115,
+                title = "One Piece 115",
+                isbn = "9783551810250",
+                publisher = "Carlsen Manga",
+                releaseMonth = "2027-06",
+                price = 8.5,
+                currency = AppCurrency.EUR,
+            )
+
+        assertEquals(
+            OrderPrefill(
+                title = "One Piece",
+                publisher = "Carlsen",
+                store = "Hugendubel",
+                volume = "Vol. 115",
+                currencyCode = "EUR",
+                price = "8.50",
+                isbn = "9783551810250",
+            ),
+            series.announcedOrderPrefill(volume),
         )
     }
 }
