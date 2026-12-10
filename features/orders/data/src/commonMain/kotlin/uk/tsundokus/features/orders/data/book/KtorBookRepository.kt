@@ -6,6 +6,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.koin.core.annotation.Single
 import uk.tsundokus.core.data.networking.get
+import uk.tsundokus.core.domain.preferences.AppCurrency
 import uk.tsundokus.core.domain.util.DataError
 import uk.tsundokus.core.domain.util.Result
 import uk.tsundokus.features.orders.domain.book.BookInfo
@@ -61,8 +62,9 @@ class KtorBookRepository(
     }
 }
 
-private fun BookDto.toDomain(): BookInfo =
-    BookInfo(
+private fun BookDto.toDomain(): BookInfo {
+    val listPrice = price?.toDoubleOrNull()?.takeIf { it > 0 && !currency.isNullOrBlank() }
+    return BookInfo(
         isbn = isbn,
         title = title,
         author = author,
@@ -70,4 +72,7 @@ private fun BookDto.toDomain(): BookInfo =
         volume = volume,
         releaseDate = releaseDate,
         hasCover = hasCover,
+        price = listPrice,
+        currency = listPrice?.let { AppCurrency.fromCode(currency) },
     )
+}
