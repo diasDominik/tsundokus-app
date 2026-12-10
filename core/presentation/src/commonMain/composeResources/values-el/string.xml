@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="error_disk_full">Ωχ, ο αποθηκευτικός χώρος είναι γεμάτος!</string>
+    <string name="error_disk_full">Ο αποθηκευτικός χώρος είναι γεμάτος</string>
     <string name="error_not_found">Το στοιχείο που ζητήσατε δεν βρέθηκε</string>
     <string name="error_unknown">Παρουσιάστηκε άγνωστο σφάλμα</string>
     <string name="error_bad_request">Μη έγκυρο αίτημα</string>
@@ -11,7 +11,7 @@
     <string name="error_too_many_requests">Πάρα πολλά αιτήματα. Περιμένετε λίγο και δοκιμάστε ξανά.</string>
     <string name="error_no_internet">Δεν υπάρχει σύνδεση. Ελέγξτε τη σύνδεσή σας στο διαδίκτυο.</string>
     <string name="error_payload_too_large">Το συνημμένο αρχείο είναι πολύ μεγάλο</string>
-    <string name="error_server">Ωχ, παρουσιάστηκε σφάλμα στον διακομιστή</string>
+    <string name="error_server">Παρουσιάστηκε σφάλμα στον διακομιστή</string>
     <string name="error_service_unavailable">Η υπηρεσία δεν είναι διαθέσιμη, δοκιμάστε αργότερα</string>
     <string name="error_serialization">Δεν ήταν δυνατή η ανάγνωση των δεδομένων</string>
     <string name="error_message_send_failed">Η αποστολή του μηνύματος απέτυχε</string>

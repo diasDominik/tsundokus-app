@@ -224,7 +224,7 @@ private fun ArrivalLineView(
             style =
                 TextStyle(
                     fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     color = GlanceTheme.colors.onSurface,
                 ),
             maxLines = 1,

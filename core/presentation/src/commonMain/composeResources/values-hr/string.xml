@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="error_disk_full">Ups, pohrana je puna!</string>
+    <string name="error_disk_full">Pohrana je puna</string>
     <string name="error_not_found">Traženi sadržaj nije pronađen</string>
     <string name="error_unknown">Došlo je do nepoznate pogreške</string>
     <string name="error_bad_request">Neispravan zahtjev</string>
@@ -11,7 +11,7 @@
     <string name="error_too_many_requests">Previše zahtjeva. Pričekajte trenutak i pokušajte ponovno.</string>
     <string name="error_no_internet">Povezivanje nije uspjelo. Provjerite internetsku vezu.</string>
     <string name="error_payload_too_large">Priložena datoteka je prevelika</string>
-    <string name="error_server">Ups, došlo je do pogreške na poslužitelju</string>
+    <string name="error_server">Došlo je do pogreške na poslužitelju</string>
     <string name="error_service_unavailable">Usluga nije dostupna, pokušajte kasnije</string>
     <string name="error_serialization">Podaci se ne mogu pročitati</string>
     <string name="error_message_send_failed">Slanje poruke nije uspjelo</string>

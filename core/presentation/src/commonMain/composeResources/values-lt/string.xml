@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="error_disk_full">Oi, saugykla pilna!</string>
+    <string name="error_disk_full">Saugykla pilna</string>
     <string name="error_not_found">To, ko ieškojote, rasti nepavyko</string>
     <string name="error_unknown">Įvyko nežinoma klaida</string>
     <string name="error_bad_request">Netinkama užklausa</string>
@@ -11,7 +11,7 @@
     <string name="error_too_many_requests">Per daug užklausų. Šiek tiek palaukite ir bandykite dar kartą.</string>
     <string name="error_no_internet">Nėra ryšio. Patikrinkite interneto ryšį.</string>
     <string name="error_payload_too_large">Pridėtas failas per didelis</string>
-    <string name="error_server">Oi, serveryje įvyko klaida</string>
+    <string name="error_server">Serveryje įvyko klaida</string>
     <string name="error_service_unavailable">Paslauga nepasiekiama, bandykite vėliau</string>
     <string name="error_serialization">Nepavyko nuskaityti duomenų</string>
     <string name="error_message_send_failed">Nepavyko išsiųsti pranešimo</string>

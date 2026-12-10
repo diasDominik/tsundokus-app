@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Tere tulemast tagasi</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Jätka sealt, kus pooleli jäi – iga tellimus, iga köide.</string>
     <string name="login">Logi sisse</string>
     <string name="login_forgot_password">Unustasid?</string>

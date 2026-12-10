@@ -130,11 +130,5 @@ val Typography =
             ),
     )
 
-val Typography.headlineLargeBold: TextStyle
-    get() = this.headlineLarge.copy(fontWeight = FontWeight.Bold)
-
-val Typography.titleLargeSemiBold: TextStyle
-    get() = this.titleLarge.copy(fontWeight = FontWeight.SemiBold)
-
 val Typography.headlineMediumSemiBold: TextStyle
     get() = this.headlineMedium.copy(fontWeight = FontWeight.SemiBold)

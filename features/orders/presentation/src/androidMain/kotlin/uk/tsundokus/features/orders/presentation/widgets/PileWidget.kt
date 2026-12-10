@@ -176,7 +176,7 @@ internal fun PileContent(
                 style =
                     TextStyle(
                         fontSize = 30.sp,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
                         color = GlanceTheme.colors.onSurface,
                     ),
                 modifier = GlanceModifier.semantics { testTag = "count" },
@@ -246,7 +246,7 @@ private fun PileWithArt(
                     style =
                         TextStyle(
                             fontSize = 30.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = FontWeight.Medium,
                             color = GlanceTheme.colors.onSurface,
                         ),
                     modifier = GlanceModifier.semantics { testTag = "count" },

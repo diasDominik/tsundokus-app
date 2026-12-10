@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Hola de nuevo</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Sigue donde lo dejaste: cada pedido, cada tomo.</string>
     <string name="login">Iniciar sesión</string>
     <string name="login_forgot_password">¿La has olvidado?</string>

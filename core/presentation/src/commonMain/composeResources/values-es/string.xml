@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="error_disk_full">¡Vaya, tu almacenamiento está lleno!</string>
+    <string name="error_disk_full">Tu almacenamiento está lleno</string>
     <string name="error_not_found">No se ha encontrado lo que buscabas</string>
     <string name="error_unknown">Se ha producido un error desconocido</string>
     <string name="error_bad_request">Solicitud no válida</string>
@@ -11,7 +11,7 @@
     <string name="error_too_many_requests">Demasiadas solicitudes. Espera un momento y vuelve a intentarlo.</string>
     <string name="error_no_internet">No hay conexión. Comprueba tu conexión a internet.</string>
     <string name="error_payload_too_large">El archivo adjunto es demasiado grande</string>
-    <string name="error_server">Vaya, se ha producido un error en el servidor</string>
+    <string name="error_server">Se ha producido un error en el servidor</string>
     <string name="error_service_unavailable">Servicio no disponible. Inténtalo más tarde.</string>
     <string name="error_serialization">No se han podido leer los datos</string>
     <string name="error_message_send_failed">No se ha podido enviar el mensaje</string>

@@ -70,7 +70,7 @@ fun CurrencyField(
         modifier = modifier.fillMaxWidth().semantics { contentDescription = description },
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             CurrencyLine(currency = currency, modifier = Modifier.weight(1f))
@@ -234,7 +234,7 @@ private fun CurrencyLine(
                 maxLines = 1,
             )
         }
-        Text(text = currency.code, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text(text = currency.code, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
         Text(
             text = currency.displayName,
             style = MaterialTheme.typography.bodyMedium,

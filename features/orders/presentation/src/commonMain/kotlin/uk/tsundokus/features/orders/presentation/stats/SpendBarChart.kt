@@ -69,7 +69,7 @@ internal fun SpendBarChart(
                     amountLabel(buckets[selected].amount, currency),
                 ),
             style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Medium,
             color = MaterialTheme.colorScheme.primary,
         )
         VerticalSpacer(8.dp)

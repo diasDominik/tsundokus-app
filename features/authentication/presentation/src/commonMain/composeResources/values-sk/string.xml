@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Vitajte späť</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Pokračujte tam, kde ste prestali – každá objednávka, každý zväzok.</string>
     <string name="login">Prihlásiť sa</string>
     <string name="login_forgot_password">Zabudli ste?</string>

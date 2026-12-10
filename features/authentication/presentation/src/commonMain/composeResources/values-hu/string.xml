@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Üdv újra</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Folytasd ott, ahol abbahagytad – minden rendelés, minden kötet.</string>
     <string name="login">Bejelentkezés</string>
     <string name="login_forgot_password">Elfelejtetted?</string>

@@ -197,7 +197,7 @@ private fun SectionTitle(text: String) {
         text = text,
         style = MaterialTheme.typography.labelLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Medium,
     )
 }
 
@@ -269,7 +269,7 @@ private fun VolumeLegend(
 }
 
 private val LEGEND_SWATCH = 12.dp
-private val LEGEND_SHAPE = RoundedCornerShape(3.dp)
+private val LEGEND_SHAPE = RoundedCornerShape(4.dp)
 
 @Composable
 private fun LegendEntry(
@@ -346,7 +346,7 @@ private fun VolumeTile(
         Text(
             text = volume.number.toString(),
             style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
+            fontWeight = FontWeight.Medium,
             color = if (received) readState.onContainerColor() else status.accentColor(),
         )
     }

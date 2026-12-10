@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Καλώς ήρθατε ξανά</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Συνεχίστε από εκεί που σταματήσατε – κάθε παραγγελία, κάθε τόμος.</string>
     <string name="login">Σύνδεση</string>
     <string name="login_forgot_password">Το ξεχάσατε;</string>

@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButton
@@ -68,6 +70,8 @@ import tsundokuapp.features.settings.presentation.generated.resources.settings_s
 import tsundokuapp.features.settings.presentation.generated.resources.settings_theme_dark
 import tsundokuapp.features.settings.presentation.generated.resources.settings_theme_light
 import tsundokuapp.features.settings.presentation.generated.resources.settings_theme_system
+import uk.tsundokus.core.designsystem.buttons.TsundokuButton
+import uk.tsundokus.core.designsystem.buttons.TsundokuButtonStyle
 import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.spacer.HorizontalSpacer
@@ -154,7 +158,6 @@ internal fun SettingsScreen(
                     .widthIn(max = 600.dp)
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
                 text = stringResource(Res.string.nav_settings),
@@ -162,81 +165,111 @@ internal fun SettingsScreen(
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(top = 12.dp),
             )
+            VerticalSpacer(16.dp)
             AccountHeaderCard(
                 name = state.accountName,
                 email = state.accountEmail,
                 onEdit = onEditProfile,
             )
 
-            SectionLabel(stringResource(Res.string.settings_section_account))
-            SettingsRow(
-                icon = TsundokuIcons.Email,
-                title = stringResource(Res.string.settings_change_email),
-                subtitle =
-                    state.accountEmail.ifBlank { stringResource(Res.string.settings_change_email_caption) },
-                onClick = onChangeEmail,
-            )
-            SettingsRow(
-                icon = TsundokuIcons.Lock,
-                title = stringResource(Res.string.settings_change_password),
-                subtitle = stringResource(Res.string.settings_change_password_caption),
-                onClick = onChangePassword,
-            )
-            SettingsRow(
-                icon = TsundokuIcons.Key,
-                title = stringResource(Res.string.settings_passkeys),
-                subtitle = stringResource(Res.string.settings_passkeys_caption),
-                onClick = onPasskeys,
-            )
-            SettingsRow(
-                icon = TsundokuIcons.Delete,
-                title = stringResource(Res.string.settings_delete_account),
-                subtitle = stringResource(Res.string.settings_delete_account_caption),
-                onClick = onDeleteAccount,
-                destructive = true,
-            )
-
-            SectionLabel(stringResource(Res.string.settings_section_preferences))
-            AppearanceCard(theme = state.theme, onThemeSelected = { onAction(SettingsAction.ChangeTheme(it)) })
-            CurrencyCard(
-                currency = state.currency,
-                suggested = state.suggestedCurrencies,
-                onCurrencySelected = { onAction(SettingsAction.ChangeCurrency(it)) },
-            )
-            if (state.remindersSupported) {
-                RemindersCard(
-                    reminders = state.reminders,
-                    notificationsBlocked = state.notificationsBlocked,
-                    onAction = onAction,
-                )
+            SettingsSection(stringResource(Res.string.settings_section_account)) {
+                SettingsGroup {
+                    SettingsRow(
+                        icon = TsundokuIcons.Email,
+                        title = stringResource(Res.string.settings_change_email),
+                        subtitle =
+                            state.accountEmail.ifBlank {
+                                stringResource(Res.string.settings_change_email_caption)
+                            },
+                        onClick = onChangeEmail,
+                    )
+                    SettingsRowDivider()
+                    SettingsRow(
+                        icon = TsundokuIcons.Lock,
+                        title = stringResource(Res.string.settings_change_password),
+                        subtitle = stringResource(Res.string.settings_change_password_caption),
+                        onClick = onChangePassword,
+                    )
+                    SettingsRowDivider()
+                    SettingsRow(
+                        icon = TsundokuIcons.Key,
+                        title = stringResource(Res.string.settings_passkeys),
+                        subtitle = stringResource(Res.string.settings_passkeys_caption),
+                        onClick = onPasskeys,
+                    )
+                    SettingsRowDivider()
+                    SettingsRow(
+                        icon = TsundokuIcons.Delete,
+                        title = stringResource(Res.string.settings_delete_account),
+                        subtitle = stringResource(Res.string.settings_delete_account_caption),
+                        onClick = onDeleteAccount,
+                        destructive = true,
+                    )
+                }
             }
 
-            SectionLabel(stringResource(Res.string.settings_section_your_data))
-            SettingsRow(
-                icon = TsundokuIcons.Download,
-                title = stringResource(Res.string.settings_export),
-                subtitle = stringResource(Res.string.settings_export_caption),
-                onClick = onExport,
-            )
+            SettingsSection(stringResource(Res.string.settings_section_preferences)) {
+                AppearanceCard(theme = state.theme, onThemeSelected = { onAction(SettingsAction.ChangeTheme(it)) })
+                CurrencyCard(
+                    currency = state.currency,
+                    suggested = state.suggestedCurrencies,
+                    onCurrencySelected = { onAction(SettingsAction.ChangeCurrency(it)) },
+                )
+                if (state.remindersSupported) {
+                    RemindersCard(
+                        reminders = state.reminders,
+                        notificationsBlocked = state.notificationsBlocked,
+                        onAction = onAction,
+                    )
+                }
+            }
 
-            SectionLabel(stringResource(Res.string.settings_section_about))
-            SettingsRow(
-                icon = TsundokuIcons.Info,
-                title = stringResource(Res.string.settings_about),
-                subtitle = stringResource(Res.string.settings_about_caption),
-                onClick = onAbout,
-            )
-            PrivacyPolicyRow()
-            SettingsRow(
-                icon = TsundokuIcons.Description,
-                title = stringResource(Res.string.settings_oss_licenses),
-                subtitle = stringResource(Res.string.settings_oss_licenses_caption),
-                onClick = onLicenses,
-            )
+            SettingsSection(stringResource(Res.string.settings_section_your_data)) {
+                SettingsGroup {
+                    SettingsRow(
+                        icon = TsundokuIcons.Download,
+                        title = stringResource(Res.string.settings_export),
+                        subtitle = stringResource(Res.string.settings_export_caption),
+                        onClick = onExport,
+                    )
+                }
+            }
 
-            VerticalSpacer(4.dp)
-            SignOutButton(onClick = { onAction(SettingsAction.SignOut) })
-            VerticalSpacer(8.dp)
+            SettingsSection(stringResource(Res.string.settings_section_about)) {
+                SettingsGroup {
+                    SettingsRow(
+                        icon = TsundokuIcons.Info,
+                        title = stringResource(Res.string.settings_about),
+                        subtitle = stringResource(Res.string.settings_about_caption),
+                        onClick = onAbout,
+                    )
+                    SettingsRowDivider()
+                    PrivacyPolicyRow()
+                    SettingsRowDivider()
+                    SettingsRow(
+                        icon = TsundokuIcons.Description,
+                        title = stringResource(Res.string.settings_oss_licenses),
+                        subtitle = stringResource(Res.string.settings_oss_licenses_caption),
+                        onClick = onLicenses,
+                    )
+                }
+            }
+
+            VerticalSpacer(32.dp)
+            TsundokuButton(
+                text = stringResource(Res.string.settings_sign_out),
+                onClick = { onAction(SettingsAction.SignOut) },
+                style = TsundokuButtonStyle.DestructiveSecondary,
+                leadingIcon = {
+                    Icon(
+                        imageVector = TsundokuIcons.ExitToApp,
+                        contentDescription = null,
+                        modifier = Modifier.size(SETTINGS_ICON_SIZE),
+                    )
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            VerticalSpacer(16.dp)
             Text(
                 text = stringResource(Res.string.settings_footer, AppInfo.NAME, AppInfo.VERSION),
                 style = MaterialTheme.typography.bodySmall,
@@ -244,9 +277,48 @@ internal fun SettingsScreen(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
             )
-            VerticalSpacer(16.dp)
+            VerticalSpacer(24.dp)
         }
     }
+}
+
+/** One icon size for every row, chevron and button on this screen. */
+private val SETTINGS_ICON_SIZE = 20.dp
+
+/**
+ * A labelled block of settings. The label sits closer to its own block (8) than to the block above
+ * it (24), so each section reads as one group.
+ */
+@Composable
+private fun SettingsSection(
+    title: String,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    VerticalSpacer(24.dp)
+    SectionLabel(title)
+    VerticalSpacer(8.dp)
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+}
+
+/** Rows of one section share a single surface, split by hairlines, instead of a card each. */
+@Composable
+private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        shape = RoundedCornerShape(12.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(content = content)
+    }
+}
+
+/** Hairline between rows, inset so it starts under the row titles rather than the icons. */
+@Composable
+private fun SettingsRowDivider() {
+    HorizontalDivider(
+        modifier = Modifier.padding(start = 16.dp + SETTINGS_ICON_SIZE + 12.dp),
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+    )
 }
 
 @Composable
@@ -256,9 +328,9 @@ private fun AccountHeaderCard(
     onEdit: () -> Unit,
 ) {
     Surface(
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        shape = RoundedCornerShape(12.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
@@ -271,7 +343,7 @@ private fun AccountHeaderCard(
                 Text(
                     text = name.ifBlank { stringResource(Res.string.settings_account_fallback) },
                     style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.Medium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -286,7 +358,7 @@ private fun AccountHeaderCard(
                 }
             }
             TextButton(onClick = onEdit) {
-                Text(text = stringResource(Res.string.settings_edit), fontWeight = FontWeight.SemiBold)
+                Text(text = stringResource(Res.string.settings_edit))
             }
         }
     }
@@ -297,23 +369,15 @@ private fun SettingsAvatar(
     name: String,
     modifier: Modifier = Modifier,
 ) {
-    val palette =
-        listOf(
-            MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer,
-            MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer,
-            MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary,
-        )
-    val initials = name.toInitials()
-    val (container, content) = palette[initials.map { it.code }.sum().mod(palette.size)]
     Box(
-        modifier = modifier.size(56.dp).background(container, CircleShape),
+        modifier = modifier.size(56.dp).background(MaterialTheme.colorScheme.surface, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            text = initials,
-            color = content,
+            text = name.toInitials(),
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Medium,
         )
     }
 }
@@ -324,7 +388,7 @@ private fun SectionLabel(text: String) {
         text = text,
         style = MaterialTheme.typography.labelMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        fontWeight = FontWeight.SemiBold,
+        fontWeight = FontWeight.Medium,
     )
 }
 
@@ -354,52 +418,50 @@ private fun SettingsRow(
     destructive: Boolean = false,
 ) {
     val accent = if (destructive) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        shape = RoundedCornerShape(12.dp),
-        modifier = modifier.fillMaxWidth().clickable(onClick = onClick),
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = accent,
-                modifier = Modifier.size(22.dp),
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = accent,
+            modifier = Modifier.size(SETTINGS_ICON_SIZE),
+        )
+        HorizontalSpacer(12.dp)
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
+                color =
+                    if (destructive) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.onSurface
+                    },
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-            HorizontalSpacer(12.dp)
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color =
-                        if (destructive) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            HorizontalSpacer(8.dp)
-            Icon(
-                imageVector = TsundokuIcons.KeyboardArrowRight,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(20.dp),
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
         }
+        HorizontalSpacer(8.dp)
+        Icon(
+            imageVector = TsundokuIcons.KeyboardArrowRight,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.size(SETTINGS_ICON_SIZE),
+        )
     }
 }
 
@@ -448,7 +510,7 @@ internal fun PreferenceCard(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
             )
             VerticalSpacer(12.dp)
             content()
@@ -473,35 +535,6 @@ private fun SegmentedControl(
             ) {
                 Text(text = label, maxLines = 1)
             }
-        }
-    }
-}
-
-@Composable
-private fun SignOutButton(onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        color = MaterialTheme.colorScheme.errorContainer,
-        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
-            modifier = Modifier.padding(vertical = 16.dp),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = TsundokuIcons.ExitToApp,
-                contentDescription = null,
-                modifier = Modifier.size(20.dp),
-            )
-            HorizontalSpacer(8.dp)
-            Text(
-                text = stringResource(Res.string.settings_sign_out),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
         }
     }
 }

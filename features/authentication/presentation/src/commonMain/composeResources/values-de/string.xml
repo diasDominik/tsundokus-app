@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Willkommen zurück</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Mach da weiter, wo du aufgehört hast – jede Bestellung, jeder Band.</string>
     <string name="login">Anmelden</string>
     <string name="login_forgot_password">Vergessen?</string>

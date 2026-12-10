@@ -79,7 +79,7 @@ fun OrderRow(
                     MarqueeTitle(
                         text = order.title,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Medium,
                         startGap = 12.dp,
                         modifier = Modifier.weight(1f),
                     )
@@ -87,7 +87,7 @@ fun OrderRow(
                     Text(
                         text = priceLabel(order),
                         style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Medium,
                     )
                 }
                 if (order.subtitle.isNotBlank()) {

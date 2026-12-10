@@ -262,7 +262,7 @@ private fun OutcomeCard(
             Text(
                 text = headline,
                 style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
                 modifier = Modifier.weight(1f),
             )
             if (outcome is ScanOutcome.Received) {

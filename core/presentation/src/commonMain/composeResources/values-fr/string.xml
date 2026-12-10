@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="error_disk_full">Oups, votre stockage est plein !</string>
+    <string name="error_disk_full">Votre stockage est plein</string>
     <string name="error_not_found">L'élément demandé est introuvable</string>
     <string name="error_unknown">Une erreur inconnue s'est produite</string>
     <string name="error_bad_request">Requête invalide</string>
@@ -11,7 +11,7 @@
     <string name="error_too_many_requests">Trop de requêtes. Patientez un instant, puis réessayez.</string>
     <string name="error_no_internet">Connexion impossible. Vérifiez votre connexion Internet.</string>
     <string name="error_payload_too_large">Le fichier joint est trop volumineux</string>
-    <string name="error_server">Oups, une erreur s'est produite sur le serveur</string>
+    <string name="error_server">Une erreur s'est produite sur le serveur</string>
     <string name="error_service_unavailable">Service indisponible, réessayez plus tard</string>
     <string name="error_serialization">Impossible de lire les données</string>
     <string name="error_message_send_failed">Échec de l'envoi du message</string>
