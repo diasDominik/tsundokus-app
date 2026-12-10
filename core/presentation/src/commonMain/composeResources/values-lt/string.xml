@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Pagal „%1$s“ valiutų nerasta</string>
     <string name="currency_picker_close">Uždaryti</string>
     <string name="currency_field_cd">Valiuta: %1$s. Keisti</string>
+    <string name="reminder_category_overdue">Vėluojantys užsakymai</string>
+    <string name="reminder_category_overdue_caption">Praėjus 3 dienoms po numatytos datos, jei neatkeliavo</string>
+    <string name="reminder_category_delayed">Atėjo nauja pristatymo data</string>
+    <string name="reminder_category_delayed_caption">Tos dienos rytą, kai turi atvykti atidėtas užsakymas</string>
+    <string name="reminder_category_new_volume">Paskelbti nauji tomai</string>
+    <string name="reminder_category_new_volume_caption">Rytą po to, kai leidėjas paskelbia jūsų serijos tomą</string>
+    <string name="reminder_category_out_this_month">Išeina šį mėnesį</string>
+    <string name="reminder_category_out_this_month_caption">1-ąją dieną apie paskelbtus tomus, kurių neužsakėte</string>
 </resources>

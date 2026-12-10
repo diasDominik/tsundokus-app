@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Няма валута, съвпадаща с „%1$s“</string>
     <string name="currency_picker_close">Затвори</string>
     <string name="currency_field_cd">Валута: %1$s. Промяна</string>
+    <string name="reminder_category_overdue">Закъснели поръчки</string>
+    <string name="reminder_category_overdue_caption">3 дни след очакваната дата, ако не е пристигнала</string>
+    <string name="reminder_category_delayed">Настъпила е новата дата на доставка</string>
+    <string name="reminder_category_delayed_caption">Сутринта на деня, в който трябва да пристигне отложена поръчка</string>
+    <string name="reminder_category_new_volume">Обявени нови томове</string>
+    <string name="reminder_category_new_volume_caption">Сутринта след като издател обяви том от поредиците ти</string>
+    <string name="reminder_category_out_this_month">Излиза този месец</string>
+    <string name="reminder_category_out_this_month_caption">На 1-во число, за обявени томове, които не си поръчал(а)</string>
 </resources>

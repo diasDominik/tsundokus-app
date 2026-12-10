@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Korábbi szállításaid alapján nagyjából ekkorra volt várható: %1$s. Koppints a késés jelentéséhez vagy a megérkezés jelöléséhez.</string>
     <string name="reminder_delayed_title">Ma kellett volna megérkeznie: %1$s</string>
     <string name="reminder_delayed_body">A kézbesítést mára halasztották. Koppints, és nézd meg.</string>
-    <string name="reminder_channel_name">Emlékeztetők</string>
-    <string name="reminder_channel_description">Késő rendelések, illetve azok, amelyek elérték új kézbesítési dátumukat</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d kötet</item>
         <item quantity="other">%1$d kötet</item>

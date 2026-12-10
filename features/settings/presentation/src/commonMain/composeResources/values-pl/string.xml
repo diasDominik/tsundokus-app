@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Usuń konto</string>
     <string name="nav_about">O Tsundoku</string>
     <string name="nav_licenses">Licencje open source</string>
-    <string name="settings_section_account">KONTO</string>
     <string name="settings_section_preferences">PREFERENCJE</string>
     <string name="settings_section_your_data">TWOJE DANE</string>
     <string name="settings_export">Eksportuj zamówienia</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Usuń konto</string>
     <string name="settings_delete_account_caption">Trwale usuń swoje konto</string>
     <string name="settings_account_fallback">Twoje konto</string>
-    <string name="settings_edit">Edytuj</string>
     <string name="settings_appearance">Wygląd</string>
     <string name="settings_theme_system">Systemowy</string>
     <string name="settings_theme_light">Jasny</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">To urządzenie lub menedżer haseł ma już klucz dostępu do Twojego konta.</string>
     <string name="error_passkey_unsupported">To urządzenie nie może tworzyć kluczy dostępu.</string>
     <string name="settings_reminders">Przypomnienia</string>
-    <string name="settings_reminders_enabled">Przypominaj o zamówieniach</string>
-    <string name="settings_reminders_overdue">Spóźnione zamówienia</string>
-    <string name="settings_reminders_overdue_caption">3 dni po spodziewanej dacie, jeśli nie dotarło</string>
-    <string name="settings_reminders_delayed">Nadszedł nowy termin dostawy</string>
-    <string name="settings_reminders_delayed_caption">Rano w dniu, w którym ma dotrzeć opóźnione zamówienie</string>
+    <string name="settings_reminders_enabled">Wysyłaj przypomnienia</string>
     <string name="settings_reminders_time">Godzina</string>
     <string name="settings_reminders_time_confirm">Ustaw</string>
     <string name="settings_reminders_time_cancel">Anuluj</string>
     <string name="settings_reminders_blocked">Powiadomienia Tsundoku są wyłączone.</string>
     <string name="settings_reminders_open_settings">Otwórz ustawienia</string>
-    <string name="settings_reminders_new_volumes">Zapowiedziane nowe tomy</string>
-    <string name="settings_reminders_new_volumes_caption">Rano po tym, jak wydawca zapowie tom twojej serii</string>
-    <string name="settings_reminders_out_this_month">Ukazuje się w tym miesiącu</string>
-    <string name="settings_reminders_out_this_month_caption">1. dnia miesiąca, dla zapowiedzianych tomów, których nie zamówiono</string>
+    <string name="nav_account">Konto</string>
+    <string name="account_section_profile">PROFIL</string>
+    <string name="account_section_sign_in">LOGOWANIE</string>
+    <string name="settings_reminders_off">Wyłączone</string>
+    <string name="settings_reminders_on_at">Włączone · %1$s</string>
+    <string name="settings_reminders_section_categories">POWIADAMIAJ MNIE O</string>
+    <string name="settings_reminders_sound_cd">Dźwięk i wyskakujące okna: %1$s</string>
 </resources>

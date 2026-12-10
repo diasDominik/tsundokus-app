@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Nach deinen bisherigen Lieferungen war es um den %1$s fällig. Tippe, um eine Verspätung zu melden oder es als erhalten zu markieren.</string>
     <string name="reminder_delayed_title">%1$s sollte heute kommen</string>
     <string name="reminder_delayed_body">Die Lieferung wurde auf heute verschoben. Tippe, um nachzusehen.</string>
-    <string name="reminder_channel_name">Erinnerungen</string>
-    <string name="reminder_channel_description">Überfällige Bestellungen und Bestellungen, deren neues Lieferdatum erreicht ist</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d Band</item>
         <item quantity="other">%1$d Bände</item>

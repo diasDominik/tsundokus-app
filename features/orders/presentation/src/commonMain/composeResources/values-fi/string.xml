@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Aiempien toimitustesi perusteella arvioitu saapuminen oli noin %1$s. Napauta ilmoittaaksesi viivästyksestä tai merkitse saapuneeksi.</string>
     <string name="reminder_delayed_title">Tänään piti saapua: %1$s</string>
     <string name="reminder_delayed_body">Toimitus siirtyi tälle päivälle. Tarkista napauttamalla.</string>
-    <string name="reminder_channel_name">Muistutukset</string>
-    <string name="reminder_channel_description">Myöhässä olevat tilaukset ja ne, joiden uusi toimituspäivä on käsillä</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d osa</item>
         <item quantity="other">%1$d osaa</item>

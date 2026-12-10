@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Poista tili</string>
     <string name="nav_about">Tietoja Tsundokusta</string>
     <string name="nav_licenses">Avoimen lähdekoodin lisenssit</string>
-    <string name="settings_section_account">TILI</string>
     <string name="settings_section_preferences">ASETUKSET</string>
     <string name="settings_section_your_data">TIETOSI</string>
     <string name="settings_export">Vie tilaukset</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Poista tili</string>
     <string name="settings_delete_account_caption">Poista tilisi pysyvästi</string>
     <string name="settings_account_fallback">Tilisi</string>
-    <string name="settings_edit">Muokkaa</string>
     <string name="settings_appearance">Ulkoasu</string>
     <string name="settings_theme_system">Järjestelmä</string>
     <string name="settings_theme_light">Vaalea</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Tällä laitteella tai salasanojen hallinnassa on jo pääsyavain tilillesi.</string>
     <string name="error_passkey_unsupported">Tämä laite ei voi luoda pääsyavaimia.</string>
     <string name="settings_reminders">Muistutukset</string>
-    <string name="settings_reminders_enabled">Muistuta tilauksista</string>
-    <string name="settings_reminders_overdue">Myöhässä olevat tilaukset</string>
-    <string name="settings_reminders_overdue_caption">3 päivää arvioidun päivän jälkeen, jos tilaus ei ole saapunut</string>
-    <string name="settings_reminders_delayed">Uusi toimituspäivä koittaa</string>
-    <string name="settings_reminders_delayed_caption">Sen päivän aamuna, jolloin siirtyneen tilauksen pitäisi saapua</string>
+    <string name="settings_reminders_enabled">Lähetä muistutuksia</string>
     <string name="settings_reminders_time">Kellonaika</string>
     <string name="settings_reminders_time_confirm">Aseta</string>
     <string name="settings_reminders_time_cancel">Peruuta</string>
     <string name="settings_reminders_blocked">Tsundokun ilmoitukset on poistettu käytöstä.</string>
     <string name="settings_reminders_open_settings">Avaa asetukset</string>
-    <string name="settings_reminders_new_volumes">Uusia osia ilmoitettu</string>
-    <string name="settings_reminders_new_volumes_caption">Aamulla sen jälkeen, kun kustantaja ilmoittaa sarjasi uudesta osasta</string>
-    <string name="settings_reminders_out_this_month">Ilmestyy tässä kuussa</string>
-    <string name="settings_reminders_out_this_month_caption">Kuun 1. päivänä ilmoitetuista osista, joita et ole tilannut</string>
+    <string name="nav_account">Tili</string>
+    <string name="account_section_profile">PROFIILI</string>
+    <string name="account_section_sign_in">KIRJAUTUMINEN</string>
+    <string name="settings_reminders_off">Pois</string>
+    <string name="settings_reminders_on_at">Päällä · %1$s</string>
+    <string name="settings_reminders_section_categories">ILMOITA MINULLE</string>
+    <string name="settings_reminders_sound_cd">Ääni ja ponnahdusilmoitukset: %1$s</string>
 </resources>

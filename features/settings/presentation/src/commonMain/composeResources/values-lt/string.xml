@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Ištrinti paskyrą</string>
     <string name="nav_about">Apie „Tsundoku“</string>
     <string name="nav_licenses">Atvirojo kodo licencijos</string>
-    <string name="settings_section_account">PASKYRA</string>
     <string name="settings_section_preferences">NUOSTATOS</string>
     <string name="settings_section_your_data">JŪSŲ DUOMENYS</string>
     <string name="settings_export">Eksportuoti užsakymus</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Ištrinti paskyrą</string>
     <string name="settings_delete_account_caption">Visam laikui pašalinti paskyrą</string>
     <string name="settings_account_fallback">Jūsų paskyra</string>
-    <string name="settings_edit">Redaguoti</string>
     <string name="settings_appearance">Išvaizda</string>
     <string name="settings_theme_system">Sistemos</string>
     <string name="settings_theme_light">Šviesi</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Šiame įrenginyje ar slaptažodžių tvarkyklėje jau yra jūsų paskyros prieigos raktas.</string>
     <string name="error_passkey_unsupported">Šiame įrenginyje negalima kurti prieigos raktų.</string>
     <string name="settings_reminders">Priminimai</string>
-    <string name="settings_reminders_enabled">Priminti apie užsakymus</string>
-    <string name="settings_reminders_overdue">Vėluojantys užsakymai</string>
-    <string name="settings_reminders_overdue_caption">Praėjus 3 dienoms po numatytos datos, jei neatkeliavo</string>
-    <string name="settings_reminders_delayed">Atėjo nauja pristatymo data</string>
-    <string name="settings_reminders_delayed_caption">Tos dienos rytą, kai turi atvykti atidėtas užsakymas</string>
+    <string name="settings_reminders_enabled">Siųsti priminimus</string>
     <string name="settings_reminders_time">Laikas</string>
     <string name="settings_reminders_time_confirm">Nustatyti</string>
     <string name="settings_reminders_time_cancel">Atšaukti</string>
     <string name="settings_reminders_blocked">„Tsundoku“ pranešimai išjungti.</string>
     <string name="settings_reminders_open_settings">Atidaryti nustatymus</string>
-    <string name="settings_reminders_new_volumes">Paskelbti nauji tomai</string>
-    <string name="settings_reminders_new_volumes_caption">Rytą po to, kai leidėjas paskelbia jūsų serijos tomą</string>
-    <string name="settings_reminders_out_this_month">Išeina šį mėnesį</string>
-    <string name="settings_reminders_out_this_month_caption">1-ąją dieną apie paskelbtus tomus, kurių neužsakėte</string>
+    <string name="nav_account">Paskyra</string>
+    <string name="account_section_profile">PROFILIS</string>
+    <string name="account_section_sign_in">PRISIJUNGIMAS</string>
+    <string name="settings_reminders_off">Išjungta</string>
+    <string name="settings_reminders_on_at">Įjungta · %1$s</string>
+    <string name="settings_reminders_section_categories">PRANEŠTI MAN APIE</string>
+    <string name="settings_reminders_sound_cd">Garsas ir iššokantys pranešimai: %1$s</string>
 </resources>

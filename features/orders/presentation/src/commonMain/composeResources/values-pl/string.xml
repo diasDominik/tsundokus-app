@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Według Twoich wcześniejszych dostaw miało dotrzeć około %1$s. Dotknij, aby zgłosić opóźnienie albo oznaczyć jako odebrane.</string>
     <string name="reminder_delayed_title">%1$s – dostawa miała być dziś</string>
     <string name="reminder_delayed_body">Dostawę przesunięto na dziś. Dotknij, aby sprawdzić.</string>
-    <string name="reminder_channel_name">Przypomnienia</string>
-    <string name="reminder_channel_description">Zamówienia spóźnione lub te, którym nadszedł nowy termin dostawy</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d tom</item>
         <item quantity="few">%1$d tomy</item>

@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Κανένα νόμισμα δεν ταιριάζει με «%1$s»</string>
     <string name="currency_picker_close">Κλείσιμο</string>
     <string name="currency_field_cd">Νόμισμα: %1$s. Αλλαγή</string>
+    <string name="reminder_category_overdue">Καθυστερημένες παραγγελίες</string>
+    <string name="reminder_category_overdue_caption">3 ημέρες μετά την αναμενόμενη ημερομηνία, αν δεν έχει φτάσει</string>
+    <string name="reminder_category_delayed">Νέα ημερομηνία παράδοσης</string>
+    <string name="reminder_category_delayed_caption">Το πρωί της ημέρας που αναμένεται μια καθυστερημένη παραγγελία</string>
+    <string name="reminder_category_new_volume">Νέοι τόμοι ανακοινώθηκαν</string>
+    <string name="reminder_category_new_volume_caption">Το πρωί αφού ένας εκδότης ανακοινώσει τόμο των σειρών σου</string>
+    <string name="reminder_category_out_this_month">Κυκλοφορεί αυτόν τον μήνα</string>
+    <string name="reminder_category_out_this_month_caption">Την 1η του μήνα, για ανακοινωμένους τόμους που δεν έχεις παραγγείλει</string>
 </resources>

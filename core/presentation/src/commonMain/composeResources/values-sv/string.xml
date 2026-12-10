@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Ingen valuta matchar ”%1$s”</string>
     <string name="currency_picker_close">Stäng</string>
     <string name="currency_field_cd">Valuta: %1$s. Ändra</string>
+    <string name="reminder_category_overdue">Sena beställningar</string>
+    <string name="reminder_category_overdue_caption">3 dagar efter väntat datum, om den inte har kommit</string>
+    <string name="reminder_category_delayed">Nytt leveransdatum nått</string>
+    <string name="reminder_category_delayed_caption">På morgonen den dag en försenad beställning ska komma</string>
+    <string name="reminder_category_new_volume">Nya volymer aviserade</string>
+    <string name="reminder_category_new_volume_caption">Morgonen efter att ett förlag aviserat en i dina serier</string>
+    <string name="reminder_category_out_this_month">Kommer ut den här månaden</string>
+    <string name="reminder_category_out_this_month_caption">Den 1:a, för aviserade volymer du inte har beställt</string>
 </resources>

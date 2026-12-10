@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Pēc jūsu iepriekšējām piegādēm bija paredzēts ap %1$s. Pieskarieties, lai ziņotu par kavēšanos vai atzīmētu kā saņemtu.</string>
     <string name="reminder_delayed_title">Šodien bija jāpienāk: %1$s</string>
     <string name="reminder_delayed_body">Piegāde tika pārcelta uz šodienu. Pieskarieties, lai pārbaudītu.</string>
-    <string name="reminder_channel_name">Atgādinājumi</string>
-    <string name="reminder_channel_description">Pasūtījumi, kas kavējas vai sasnieguši jauno piegādes datumu</string>
     <plurals name="series_volumes">
         <item quantity="zero">%1$d sējumu</item>
         <item quantity="one">%1$d sējums</item>

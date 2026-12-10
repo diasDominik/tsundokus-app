@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Żadna waluta nie pasuje do „%1$s”</string>
     <string name="currency_picker_close">Zamknij</string>
     <string name="currency_field_cd">Waluta: %1$s. Zmień</string>
+    <string name="reminder_category_overdue">Spóźnione zamówienia</string>
+    <string name="reminder_category_overdue_caption">3 dni po spodziewanej dacie, jeśli nie dotarło</string>
+    <string name="reminder_category_delayed">Nadszedł nowy termin dostawy</string>
+    <string name="reminder_category_delayed_caption">Rano w dniu, w którym ma dotrzeć opóźnione zamówienie</string>
+    <string name="reminder_category_new_volume">Zapowiedziane nowe tomy</string>
+    <string name="reminder_category_new_volume_caption">Rano po tym, jak wydawca zapowie tom twojej serii</string>
+    <string name="reminder_category_out_this_month">Ukazuje się w tym miesiącu</string>
+    <string name="reminder_category_out_this_month_caption">1. dnia miesiąca, dla zapowiedzianych tomów, których nie zamówiono</string>
 </resources>

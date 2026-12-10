@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import kotlinx.serialization.Serializable
 import tsundokuapp.features.settings.presentation.generated.resources.Res
 import tsundokuapp.features.settings.presentation.generated.resources.nav_about
+import tsundokuapp.features.settings.presentation.generated.resources.nav_account
 import tsundokuapp.features.settings.presentation.generated.resources.nav_change_email
 import tsundokuapp.features.settings.presentation.generated.resources.nav_change_password
 import tsundokuapp.features.settings.presentation.generated.resources.nav_delete_account
@@ -11,6 +12,7 @@ import tsundokuapp.features.settings.presentation.generated.resources.nav_edit_p
 import tsundokuapp.features.settings.presentation.generated.resources.nav_licenses
 import tsundokuapp.features.settings.presentation.generated.resources.nav_passkeys
 import tsundokuapp.features.settings.presentation.generated.resources.nav_settings
+import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders
 import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 import uk.tsundokus.core.presentation.navigation.LoggableNavKey
 import uk.tsundokus.core.presentation.navigation.LoggedIn
@@ -28,6 +30,18 @@ data object Settings : LoggableNavKey(), TopLevelTab {
         @Composable
         get() = TsundokuIcons.Settings
     override val label: UiText = UiText.Resource(Res.string.nav_settings)
+}
+
+@Serializable
+data object Account : LoggableNavKey(), LoggedIn, ScreenWithTopBar {
+    override val topBarTitle: UiText get() = UiText.Resource(Res.string.nav_account)
+    override val topBarAction: TopBarAction get() = TopBarAction.Back
+}
+
+@Serializable
+data object Reminders : LoggableNavKey(), LoggedIn, ScreenWithTopBar {
+    override val topBarTitle: UiText get() = UiText.Resource(Res.string.settings_reminders)
+    override val topBarAction: TopBarAction get() = TopBarAction.Back
 }
 
 @Serializable

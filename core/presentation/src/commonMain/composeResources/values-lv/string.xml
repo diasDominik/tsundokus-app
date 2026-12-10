@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Neviena valūta neatbilst vaicājumam “%1$s”</string>
     <string name="currency_picker_close">Aizvērt</string>
     <string name="currency_field_cd">Valūta: %1$s. Mainīt</string>
+    <string name="reminder_category_overdue">Kavēti pasūtījumi</string>
+    <string name="reminder_category_overdue_caption">3 dienas pēc paredzamā datuma, ja nav pienācis</string>
+    <string name="reminder_category_delayed">Pienācis jaunais piegādes datums</string>
+    <string name="reminder_category_delayed_caption">Tās dienas rītā, kad jāpienāk atliktam pasūtījumam</string>
+    <string name="reminder_category_new_volume">Paziņoti jauni sējumi</string>
+    <string name="reminder_category_new_volume_caption">Rītā pēc tam, kad izdevējs paziņo tavas sērijas sējumu</string>
+    <string name="reminder_category_out_this_month">Iznāk šomēnes</string>
+    <string name="reminder_category_out_this_month_caption">1. datumā par paziņotajiem sējumiem, ko neesi pasūtījis</string>
 </resources>

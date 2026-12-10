@@ -10,6 +10,7 @@ import androidx.work.testing.SynchronousExecutor
 import androidx.work.testing.WorkManagerTestInitHelper
 import kotlinx.coroutines.test.runTest
 import org.junit.runner.RunWith
+import uk.tsundokus.core.domain.preferences.ReminderCategory
 import java.util.TimeZone
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
@@ -22,7 +23,14 @@ import kotlin.test.assertTrue
 private fun reminder(
     id: String,
     date: String = "2099-01-13",
-) = Reminder(id, date, "One Piece", "Still waiting?", "tsundokus://tsundokus.uk/orders/1")
+) = Reminder(
+    id,
+    date,
+    "One Piece",
+    "Still waiting?",
+    "tsundokus://tsundokus.uk/orders/1",
+    ReminderCategory.OVERDUE,
+)
 
 @RunWith(AndroidJUnit4::class)
 class WorkManagerReminderSchedulerTest {

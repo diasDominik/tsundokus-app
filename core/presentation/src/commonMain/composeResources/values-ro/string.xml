@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Nicio monedă nu corespunde cu „%1$s”</string>
     <string name="currency_picker_close">Închide</string>
     <string name="currency_field_cd">Monedă: %1$s. Schimbă</string>
+    <string name="reminder_category_overdue">Comenzi întârziate</string>
+    <string name="reminder_category_overdue_caption">La 3 zile după data estimată, dacă nu a sosit</string>
+    <string name="reminder_category_delayed">A venit noua dată de livrare</string>
+    <string name="reminder_category_delayed_caption">În dimineața în care trebuie să sosească o comandă amânată</string>
+    <string name="reminder_category_new_volume">Volume noi anunțate</string>
+    <string name="reminder_category_new_volume_caption">Dimineața după ce o editură anunță unul din seriile tale</string>
+    <string name="reminder_category_out_this_month">Apare luna aceasta</string>
+    <string name="reminder_category_out_this_month_caption">Pe 1, pentru volumele anunțate pe care nu le-ai comandat</string>
 </resources>

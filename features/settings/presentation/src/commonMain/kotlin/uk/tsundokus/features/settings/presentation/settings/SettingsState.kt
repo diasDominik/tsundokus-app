@@ -13,5 +13,4 @@ data class SettingsState(
     val suggestedCurrencies: List<AppCurrency> = emptyList(),
     val reminders: ReminderSettings = ReminderSettings(),
     val remindersSupported: Boolean = areRemindersSupported(),
-    val notificationsBlocked: Boolean = false,
 )

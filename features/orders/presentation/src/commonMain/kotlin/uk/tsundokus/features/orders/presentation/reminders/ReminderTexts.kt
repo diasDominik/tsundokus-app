@@ -13,6 +13,7 @@ import tsundokuapp.features.orders.presentation.generated.resources.reminder_out
 import tsundokuapp.features.orders.presentation.generated.resources.reminder_overdue_body
 import tsundokuapp.features.orders.presentation.generated.resources.reminder_overdue_body_estimated
 import tsundokuapp.features.orders.presentation.generated.resources.reminder_overdue_title
+import uk.tsundokus.core.domain.preferences.ReminderCategory
 import uk.tsundokus.features.orders.presentation.components.fmtDate
 import uk.tsundokus.features.orders.presentation.components.fmtMonth
 import uk.tsundokus.features.orders.presentation.navigation.orderDeepLink
@@ -27,28 +28,29 @@ class ResourceReminderTexts : ReminderTexts {
     override suspend fun reminderFor(planned: PlannedReminder): Reminder =
         Reminder(
             id = planned.id,
+            category = planned.kind,
             date = planned.date,
             title =
                 when (planned.kind) {
-                    ReminderKind.OVERDUE -> {
+                    ReminderCategory.OVERDUE -> {
                         getString(Res.string.reminder_overdue_title, planned.orderLabel)
                     }
 
-                    ReminderKind.DELAYED_DATE_REACHED -> {
+                    ReminderCategory.DELAYED_DATE_REACHED -> {
                         getString(Res.string.reminder_delayed_title, planned.orderLabel)
                     }
 
-                    ReminderKind.NEW_VOLUME_ANNOUNCED -> {
+                    ReminderCategory.NEW_VOLUME_ANNOUNCED -> {
                         getString(Res.string.reminder_announced_title, planned.orderLabel, planned.volumeNumber)
                     }
 
-                    ReminderKind.OUT_THIS_MONTH -> {
+                    ReminderCategory.OUT_THIS_MONTH -> {
                         getString(Res.string.reminder_out_title, planned.orderLabel, planned.volumeNumber)
                     }
                 },
             body =
                 when (planned.kind) {
-                    ReminderKind.OVERDUE -> {
+                    ReminderCategory.OVERDUE -> {
                         getString(
                             if (planned.isEstimate) {
                                 Res.string.reminder_overdue_body_estimated
@@ -59,22 +61,22 @@ class ResourceReminderTexts : ReminderTexts {
                         )
                     }
 
-                    ReminderKind.DELAYED_DATE_REACHED -> {
+                    ReminderCategory.DELAYED_DATE_REACHED -> {
                         getString(Res.string.reminder_delayed_body)
                     }
 
-                    ReminderKind.NEW_VOLUME_ANNOUNCED -> {
+                    ReminderCategory.NEW_VOLUME_ANNOUNCED -> {
                         fmtMonth(planned.releaseMonth)?.let { getString(Res.string.reminder_announced_body, it) }
                             ?: getString(Res.string.reminder_announced_body_out)
                     }
 
-                    ReminderKind.OUT_THIS_MONTH -> {
+                    ReminderCategory.OUT_THIS_MONTH -> {
                         getString(Res.string.reminder_out_body)
                     }
                 },
             deepLink =
                 when (planned.kind) {
-                    ReminderKind.NEW_VOLUME_ANNOUNCED, ReminderKind.OUT_THIS_MONTH -> {
+                    ReminderCategory.NEW_VOLUME_ANNOUNCED, ReminderCategory.OUT_THIS_MONTH -> {
                         seriesDeepLink(
                             planned.seriesKey,
                         )

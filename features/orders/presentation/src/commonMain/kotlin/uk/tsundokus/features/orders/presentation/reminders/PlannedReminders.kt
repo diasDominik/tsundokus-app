@@ -1,5 +1,6 @@
 package uk.tsundokus.features.orders.presentation.reminders
 
+import uk.tsundokus.core.domain.preferences.ReminderCategory
 import uk.tsundokus.core.domain.preferences.ReminderSettings
 import uk.tsundokus.features.orders.domain.announcements.AnnouncedVolume
 import uk.tsundokus.features.orders.domain.announcements.UpcomingVolume
@@ -12,21 +13,11 @@ import uk.tsundokus.features.orders.domain.series.toSeries
 import uk.tsundokus.features.orders.domain.stats.ShippingTimes
 import uk.tsundokus.features.orders.domain.stats.shippingTimes
 
-enum class ReminderKind {
-    OVERDUE,
-
-    DELAYED_DATE_REACHED,
-
-    NEW_VOLUME_ANNOUNCED,
-
-    OUT_THIS_MONTH,
-}
-
 data class PlannedReminder(
     /** Stable per order and kind, so rescheduling replaces rather than duplicates. */
     val id: String,
     val orderId: String,
-    val kind: ReminderKind,
+    val kind: ReminderCategory,
     val date: String,
     val orderLabel: String,
     val expectedDate: String,
@@ -86,12 +77,12 @@ private fun remindersFor(
         }
     return listOfNotNull(
         isoPlusDays(expected, OVERDUE_AFTER_DAYS)
-            ?.takeIf { settings.overdue }
+            ?.takeIf { settings.isOn(ReminderCategory.OVERDUE) }
             ?.let { date ->
                 PlannedReminder(
                     id = "overdue-${order.id}",
                     orderId = order.id,
-                    kind = ReminderKind.OVERDUE,
+                    kind = ReminderCategory.OVERDUE,
                     date = date,
                     orderLabel = label,
                     expectedDate = expected,
@@ -100,13 +91,13 @@ private fun remindersFor(
             },
         order.delayedTo
             .takeIf {
-                settings.delayedDateReached && order.status == OrderStatus.DELAYED &&
+                settings.isOn(ReminderCategory.DELAYED_DATE_REACHED) && order.status == OrderStatus.DELAYED &&
                     parseIsoDate(it) != null
             }?.let { date ->
                 PlannedReminder(
                     "delayed-${order.id}",
                     order.id,
-                    ReminderKind.DELAYED_DATE_REACHED,
+                    ReminderCategory.DELAYED_DATE_REACHED,
                     date,
                     label,
                     date,
@@ -124,7 +115,7 @@ private fun remindersFor(
     val monthStart = volume.releaseMonthStart?.takeIf { parseIsoDate(it) != null }
 
     fun reminder(
-        kind: ReminderKind,
+        kind: ReminderCategory,
         prefix: String,
         date: String,
     ) = PlannedReminder(
@@ -140,10 +131,12 @@ private fun remindersFor(
     )
     return listOfNotNull(
         volume.notifyOn
-            ?.takeIf { settings.newVolumes && (monthStart == null || it < monthStart) }
-            ?.let { reminder(ReminderKind.NEW_VOLUME_ANNOUNCED, "announced", it) },
+            ?.takeIf {
+                settings.isOn(ReminderCategory.NEW_VOLUME_ANNOUNCED) &&
+                    (monthStart == null || it < monthStart)
+            }?.let { reminder(ReminderCategory.NEW_VOLUME_ANNOUNCED, "announced", it) },
         monthStart
-            ?.takeIf { settings.outThisMonth }
-            ?.let { reminder(ReminderKind.OUT_THIS_MONTH, "out", it) },
+            ?.takeIf { settings.isOn(ReminderCategory.OUT_THIS_MONTH) }
+            ?.let { reminder(ReminderCategory.OUT_THIS_MONTH, "out", it) },
     )
 }

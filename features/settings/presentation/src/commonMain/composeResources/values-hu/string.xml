@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Fiók törlése</string>
     <string name="nav_about">A Tsundokuról</string>
     <string name="nav_licenses">Nyílt forráskódú licencek</string>
-    <string name="settings_section_account">FIÓK</string>
     <string name="settings_section_preferences">BEÁLLÍTÁSOK</string>
     <string name="settings_section_your_data">AZ ADATAID</string>
     <string name="settings_export">Rendelések exportálása</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Fiók törlése</string>
     <string name="settings_delete_account_caption">A fiókod végleges eltávolítása</string>
     <string name="settings_account_fallback">A fiókod</string>
-    <string name="settings_edit">Szerkesztés</string>
     <string name="settings_appearance">Megjelenés</string>
     <string name="settings_theme_system">Rendszer</string>
     <string name="settings_theme_light">Világos</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Ennek az eszköznek vagy jelszókezelőnek már van azonosítókulcsa a fiókodhoz.</string>
     <string name="error_passkey_unsupported">Ez az eszköz nem tud azonosítókulcsot létrehozni.</string>
     <string name="settings_reminders">Emlékeztetők</string>
-    <string name="settings_reminders_enabled">Emlékeztess a rendelésekre</string>
-    <string name="settings_reminders_overdue">Késő rendelések</string>
-    <string name="settings_reminders_overdue_caption">3 nappal a várható dátum után, ha még nem érkezett meg</string>
-    <string name="settings_reminders_delayed">Elérkezett az új kézbesítési dátum</string>
-    <string name="settings_reminders_delayed_caption">Annak a napnak a reggelén, amikorra egy késő rendelés várható</string>
+    <string name="settings_reminders_enabled">Emlékeztetők küldése</string>
     <string name="settings_reminders_time">Időpont</string>
     <string name="settings_reminders_time_confirm">Beállítás</string>
     <string name="settings_reminders_time_cancel">Mégse</string>
     <string name="settings_reminders_blocked">A Tsundoku értesítései ki vannak kapcsolva.</string>
     <string name="settings_reminders_open_settings">Beállítások megnyitása</string>
-    <string name="settings_reminders_new_volumes">Új kötetek bejelentve</string>
-    <string name="settings_reminders_new_volumes_caption">A bejelentést követő reggelen, ha egy kiadó új kötetet jelent be a sorozataidból</string>
-    <string name="settings_reminders_out_this_month">Ebben a hónapban jelenik meg</string>
-    <string name="settings_reminders_out_this_month_caption">1-jén a bejelentett, de még meg nem rendelt kötetekről</string>
+    <string name="nav_account">Fiók</string>
+    <string name="account_section_profile">PROFIL</string>
+    <string name="account_section_sign_in">BEJELENTKEZÉS</string>
+    <string name="settings_reminders_off">Ki</string>
+    <string name="settings_reminders_on_at">Be · %1$s</string>
+    <string name="settings_reminders_section_categories">ÉRTESÍTS, HA</string>
+    <string name="settings_reminders_sound_cd">Hang és felugró értesítések: %1$s</string>
 </resources>

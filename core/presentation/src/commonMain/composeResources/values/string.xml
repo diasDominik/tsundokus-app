@@ -23,4 +23,12 @@
     <string name="currency_picker_no_match">No currency matches “%1$s”</string>
     <string name="currency_picker_close">Close</string>
     <string name="currency_field_cd">Currency: %1$s. Change it</string>
+    <string name="reminder_category_overdue">Overdue orders</string>
+    <string name="reminder_category_overdue_caption">3 days after the expected date, if it hasn't arrived</string>
+    <string name="reminder_category_delayed">New delivery date reached</string>
+    <string name="reminder_category_delayed_caption">The morning a delayed order is due</string>
+    <string name="reminder_category_new_volume">New volumes announced</string>
+    <string name="reminder_category_new_volume_caption">The morning after a publisher announces one for your series</string>
+    <string name="reminder_category_out_this_month">Out this month</string>
+    <string name="reminder_category_out_this_month_caption">On the 1st, for announced volumes you haven't ordered</string>
 </resources>

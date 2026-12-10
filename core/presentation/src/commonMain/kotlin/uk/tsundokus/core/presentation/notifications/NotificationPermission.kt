@@ -1,6 +1,7 @@
 package uk.tsundokus.core.presentation.notifications
 
 import androidx.compose.runtime.Composable
+import uk.tsundokus.core.domain.preferences.ReminderCategory
 
 /**
  * Whether this platform can show a notification at a set time while the app is closed. Android and
@@ -12,6 +13,11 @@ interface NotificationPermissionRequester {
     fun request(onResult: (granted: Boolean) -> Unit)
 
     fun openSystemSettings()
+
+    // Android only: elsewhere a category has no settings of its own.
+    val canOpenCategorySettings: Boolean get() = false
+
+    fun openCategorySettings(category: ReminderCategory) = openSystemSettings()
 }
 
 @Composable

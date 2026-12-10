@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Изтриване на профила</string>
     <string name="nav_about">За Tsundoku</string>
     <string name="nav_licenses">Лицензи с отворен код</string>
-    <string name="settings_section_account">ПРОФИЛ</string>
     <string name="settings_section_preferences">ПРЕДПОЧИТАНИЯ</string>
     <string name="settings_section_your_data">ВАШИТЕ ДАННИ</string>
     <string name="settings_export">Експорт на поръчките</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Изтриване на профила</string>
     <string name="settings_delete_account_caption">Окончателно премахване на профила ви</string>
     <string name="settings_account_fallback">Вашият профил</string>
-    <string name="settings_edit">Редактиране</string>
     <string name="settings_appearance">Облик</string>
     <string name="settings_theme_system">Системна</string>
     <string name="settings_theme_light">Светла</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Това устройство или мениджър на пароли вече има ключ за достъп за профила ви.</string>
     <string name="error_passkey_unsupported">Това устройство не може да създава ключове за достъп.</string>
     <string name="settings_reminders">Напомняния</string>
-    <string name="settings_reminders_enabled">Напомняне за поръчки</string>
-    <string name="settings_reminders_overdue">Закъснели поръчки</string>
-    <string name="settings_reminders_overdue_caption">3 дни след очакваната дата, ако не е пристигнала</string>
-    <string name="settings_reminders_delayed">Настъпила е новата дата на доставка</string>
-    <string name="settings_reminders_delayed_caption">Сутринта на деня, в който трябва да пристигне отложена поръчка</string>
+    <string name="settings_reminders_enabled">Изпращай напомняния</string>
     <string name="settings_reminders_time">Час</string>
     <string name="settings_reminders_time_confirm">Задаване</string>
     <string name="settings_reminders_time_cancel">Отказ</string>
     <string name="settings_reminders_blocked">Известията за Tsundoku са изключени.</string>
     <string name="settings_reminders_open_settings">Отваряне на настройките</string>
-    <string name="settings_reminders_new_volumes">Обявени нови томове</string>
-    <string name="settings_reminders_new_volumes_caption">Сутринта след като издател обяви том от поредиците ти</string>
-    <string name="settings_reminders_out_this_month">Излиза този месец</string>
-    <string name="settings_reminders_out_this_month_caption">На 1-во число, за обявени томове, които не си поръчал(а)</string>
+    <string name="nav_account">Профил</string>
+    <string name="account_section_profile">ЛИЧНИ ДАННИ</string>
+    <string name="account_section_sign_in">ВХОД</string>
+    <string name="settings_reminders_off">Изключени</string>
+    <string name="settings_reminders_on_at">Включени · %1$s</string>
+    <string name="settings_reminders_section_categories">УВЕДОМЯВАЙ МЕ ЗА</string>
+    <string name="settings_reminders_sound_cd">Звук и изскачащи известия: %1$s</string>
 </resources>

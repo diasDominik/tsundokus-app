@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">D'après vos livraisons passées, elle était prévue vers le %1$s. Touchez pour signaler un retard ou la marquer comme reçue.</string>
     <string name="reminder_delayed_title">%1$s devait arriver aujourd'hui</string>
     <string name="reminder_delayed_body">Sa livraison a été reportée à aujourd'hui. Touchez pour vérifier.</string>
-    <string name="reminder_channel_name">Rappels</string>
-    <string name="reminder_channel_description">Commandes en retard ou arrivées à leur nouvelle date de livraison</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d tome</item>
         <item quantity="many">%1$d tomes</item>

@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Elimina account</string>
     <string name="nav_about">Info su Tsundoku</string>
     <string name="nav_licenses">Licenze open source</string>
-    <string name="settings_section_account">ACCOUNT</string>
     <string name="settings_section_preferences">PREFERENZE</string>
     <string name="settings_section_your_data">I TUOI DATI</string>
     <string name="settings_export">Esporta ordini</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Elimina account</string>
     <string name="settings_delete_account_caption">Elimina definitivamente il tuo account</string>
     <string name="settings_account_fallback">Il tuo account</string>
-    <string name="settings_edit">Modifica</string>
     <string name="settings_appearance">Aspetto</string>
     <string name="settings_theme_system">Sistema</string>
     <string name="settings_theme_light">Chiaro</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Questo dispositivo o gestore di password ha già una passkey per il tuo account.</string>
     <string name="error_passkey_unsupported">Questo dispositivo non può creare passkey.</string>
     <string name="settings_reminders">Promemoria</string>
-    <string name="settings_reminders_enabled">Ricordami gli ordini</string>
-    <string name="settings_reminders_overdue">Ordini in ritardo</string>
-    <string name="settings_reminders_overdue_caption">3 giorni dopo la data prevista, se non è arrivato</string>
-    <string name="settings_reminders_delayed">Raggiunta la nuova data di consegna</string>
-    <string name="settings_reminders_delayed_caption">La mattina in cui un ordine in ritardo deve arrivare</string>
+    <string name="settings_reminders_enabled">Invia promemoria</string>
     <string name="settings_reminders_time">Orario</string>
     <string name="settings_reminders_time_confirm">OK</string>
     <string name="settings_reminders_time_cancel">Annulla</string>
     <string name="settings_reminders_blocked">Le notifiche di Tsundoku sono disattivate.</string>
     <string name="settings_reminders_open_settings">Apri impostazioni</string>
-    <string name="settings_reminders_new_volumes">Nuovi volumi annunciati</string>
-    <string name="settings_reminders_new_volumes_caption">La mattina dopo l'annuncio di un volume delle tue serie</string>
-    <string name="settings_reminders_out_this_month">Esce questo mese</string>
-    <string name="settings_reminders_out_this_month_caption">Il giorno 1, per i volumi annunciati che non hai ordinato</string>
+    <string name="nav_account">Account</string>
+    <string name="account_section_profile">PROFILO</string>
+    <string name="account_section_sign_in">ACCESSO</string>
+    <string name="settings_reminders_off">Disattivati</string>
+    <string name="settings_reminders_on_at">Attivi · %1$s</string>
+    <string name="settings_reminders_section_categories">AVVISAMI PER</string>
+    <string name="settings_reminders_sound_cd">Suono e pop-up: %1$s</string>
 </resources>

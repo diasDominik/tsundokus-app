@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Prema vašim prijašnjim dostavama, očekivalo se oko %1$s. Dodirnite da biste prijavili kašnjenje ili narudžbu označili kao primljenu.</string>
     <string name="reminder_delayed_title">%1$s – dostava je bila predviđena za danas</string>
     <string name="reminder_delayed_body">Dostava je odgođena za danas. Dodirnite da provjerite.</string>
-    <string name="reminder_channel_name">Podsjetnici</string>
-    <string name="reminder_channel_description">Narudžbe koje kasne ili su dosegle novi datum dostave</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d svezak</item>
         <item quantity="few">%1$d sveska</item>

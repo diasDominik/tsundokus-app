@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Pagal ankstesnius pristatymus buvo numatyta apie %1$s. Palieskite, kad praneštumėte apie vėlavimą arba pažymėtumėte kaip gautą.</string>
     <string name="reminder_delayed_title">Šiandien turėjo atvykti: %1$s</string>
     <string name="reminder_delayed_body">Pristatymas perkeltas į šiandien. Palieskite, kad patikrintumėte.</string>
-    <string name="reminder_channel_name">Priminimai</string>
-    <string name="reminder_channel_description">Vėluojantys užsakymai ir tie, kurių nauja pristatymo data jau atėjo</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d tomas</item>
         <item quantity="few">%1$d tomai</item>

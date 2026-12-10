@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Ei valuuttoja haulla ”%1$s”</string>
     <string name="currency_picker_close">Sulje</string>
     <string name="currency_field_cd">Valuutta: %1$s. Vaihda</string>
+    <string name="reminder_category_overdue">Myöhässä olevat tilaukset</string>
+    <string name="reminder_category_overdue_caption">3 päivää arvioidun päivän jälkeen, jos tilaus ei ole saapunut</string>
+    <string name="reminder_category_delayed">Uusi toimituspäivä koittaa</string>
+    <string name="reminder_category_delayed_caption">Sen päivän aamuna, jolloin siirtyneen tilauksen pitäisi saapua</string>
+    <string name="reminder_category_new_volume">Uusia osia ilmoitettu</string>
+    <string name="reminder_category_new_volume_caption">Aamulla sen jälkeen, kun kustantaja ilmoittaa sarjasi uudesta osasta</string>
+    <string name="reminder_category_out_this_month">Ilmestyy tässä kuussa</string>
+    <string name="reminder_category_out_this_month_caption">Kuun 1. päivänä ilmoitetuista osista, joita et ole tilannut</string>
 </resources>
