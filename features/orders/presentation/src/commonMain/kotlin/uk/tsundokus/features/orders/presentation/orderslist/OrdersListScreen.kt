@@ -96,6 +96,7 @@ import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.spacer.VerticalSpacer
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 import uk.tsundokus.core.presentation.navigation.HideFab
+import uk.tsundokus.core.presentation.navigation.bottomBarClearance
 import uk.tsundokus.core.presentation.util.ObserveAsEvents
 import uk.tsundokus.core.presentation.util.SnackbarController
 import uk.tsundokus.core.presentation.util.UiText
@@ -677,7 +678,14 @@ private fun OrdersLazyColumn(
         modifier = Modifier.fillMaxSize().listKeyboardNavigation(state, onAction, onOrderClick),
         // The Add-order button floats over the bottom-right corner of this list; without room
         // below the last row it sat on that row's price and reading badge for good.
-        contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = FAB_CLEARANCE),
+        contentPadding =
+            PaddingValues(
+                start = 16.dp,
+                top = 8.dp,
+                end = 16.dp,
+                bottom =
+                    FAB_CLEARANCE + bottomBarClearance(),
+            ),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         state.grouped.forEach { (status, orders) ->

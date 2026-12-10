@@ -36,6 +36,7 @@ mlkit-text-recognition = "19.0.2"
 turbine = "1.2.1"
 kotlinxCoroutinesSwing = "1.11.0"
 ksafe = "3.3.2"
+haze = "2.2.0"
 ksp = "2.3.15"
 ktlint = "15.0.0"
 ktlint-version = "1.8.0"
@@ -109,6 +110,8 @@ kotlinx-browser = { module = "org.jetbrains.kotlinx:kotlinx-browser", version.re
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 turbine = { module = "app.cash.turbine:turbine", version.ref = "turbine" }
 ksafe = { module = "eu.anifantakis:ksafe", version.ref = "ksafe" }
+haze = { module = "dev.chrisbanes.haze:haze", version.ref = "haze" }
+haze-glass = { module = "dev.chrisbanes.haze:haze-glass", version.ref = "haze" }
 kscan = { module = "io.github.ismai117:KScan", version.ref = "kscan" }
 androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camerax" }
 androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camerax" }

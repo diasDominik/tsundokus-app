@@ -44,6 +44,8 @@ kotlin {
             implementation(libs.jetbrains.lifecycle.viewmodel.navigation3)
             implementation(libs.kotlinx.serialization.json)
             implementation(libs.ksafe)
+            implementation(libs.haze)
+            implementation(libs.haze.glass)
             implementation(libs.jetbrains.material3.adaptive)
             implementation(libs.coil.compose)
             implementation(libs.coil.network.ktor)

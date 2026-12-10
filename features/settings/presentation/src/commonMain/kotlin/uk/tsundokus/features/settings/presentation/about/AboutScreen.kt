@@ -25,6 +25,7 @@ import tsundokuapp.features.settings.presentation.generated.resources.about_vers
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.spacer.VerticalSpacer
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
+import uk.tsundokus.core.presentation.navigation.bottomBarClearance
 import uk.tsundokus.features.settings.presentation.AppInfo
 
 @Composable
@@ -39,7 +40,8 @@ internal fun AboutScreen(modifier: Modifier = Modifier) {
             modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(16.dp)
+                .padding(bottom = bottomBarClearance()),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(

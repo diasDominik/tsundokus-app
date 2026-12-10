@@ -35,6 +35,7 @@ import tsundokuapp.features.orders.presentation.generated.resources.series_detai
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 import uk.tsundokus.core.domain.preferences.AppCurrency
+import uk.tsundokus.core.presentation.navigation.bottomBarClearance
 import uk.tsundokus.features.orders.domain.announcements.AnnouncedVolume
 import uk.tsundokus.features.orders.domain.announcements.UpcomingVolume
 import uk.tsundokus.features.orders.domain.announcements.upcomingVolumes
@@ -81,7 +82,14 @@ private fun ComingUpScreen(
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier = Modifier.widthIn(max = LIST_MAX_WIDTH).fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
+            contentPadding =
+                PaddingValues(
+                    start = 16.dp,
+                    top = 16.dp,
+                    end = 16.dp,
+                    bottom =
+                        16.dp + bottomBarClearance(),
+                ),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             groups.forEachIndexed { index, group ->

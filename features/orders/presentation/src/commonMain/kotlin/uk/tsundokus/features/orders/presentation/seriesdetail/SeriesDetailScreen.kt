@@ -62,6 +62,7 @@ import uk.tsundokus.core.designsystem.buttons.TsundokuButton
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 import uk.tsundokus.core.domain.preferences.AppCurrency
+import uk.tsundokus.core.presentation.navigation.bottomBarClearance
 import uk.tsundokus.features.orders.domain.announcements.AnnouncedVolume
 import uk.tsundokus.features.orders.domain.dates.todayIso
 import uk.tsundokus.features.orders.domain.models.Order
@@ -171,7 +172,12 @@ private fun SeriesDetailScreen(
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(
-            modifier = Modifier.widthIn(max = DETAIL_MAX_WIDTH).fillMaxWidth().padding(16.dp),
+            modifier =
+                Modifier
+                    .widthIn(max = DETAIL_MAX_WIDTH)
+                    .fillMaxWidth()
+                    .padding(16.dp)
+                    .padding(bottom = bottomBarClearance()),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             SeriesHeader(series)
