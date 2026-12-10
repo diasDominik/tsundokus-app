@@ -1,0 +1,4 @@
+• Se vilka nästa volymer som har annonserats i dina serier (tyska utgåvor, från Tysklands nationalbibliotek), med månad och pris. Beställ en med ett tryck, se alla i den nya kalendern ”Kommande” och få en påminnelse när en annonseras eller kommer ut.
+• När du söker upp en bok fylls nu även cirkapriset i.
+• Konto och Påminnelser har egna sidor i Inställningar: välj vilka påminnelser du får och, på Android, deras ljud.
+• Nytt flytande navigeringsfält på telefoner.
