@@ -1,0 +1,4 @@
+• Consulta los próximos tomos anunciados de tus series (ediciones alemanas, de la Biblioteca Nacional de Alemania), con mes y precio. Pide uno con un toque, míralos todos en el nuevo calendario «Próximamente» y recibe un aviso cuando se anuncie o salga uno.
+• Al buscar un libro ahora también se rellena su precio de venta.
+• Cuenta y Recordatorios tienen sus propias páginas en Ajustes: elige qué recordatorios recibes y, en Android, su sonido.
+• Nueva barra de navegación flotante en móviles.
