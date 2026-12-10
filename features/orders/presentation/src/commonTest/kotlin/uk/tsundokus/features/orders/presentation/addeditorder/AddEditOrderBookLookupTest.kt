@@ -57,6 +57,8 @@ private val book =
         hasCover = true,
     )
 
+private val pricedBook = book.copy(price = 594.0, currency = AppCurrency.fromCode("JPY"))
+
 private class SavingOrderRepository(
     private val existing: Order? = null,
 ) : OrderRepository {
@@ -183,6 +185,51 @@ class AddEditOrderBookLookupTest {
             // The second book has no volume or release date: the first book's are gone, not kept.
             assertEquals("", state.volume)
             assertEquals("", state.releaseDate)
+        }
+
+    @Test
+    fun `a book's list price fills the price in its own currency`() =
+        runTest(dispatcher) {
+            val sut = viewModel(FakeBookRepository(mapOf(ISBN to pricedBook)))
+            advanceUntilIdle()
+
+            sut.onAction(AddEditOrderAction.OnIsbnScanned(ISBN))
+            advanceUntilIdle()
+
+            assertEquals("594", sut.state.value.price)
+            assertEquals(AppCurrency.fromCode("JPY"), sut.state.value.currency)
+        }
+
+    @Test
+    fun `the list price goes again with the book it came with`() =
+        runTest(dispatcher) {
+            val sut = viewModel(FakeBookRepository(mapOf(ISBN to pricedBook, OTHER_ISBN to otherBook)))
+            advanceUntilIdle()
+
+            sut.onAction(AddEditOrderAction.OnIsbnRead(ISBN))
+            advanceUntilIdle()
+            sut.onAction(AddEditOrderAction.OnIsbnRead(OTHER_ISBN))
+            advanceUntilIdle()
+
+            assertEquals("", sut.state.value.price)
+            assertEquals(AppCurrency.EUR, sut.state.value.currency)
+        }
+
+    @Test
+    fun `a price or currency the user set keeps the list price out`() =
+        runTest(dispatcher) {
+            val typed = viewModel(FakeBookRepository(mapOf(ISBN to pricedBook)))
+            val picked = viewModel(FakeBookRepository(mapOf(ISBN to pricedBook)))
+            advanceUntilIdle()
+            typed.onAction(AddEditOrderAction.OnPriceChange("5.00"))
+            picked.onAction(AddEditOrderAction.OnCurrencySelected(AppCurrency.USD))
+
+            typed.onAction(AddEditOrderAction.OnIsbnScanned(ISBN))
+            picked.onAction(AddEditOrderAction.OnIsbnScanned(ISBN))
+            advanceUntilIdle()
+
+            assertEquals("5.00" to AppCurrency.EUR, typed.state.value.price to typed.state.value.currency)
+            assertEquals("" to AppCurrency.USD, picked.state.value.price to picked.state.value.currency)
         }
 
     @Test

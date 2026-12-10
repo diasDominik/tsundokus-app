@@ -491,6 +491,15 @@ class AddEditOrderViewModel(
         )
     }
 
+    /** The book's list price, on the same terms as [withSeriesPrice]. */
+    private fun AddEditOrderState.withListPrice(book: BookInfo): AddEditOrderState {
+        val price = book.price ?: return this
+        val bookCurrency = book.currency ?: return this
+        val pickedOtherCurrency = currency != pristine.currency && currency != bookCurrency
+        if (isEdit || this.price.isNotBlank() || pickedOtherCurrency) return this
+        return copy(currency = bookCurrency, price = formatAmount(price, bookCurrency.decimals))
+    }
+
     /** Drops the "required" errors of fields that have been filled in for the user. */
     private fun AddEditOrderState.clearingFilled(): AddEditOrderState =
         copy(errors = errors.filterNot { field -> valueOf(field).isNotBlank() }.toSet())
@@ -519,7 +528,8 @@ class AddEditOrderViewModel(
 
     /**
      * Fills only the blank fields: whatever the user typed — before or while the lookup ran — is the
-     * better answer. What the book databases don't know, the user's orders of that series may. Goes
+     * better answer. What the book databases don't know, the user's orders of that series may; the
+     * book's list price comes before the price the user paid for the series last time. Goes
      * through [updateForm] so it counts as an edit like any other.
      *
      * What an earlier lookup filled in for another ISBN is taken out first, so a second pick doesn't
@@ -546,7 +556,8 @@ class AddEditOrderViewModel(
                             volume = cleared.volume.ifBlank { book.volume.orEmpty() },
                             releaseDate = cleared.releaseDate.ifBlank { book.releaseDate.orEmpty() },
                             coverIsbn = if (book.hasCover) book.isbn else cleared.coverIsbn,
-                        ).withSeriesDetails()
+                        ).withListPrice(book)
+                        .withSeriesDetails()
                         .clearingFilled()
                 }
             // Recomputed in full should the update be retried, so this always matches what is kept.
