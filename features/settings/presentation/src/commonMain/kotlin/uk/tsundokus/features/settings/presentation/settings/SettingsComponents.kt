@@ -35,6 +35,7 @@ import tsundokuapp.features.settings.presentation.generated.resources.settings_a
 import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 import uk.tsundokus.core.designsystem.spacer.HorizontalSpacer
 import uk.tsundokus.core.designsystem.spacer.VerticalSpacer
+import uk.tsundokus.core.presentation.navigation.bottomBarClearance
 
 internal val SETTINGS_ICON_SIZE = 20.dp
 
@@ -48,7 +49,12 @@ internal fun SettingsPage(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(
-            modifier = Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 16.dp),
+            modifier =
+                Modifier
+                    .widthIn(max = 600.dp)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+                    .padding(bottom = bottomBarClearance()),
             content = content,
         )
     }

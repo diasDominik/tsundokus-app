@@ -59,6 +59,7 @@ import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.spacer.VerticalSpacer
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 import uk.tsundokus.core.presentation.navigation.TopBarActions
+import uk.tsundokus.core.presentation.navigation.bottomBarClearance
 import uk.tsundokus.core.presentation.util.ObserveAsEvents
 import uk.tsundokus.core.presentation.util.SnackbarController
 import uk.tsundokus.features.orders.domain.models.Order
@@ -183,7 +184,14 @@ private fun OrderDetailScreen(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         contentAlignment = Alignment.TopCenter,
     ) {
-        Column(modifier = Modifier.widthIn(max = DETAIL_MAX_WIDTH).fillMaxWidth().padding(16.dp)) {
+        Column(
+            modifier =
+                Modifier
+                    .widthIn(max = DETAIL_MAX_WIDTH)
+                    .fillMaxWidth()
+                    .padding(16.dp)
+                    .padding(bottom = bottomBarClearance()),
+        ) {
             OrderDetailContent(
                 state = state,
                 order = order,

@@ -69,6 +69,7 @@ import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.spacer.HorizontalSpacer
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
+import uk.tsundokus.core.presentation.navigation.bottomBarClearance
 import uk.tsundokus.core.presentation.util.ObserveAsEvents
 import uk.tsundokus.core.presentation.util.SnackbarController
 import uk.tsundokus.features.orders.domain.models.Order
@@ -259,7 +260,7 @@ private fun SeriesListContent(
         else -> {
             LazyColumn(
                 state = listState,
-                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp + bottomBarClearance()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 items(items = state.series, key = Series::key) { series ->

@@ -1,10 +1,6 @@
 package uk.tsundokus.composeapp
-import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 
 import androidx.compose.animation.ContentTransform
-import coil3.ImageLoader
-import coil3.compose.setSingletonImageLoaderFactory
-import coil3.network.ktor3.KtorNetworkFetcherFactory
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -16,30 +12,40 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.ShortNavigationBarItem
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteItem
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -53,14 +59,11 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.jetbrains.compose.resources.stringResource
-import tsundokuapp.composeapp.generated.resources.Res
-import tsundokuapp.composeapp.generated.resources.back
-import tsundokuapp.composeapp.generated.resources.new_order
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavEntryDecorator
@@ -70,16 +73,37 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import androidx.savedstate.serialization.SavedStateConfiguration
+import coil3.ImageLoader
+import coil3.compose.setSingletonImageLoaderFactory
+import coil3.network.ktor3.KtorNetworkFetcherFactory
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
+import kotlinx.serialization.modules.plus
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.KoinApplication
+import org.koin.compose.viewmodel.koinViewModel
+import org.koin.plugin.module.dsl.koinConfiguration
+import tsundokuapp.composeapp.generated.resources.Res
+import tsundokuapp.composeapp.generated.resources.back
+import tsundokuapp.composeapp.generated.resources.new_order
 import uk.tsundokus.composeapp.deeplink.DeepLinkHandler
 import uk.tsundokus.composeapp.deeplink.buildDeepLinkMatchers
 import uk.tsundokus.composeapp.deeplink.matchOrNull
-import uk.tsundokus.composeapp.share.ShareHandler
 import uk.tsundokus.composeapp.di.TsundokuKoinApp
+import uk.tsundokus.composeapp.navigation.FLOATING_BAR_GAP
+import uk.tsundokus.composeapp.navigation.FLOATING_BAR_HEIGHT
+import uk.tsundokus.composeapp.navigation.FloatingNavigationBar
+import uk.tsundokus.composeapp.navigation.NavigationChrome
 import uk.tsundokus.composeapp.navigation.PlatformBackHandler
+import uk.tsundokus.composeapp.navigation.navigationChrome
 import uk.tsundokus.composeapp.navigation.rememberScreenTopBarNavEntryDecorator
+import uk.tsundokus.composeapp.navigation.usesFloatingNavigationBar
+import uk.tsundokus.composeapp.share.ShareHandler
+import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 import uk.tsundokus.core.domain.preferences.ThemeMode
 import uk.tsundokus.core.presentation.navigation.FabAction
+import uk.tsundokus.core.presentation.navigation.LocalBottomBarClearance
 import uk.tsundokus.core.presentation.navigation.LocalTopBarActionsController
 import uk.tsundokus.core.presentation.navigation.LoggedIn
 import uk.tsundokus.core.presentation.navigation.ScreenWithFab
@@ -110,10 +134,6 @@ import uk.tsundokus.features.orders.presentation.navigation.ordersSerializersMod
 import uk.tsundokus.features.settings.presentation.navigation.Settings
 import uk.tsundokus.features.settings.presentation.navigation.settingsGraph
 import uk.tsundokus.features.settings.presentation.navigation.settingsSerializersModule
-import kotlinx.serialization.modules.plus
-import org.koin.compose.KoinApplication
-import org.koin.compose.viewmodel.koinViewModel
-import org.koin.plugin.module.dsl.koinConfiguration
 
 private val savedStateConfiguration = SavedStateConfiguration {
     serializersModule = authSerializersModule + ordersSerializersModule + settingsSerializersModule
@@ -319,12 +339,25 @@ fun App() {
                 // tabs drops the screen without its unsaved-changes guard ever being asked. Without
                 // the bar, the ✕ (and Back) are the way out, and both go through that guard.
                 val isTaskScreen = (currentKey as? ScreenWithTopBar)?.topBarAction == TopBarAction.Close
-                val navigationSuiteType =
-                    if (isKeyboardOpen || isTaskScreen) {
-                        NavigationSuiteType.None
-                    } else {
-                        NavigationSuiteScaffoldDefaults.navigationSuiteType(currentWindowAdaptiveInfoV2())
-                    }
+                val adaptiveInfo = currentWindowAdaptiveInfoV2()
+                val chrome =
+                    navigationChrome(
+                        windowSizeClass = adaptiveInfo.windowSizeClass,
+                        suiteType = NavigationSuiteScaffoldDefaults.navigationSuiteType(adaptiveInfo),
+                        floatingSupported = usesFloatingNavigationBar,
+                        hidden = isKeyboardOpen || isTaskScreen,
+                    )
+                val floatingBar = chrome is NavigationChrome.Floating
+                val fabBesideBar = (chrome as? NavigationChrome.Floating)?.fabBesideBar == true
+                val navigationSuiteType = (chrome as? NavigationChrome.Suite)?.type ?: NavigationSuiteType.None
+                // The tab the stack is currently under, not just the top key: a detail entry
+                // stacked on a tab must keep that tab lit.
+                val activeTab = backStack.lastOrNull { it is TopLevelTab }
+                val fabScreen = (currentKey as? ScreenWithFab)?.takeUnless { topBarActions.isFabHiddenFor(currentKey) }
+                val navigationBarInset = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+                val barBackdrop = rememberHazeState()
+                val barClearance =
+                    if (floatingBar) navigationBarInset + FLOATING_BAR_GAP + FLOATING_BAR_HEIGHT else 0.dp
                 // Desktop and web have no back gesture and no hardware back key, so the shell offers
                 // the two shortcuts people reach for: Escape to leave a screen, Ctrl/Cmd+N to start
                 // an order. Escape is routed through the current screen's own close handler when it
@@ -347,7 +380,6 @@ fun App() {
                             event.isCommandOrControlPressed && event.key == Key.N -> {
                                 // Only where the FAB offers the same thing, so the shortcut never
                                 // stacks a second Add-order screen on top of the first.
-                                val fabScreen = (currentKey as? ScreenWithFab)?.takeUnless { topBarActions.isFabHiddenFor(currentKey) }
                                 if (fabScreen?.fabAction == FabAction.AddOrder) {
                                     backStack.add(AddOrder())
                                     true
@@ -365,9 +397,6 @@ fun App() {
                     modifier = Modifier.imePadding().then(shellShortcuts),
                     navigationSuiteType = navigationSuiteType,
                     navigationItems = {
-                        // The tab the stack is currently under, not just the top key: a detail entry
-                        // stacked on a tab must keep that tab lit.
-                        val activeTab = backStack.lastOrNull { it is TopLevelTab }
                         topLevelTabs.forEach { tab ->
                             val selected = activeTab == tab
                             NavigationSuiteItem(
@@ -381,41 +410,63 @@ fun App() {
                                         contentDescription = tab.label.asString(),
                                     )
                                 },
-                                label = { Text(tab.label.asString()) },
+                                label = null,
                             )
                         }
                     },
                     primaryActionContent = {
-                        val fabScreen = (currentKey as? ScreenWithFab)?.takeUnless { topBarActions.isFabHiddenFor(currentKey) }
-                        if (fabScreen != null) {
-                            FloatingActionButton(
-                                modifier = Modifier.padding(start = 16.dp),
-                                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                                onClick = {
-                                    when (fabScreen.fabAction) {
-                                        FabAction.AddOrder -> backStack.add(AddOrder())
-                                    }
-                                },
-                            ) {
-                                Icon(
-                                    imageVector = TsundokuIcons.Add,
-                                    contentDescription = stringResource(Res.string.new_order),
-                                )
+                        when {
+                            // The floating bar's button sits in the content Scaffold, above the bar.
+                            floatingBar -> Unit
+
+                            fabScreen != null -> {
+                                AddOrderFab(fabScreen, onAddOrder = { backStack.add(AddOrder()) }, Modifier.padding(start = 16.dp))
                             }
-                        } else if (navigationSuiteType != NavigationSuiteType.NavigationBar) {
-                            // Reserve the FAB's footprint so the rail/drawer items don't jump
-                            // vertically when the FAB is shown/hidden across tabs.
-                            Spacer(modifier = Modifier.padding(start = 16.dp).size(56.dp))
+
+                            navigationSuiteType != NavigationSuiteType.NavigationBar -> {
+                                // Reserve the FAB's footprint so the rail/drawer items don't jump
+                                // vertically when the FAB is shown/hidden across tabs.
+                                Spacer(modifier = Modifier.padding(start = 16.dp).size(56.dp))
+                            }
                         }
                     },
                 ) {
                     Scaffold(
-                        snackbarHost = { SnackbarHost(snackbarHostState) },
+                        snackbarHost = {
+                            SnackbarHost(
+                                snackbarHostState,
+                                Modifier.padding(bottom = if (floatingBar) FLOATING_BAR_GAP + FLOATING_BAR_HEIGHT else 0.dp),
+                            )
+                        },
+                        floatingActionButton = {
+                            if (floatingBar && !fabBesideBar && fabScreen != null) {
+                                AddOrderFab(
+                                    fabScreen,
+                                    onAddOrder = { backStack.add(AddOrder()) },
+                                    Modifier.padding(bottom = FLOATING_BAR_GAP + FLOATING_BAR_HEIGHT),
+                                    overFloatingBar = true,
+                                )
+                            }
+                        },
                     ) { padding ->
-                        CompositionLocalProvider(LocalTopBarActionsController provides topBarActions) {
+                        val layoutDirection = LocalLayoutDirection.current
+                        // With the floating bar, screens run to the bottom edge and scroll underneath it.
+                        val contentPadding =
+                            if (floatingBar) {
+                                PaddingValues(
+                                    start = padding.calculateStartPadding(layoutDirection),
+                                    top = padding.calculateTopPadding(),
+                                    end = padding.calculateEndPadding(layoutDirection),
+                                )
+                            } else {
+                                padding
+                            }
+                        CompositionLocalProvider(
+                            LocalTopBarActionsController provides topBarActions,
+                            LocalBottomBarClearance provides barClearance,
+                        ) {
                             NavDisplay(
-                                modifier = Modifier.fillMaxSize().padding(padding),
+                                modifier = Modifier.fillMaxSize().padding(contentPadding).hazeSource(barBackdrop),
                                 backStack = backStack,
                                 onBack = { backStack.removeLastOrNull() },
                                 entryDecorators = rememberEntryDecorators(backStack),
@@ -458,6 +509,39 @@ fun App() {
                                     )
                                 },
                             )
+                        }
+                    }
+                    if (floatingBar) {
+                        Row(
+                            modifier = Modifier.fillMaxSize().padding(bottom = navigationBarInset + FLOATING_BAR_GAP),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.Bottom,
+                        ) {
+                            FloatingNavigationBar(backdrop = barBackdrop, modifier = Modifier.weight(1f, fill = false)) {
+                                topLevelTabs.forEach { tab ->
+                                    val selected = activeTab == tab
+                                    ShortNavigationBarItem(
+                                        modifier = Modifier.weight(1f).testTag("tab:$tab"),
+                                        selected = selected,
+                                        onClick = { openTab(tab) },
+                                        icon = {
+                                            Icon(
+                                                imageVector = if (selected) tab.selectedIcon else tab.icon,
+                                                contentDescription = tab.label.asString(),
+                                            )
+                                        },
+                                        label = null,
+                                    )
+                                }
+                            }
+                            if (fabBesideBar && fabScreen != null) {
+                                AddOrderFab(
+                                    fabScreen,
+                                    onAddOrder = { backStack.add(AddOrder()) },
+                                    Modifier.padding(end = 16.dp, bottom = (FLOATING_BAR_HEIGHT - 56.dp) / 2),
+                                    overFloatingBar = true,
+                                )
+                            }
                         }
                     }
                 }
@@ -504,5 +588,33 @@ fun App() {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun AddOrderFab(
+    fabScreen: ScreenWithFab,
+    onAddOrder: () -> Unit,
+    modifier: Modifier = Modifier,
+    overFloatingBar: Boolean = false,
+) {
+    FloatingActionButton(
+        modifier = modifier,
+        // Round with a light shadow, so it sits with the pill-shaped glass bar instead of towering over it.
+        shape = if (overFloatingBar) CircleShape else FloatingActionButtonDefaults.shape,
+        elevation =
+            if (overFloatingBar) FloatingActionButtonDefaults.loweredElevation() else FloatingActionButtonDefaults.elevation(),
+        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        containerColor = MaterialTheme.colorScheme.primaryContainer,
+        onClick = {
+            when (fabScreen.fabAction) {
+                FabAction.AddOrder -> onAddOrder()
+            }
+        },
+    ) {
+        Icon(
+            imageVector = TsundokuIcons.Add,
+            contentDescription = stringResource(Res.string.new_order),
+        )
     }
 }
