@@ -36,10 +36,6 @@ import uk.tsundokus.core.presentation.date.formatShortMonthYear
 import uk.tsundokus.features.orders.domain.stats.SpendBucket
 import uk.tsundokus.features.orders.presentation.components.amountLabel
 
-/**
- * Spend as a bar per month (or year). The newest bar with any spend is picked to start with; tapping
- * another picks it, and the picked bar's amount shows above the chart.
- */
 @Composable
 internal fun SpendBarChart(
     buckets: List<SpendBucket>,
@@ -136,7 +132,6 @@ internal fun SpendBarChart(
 
 private val CHART_HEIGHT = 112.dp
 
-/** How much of its slot a bar fills; the rest is the gap between bars. */
 private const val BAR_SHARE = 0.6f
 
 @PreviewThemes

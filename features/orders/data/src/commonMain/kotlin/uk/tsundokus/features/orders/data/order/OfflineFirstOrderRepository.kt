@@ -123,19 +123,17 @@ class OfflineFirstOrderRepository(
         return Result.Success(order)
     }
 
-    /** Fire-and-forget push: promptly drains when online, silently stays queued when offline. */
     private fun triggerSync() {
         appScope.launch { sync() }
     }
 
-    /** Drain the outbox, then pull the server delta. Serialized so concurrent triggers don't race. */
+    // Serialized so concurrent triggers don't race.
     private suspend fun sync(): EmptyResult<DataError.Remote> =
         syncMutex.withLock {
             drainOutbox()?.let { return@withLock Result.Failure(it) }
             pullDelta()
         }
 
-    /** Replays queued writes oldest-first. Returns the first error (keeping the rest for retry). */
     private suspend fun drainOutbox(): DataError.Remote? {
         outboxDao.getAll().forEach { op ->
             when (op.type) {

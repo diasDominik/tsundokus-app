@@ -12,7 +12,6 @@ fun SettingsDto.toDomain(): AppSettings =
         isCurrencyChosen = currencyChosen,
     )
 
-/** Server transmits the enum name (LIGHT/DARK/SYSTEM); fall back to SYSTEM on anything unexpected. */
 private fun String.toThemeMode(): ThemeMode =
     runCatching {
         ThemeMode.valueOf(this)

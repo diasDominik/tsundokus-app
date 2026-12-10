@@ -2,7 +2,6 @@ package uk.tsundokus.features.orders.domain.series
 
 import uk.tsundokus.features.orders.domain.models.Order
 
-/** An order's title with any volume number taken off, and that number. */
 data class TitledVolume(
     val title: String,
     val number: Int?,
@@ -17,7 +16,6 @@ data class TitledVolume(
  *   orders without an ISBN — so "Fahrenheit 451" with its ISBN stays a title, not volume 451.
  */
 object VolumeNumber {
-    /** A volume number as it appears in a volume field or title. */
     internal val NUMBER = Regex("""\d{1,4}""")
     private val MARKED =
         Regex("""^(.+?)[\s.,:=　]*(?:vol(?:ume)?\.?\s*|第\s*)(\d{1,4})\s*巻?$""", RegexOption.IGNORE_CASE)

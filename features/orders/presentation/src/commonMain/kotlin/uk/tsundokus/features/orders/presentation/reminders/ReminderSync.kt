@@ -16,11 +16,7 @@ import uk.tsundokus.features.orders.domain.announcements.AnnouncementRepository
 import uk.tsundokus.features.orders.domain.dates.todayIso
 import uk.tsundokus.features.orders.domain.order.OrderRepository
 
-/**
- * Keeps the scheduled reminders in step with the orders and the reminder settings. Everything is
- * worked out on the device from the cached orders; the system delivers them, so nothing runs in
- * between. Signed out, or with reminders off, the set is empty — which cancels what was scheduled.
- */
+// Signed out, or with reminders off, the set is empty, which cancels what was scheduled.
 @Single
 class ReminderSync(
     private val orderRepository: OrderRepository,
@@ -39,7 +35,6 @@ class ReminderSync(
 
     private var job: Job? = null
 
-    /** Idempotent: starts following orders and settings once, for the life of the app. */
     fun start() {
         if (job != null) return
         job =

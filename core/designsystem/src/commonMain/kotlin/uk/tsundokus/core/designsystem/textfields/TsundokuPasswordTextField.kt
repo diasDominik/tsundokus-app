@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.text.BasicSecureTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
@@ -36,25 +35,6 @@ import tsundokuapp.core.designsystem.generated.resources.show_password
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 
-/**
- * Tsundoku styled password text field built on top of [BasicSecureTextField] and
- * [TsundokuTextFieldLayout].
- *
- * Provides a consistent password-entry experience across the app with a toggleable
- * visibility icon, placeholder support, error styling, and an optional supporting message.
- *
- * @param state The [TextFieldState] that holds the current text and selection.
- * @param isPasswordVisible Whether the password is currently shown in plain text.
- * @param onToggleVisibilityClick Callback invoked when the user taps the show/hide icon.
- * @param modifier [Modifier] applied to the outer layout container.
- * @param placeholder Optional hint text displayed when the field is empty.
- * @param title Optional label displayed above the text field.
- * @param supportingText Optional helper or error message displayed below the text field.
- * @param isError When `true`, the field is styled to indicate a validation error.
- * @param enabled When `false`, the field is non-editable and visually dimmed.
- * @param contentType The content type for the text field, used for autofill purposes.
- * @param onFocusChanged Callback invoked when the field's focus state changes.
- */
 @Composable
 fun TsundokuPasswordTextField(
     state: TextFieldState,

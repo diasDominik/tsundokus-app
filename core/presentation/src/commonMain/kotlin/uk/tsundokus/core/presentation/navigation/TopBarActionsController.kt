@@ -9,17 +9,8 @@ import androidx.navigation3.runtime.NavKey
 import uk.tsundokus.core.presentation.util.UiText
 
 /**
- * Lets a routed screen contribute to the host scaffold's single top bar at runtime — for parts that
- * need live callbacks/state that the declarative [ScreenWithTopBar] NavKey can't express.
- *
- * Two channels, both keyed by [NavKey] so the scaffold only ever shows the *current* destination's
- * (and predictive-back previews of other screens never clobber it):
- * - [TopBarActions]: trailing actions appended to the declarative top bar (e.g. Save).
- * - [OverrideTopBar]: a full top bar (title + nav icon + actions) that *replaces* the declarative
- *   one while present — used for in-screen sub-views like the split editor.
- *
- * It also carries the one piece of shell chrome below the top bar a screen may need to switch off:
- * [HideFab], for a [ScreenWithFab] in a mode where its primary action doesn't apply.
+ * Keyed by [NavKey] so the scaffold only shows the current destination's, and predictive-back previews of
+ * other screens never clobber it.
  */
 class TopBarActionsController {
     private val actions = mutableStateMapOf<NavKey, @Composable () -> Unit>()
@@ -64,7 +55,6 @@ class TopBarActionsController {
     fun isFabHiddenFor(key: NavKey?): Boolean = key != null && fabHidden[key] == true
 }
 
-/** A full top-bar specification a screen can install over the declarative one. */
 class ScreenTopBarSpec(
     val title: UiText,
     val navigationAction: TopBarAction,
@@ -74,11 +64,7 @@ class ScreenTopBarSpec(
 
 val LocalTopBarActionsController = staticCompositionLocalOf<TopBarActionsController?> { null }
 
-/**
- * Publishes [content] as [key]'s trailing top-bar actions while in composition, clearing on dispose.
- * Re-published every recomposition so captured state (e.g. a submit flag) stays current. [key] is
- * the screen's own NavKey/route.
- */
+/** Re-published every recomposition so captured state (a submit flag, say) stays current. */
 @Composable
 fun TopBarActions(
     key: NavKey,
@@ -91,11 +77,6 @@ fun TopBarActions(
     }
 }
 
-/**
- * Replaces the declarative top bar for [key] with the given title/navigation/actions while in
- * composition, clearing on dispose. For in-screen sub-views (e.g. a split editor) that need their
- * own scaffold top bar without being a separate route.
- */
 @Composable
 fun OverrideTopBar(
     key: NavKey,
@@ -116,10 +97,6 @@ fun OverrideTopBar(
     }
 }
 
-/**
- * Hides [key]'s floating action button while in composition — e.g. while a list is in selection
- * mode, where adding an order is not what the screen is offering. Shown again on dispose.
- */
 @Composable
 fun HideFab(key: NavKey) {
     val controller = LocalTopBarActionsController.current ?: return

@@ -1,32 +1,21 @@
 import Foundation
 
-/// One unread volume in the pile widget's drawing.
-///
-/// Mirrors the Kotlin `WidgetPileBook` (features/orders/presentation, `PileBooks.kt`), and so does
-/// how dusty a volume looks and what tells one volume from the next: the iOS widget runs without
-/// Kotlin, so the rules are repeated here.
+/// Mirrors the Kotlin `WidgetPileBook`: the iOS widget runs without Kotlin, so the dust and look rules are
+/// repeated here.
 struct WidgetPileBook: Decodable {
     var id: String
-    /// When it arrived (ISO `yyyy-MM-dd`); blank when that was never recorded.
     var since: String
-    /// Being read: pulled half out of the pile, bookmark in, no dust. Optional so a snapshot that
-    /// leaves it out still reads.
+    /// Optional so a snapshot that leaves it out still reads.
     var reading: Bool?
 
     var isReading: Bool { reading ?? false }
 }
 
-/// How neglected a volume in the pile looks, from how long it has waited.
 enum DustStage: Int, Comparable {
-    /// Under two weeks: fresh.
     case clean
-    /// Two weeks: a film of dust on top.
     case light
-    /// A month: thick dust, the colour going grey.
     case thick
-    /// Two months: cobwebs between it and the next one.
     case cobweb
-    /// Four months: bleached, sagging, and a spider has moved in.
     case spider
 
     static func < (lhs: DustStage, rhs: DustStage) -> Bool { lhs.rawValue < rhs.rawValue }
@@ -38,9 +27,7 @@ extension WidgetPileBook {
     static let cobwebFromDays = 60
     static let spiderFromDays = 120
 
-    /// How this volume looks on `today`. Worked out while drawing, not stored, so the dust keeps
-    /// settling while the app stays closed. One being read was just picked up: no dust. One with no
-    /// arrival date is left clean rather than guessed at.
+    /// Worked out while drawing, not stored, so the dust keeps settling while the app stays closed.
     func dust(on today: String) -> DustStage {
         if isReading { return .clean }
         guard let days = IsoDay.days(from: since, to: today) else { return .clean }
@@ -53,8 +40,7 @@ extension WidgetPileBook {
         }
     }
 
-    /// What tells this volume from the next, picked from its id the same way as on Android, so a
-    /// book looks the same every time the widget redraws.
+    /// Picked from the id the same way as on Android, so a book looks the same on every redraw.
     func look(colours: Int) -> PileBookLook {
         let hash = fnv1a(id)
 
@@ -70,17 +56,11 @@ extension WidgetPileBook {
     }
 }
 
-/// Fractions are of the pile's width or of a spine's thickness.
 struct PileBookLook {
-    /// Index into the drawing's spine colours.
     let colour: Int
-    /// How long the spine is, of the pile's width.
     let length: CGFloat
-    /// How far its middle sits from the pile's middle, of the pile's width; negative is left.
     let shift: CGFloat
-    /// Thicker or thinner than the average volume.
     let thickness: CGFloat
-    /// Lies the other way round: its page edges face out instead of its spine.
     let pagesOut: Bool
     /// Seed for the dust grains, so they don't move between redraws.
     let seed: UInt64
@@ -111,10 +91,8 @@ struct SeededRandom {
         return z ^ (z >> 31)
     }
 
-    /// In `0..<1`.
     mutating func nextFloat() -> CGFloat { CGFloat(next() >> 40) / CGFloat(1 << 24) }
 
-    /// In `0..<bound`.
     mutating func nextInt(_ bound: Int) -> Int { Int(next() % UInt64(bound)) }
 
     mutating func nextBool() -> Bool { next() & 1 == 0 }

@@ -20,7 +20,6 @@ import uk.tsundokus.features.orders.domain.series.Series
 import uk.tsundokus.features.orders.domain.series.toSeries
 import kotlin.time.Duration.Companion.seconds
 
-/** The collection by series, worked out from the cached orders — offline, no request of its own. */
 @KoinViewModel
 class SeriesListViewModel(
     private val orderRepository: OrderRepository,
@@ -73,7 +72,6 @@ class SeriesListViewModel(
         }
     }
 
-    /** Picking the active sort again reverses it, as on the Orders tab; a new sort starts in its own default. */
     private fun onSortSelected(picked: SeriesSort) {
         sort.value =
             sort.value.let { (current, direction) ->

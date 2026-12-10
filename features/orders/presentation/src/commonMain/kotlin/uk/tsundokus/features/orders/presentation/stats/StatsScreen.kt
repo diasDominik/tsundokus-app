@@ -115,7 +115,6 @@ fun StatsRoot(
     )
 }
 
-/** Cards in as many columns as fit: one on a phone, two or three on a tablet or desktop. */
 @Composable
 private fun StatsScreen(
     state: StatsState,
@@ -228,7 +227,6 @@ private fun StatCard(
     }
 }
 
-/** The tsundoku itself, so it stands out; a tap opens the Reading tab, where the pile is. */
 @Composable
 private fun PileCard(
     pile: PileStats,
@@ -347,10 +345,7 @@ private fun BigNumber(
     }
 }
 
-/**
- * The user's own currency gets the total and the chart; any other currency they buy in gets a line
- * underneath. Amounts are never converted, so they are never added together.
- */
+// Amounts are never converted, so they are never added together.
 @Composable
 private fun SpendCard(spend: List<CurrencySpend>) {
     StatCard(title = stringResource(Res.string.stats_spend_title)) {
@@ -399,7 +394,6 @@ private fun SpendCard(spend: List<CurrencySpend>) {
     }
 }
 
-/** "4 volumes · 9.50 € per volume · 19.00 € on the way", leaving out what doesn't apply. */
 @Composable
 private fun spendSummary(spend: CurrencySpend): String =
     listOfNotNull(
@@ -542,10 +536,7 @@ private fun RankedCard(
     }
 }
 
-/**
- * A thin bar filled to [fraction] over a faint track. Read out as [description] when given; otherwise
- * it only repeats the numbers beside it, so screen readers skip it.
- */
+// Without [description] it only repeats the numbers beside it, so screen readers skip it.
 @Composable
 private fun ProportionBar(
     fraction: Float,

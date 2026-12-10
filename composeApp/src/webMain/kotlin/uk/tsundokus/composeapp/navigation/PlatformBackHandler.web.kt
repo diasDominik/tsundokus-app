@@ -29,7 +29,6 @@ actual fun PlatformBackHandler(
     val currentOnBack by rememberUpdatedState(onBack)
 
     DisposableEffect(Unit) {
-        // Arm the sentinel: an extra history entry above the loaded page.
         window.history.pushState(null, "", window.location.href)
 
         val listener: (Event) -> Unit = {

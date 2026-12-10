@@ -11,10 +11,8 @@ import io.github.vinceglb.filekit.write
 import kotlinx.coroutines.CancellationException
 import uk.tsundokus.features.orders.domain.export.ExportedFile
 
-/**
- * The system "save to" dialog. FileKit launches it through an activity result registry, handed over
- * here rather than in MainActivity so the app module needn't know about FileKit.
- */
+// Gets the activity result registry here rather than in MainActivity, so the app module needn't know about
+// FileKit.
 @Composable
 actual fun rememberExportSaver(): ExportSaver {
     val registry = LocalActivityResultRegistryOwner.current?.activityResultRegistry

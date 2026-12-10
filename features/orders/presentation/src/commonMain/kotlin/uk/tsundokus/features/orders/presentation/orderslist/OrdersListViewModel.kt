@@ -145,7 +145,6 @@ class OrdersListViewModel(
         }
     }
 
-    /** Re-picking the current sort reverses it; picking a different one starts at its default. */
     private fun onSortSelected(sort: OrderSort) {
         viewModelScope.launch {
             val current = ordersPreferences.sort().first()

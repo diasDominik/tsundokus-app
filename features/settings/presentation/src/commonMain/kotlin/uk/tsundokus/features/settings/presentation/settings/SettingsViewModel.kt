@@ -36,7 +36,6 @@ class SettingsViewModel(
     private val reminderPreferences: ReminderPreferences,
     deviceCurrencyProvider: DeviceCurrencyProvider,
 ) : ViewModel() {
-    /** The device's own currency and the long-standing three, offered first in the picker. */
     private val suggestedCurrencies =
         listOfNotNull(deviceCurrencyProvider.currentCurrency(), AppCurrency.EUR, AppCurrency.USD, AppCurrency.GBP)
             .distinctBy(AppCurrency::code)
@@ -72,7 +71,6 @@ class SettingsViewModel(
     init {
         // Pull the latest server-owned settings; failures fall back to cached/default values.
         viewModelScope.launch { settingsRepository.fetch() }
-        // Refresh the signed-in account so the header name/email stay in sync with the server.
         viewModelScope.launch { accountService.getMe() }
     }
 

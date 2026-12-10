@@ -9,12 +9,8 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
 
 /**
- * Maps the order/reading domain enums onto Material 3 color roles and `material-icons-core`
- * icons. Loudness follows what needs attention: a delay is loudest, then a parcel on its way;
- * an order still waiting is warm but quiet, and a received or cancelled one recedes, its state
- * carried by the tinted icon rather than a filled colour. The reading states stay clear of the
- * status colours, so a row's two badges never look like one. Container/on-color pairs follow the design spec; icons fall back to the nearest icon
- * that ships in `material-icons-core` (the only icon dependency available).
+ * Loudness follows what needs attention: a delay is loudest, then a parcel on its way; received and
+ * cancelled recede. Reading states stay clear of the status colours, so a row's two badges never look like one.
  */
 
 @Composable
@@ -39,7 +35,6 @@ fun OrderStatus.onContainerColor(): Color =
         OrderStatus.CANCELLED -> MaterialTheme.colorScheme.outline
     }
 
-/** Stronger accent role used to tint the small date label on a row. */
 @Composable
 @ReadOnlyComposable
 fun OrderStatus.accentColor(): Color =
@@ -69,7 +64,6 @@ fun ReadState.onContainerColor(): Color =
         ReadState.READ -> MaterialTheme.colorScheme.onTertiary
     }
 
-/** Closest `material-icons-core` equivalent for each design Material Symbol. */
 fun OrderStatus.icon(): ImageVector =
     when (this) {
         OrderStatus.ORDERED -> TsundokuIcons.ShoppingCart

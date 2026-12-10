@@ -10,11 +10,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.rules.ExternalResource
 
-/**
- * Stands in for the Tsundoku server while the store screenshots are taken. It listens on the
- * device's localhost:8080, the server a debug build talks to (BASE_URL_HTTP), and answers just
- * the calls the app makes on the way to the screenshotted screens.
- */
+// Listens on the device's localhost:8080, the server a debug build talks to (BASE_URL_HTTP).
 internal class FakeTsundokuServer(
     private val library: DemoLibrary = DemoLibrary(),
 ) : ExternalResource() {

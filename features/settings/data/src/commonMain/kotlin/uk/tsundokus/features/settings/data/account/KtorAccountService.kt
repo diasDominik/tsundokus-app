@@ -73,7 +73,6 @@ class KtorAccountService(
             .delete<Unit>(route = "/api/auth/account")
             .asEmptyResult()
 
-    /** Keep the cached session in sync so the new profile/email shows everywhere immediately. */
     private fun syncSession(user: User) {
         sessionStorage.get()?.let { current ->
             sessionStorage.set(current.copy(user = user))

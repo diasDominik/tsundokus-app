@@ -3,8 +3,6 @@ import UserNotifications
 import WidgetKit
 import ComposeApp
 
-/// Receives taps on reminders (local notifications scheduled by the shared code) and hands their
-/// order link to the same deep-link path as a URL opened from outside.
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(
         _ application: UIApplication,
@@ -16,7 +14,6 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         return true
     }
 
-    // A reminder was tapped: open the order it is about.
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,

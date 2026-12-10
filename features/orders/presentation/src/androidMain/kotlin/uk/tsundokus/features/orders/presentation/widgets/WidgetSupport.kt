@@ -28,7 +28,6 @@ internal fun WidgetHeading(text: String) {
     )
 }
 
-/** Opens the app, on [link] when given — it is routed like any deep link. */
 internal fun openAppIntent(
     context: Context,
     link: String? = null,
@@ -40,7 +39,6 @@ internal fun openAppIntent(
     return launch
 }
 
-/** "today", "tomorrow", or the date the way the device's language writes a short day: "Thu 9 Oct". */
 internal suspend fun widgetDay(
     date: String,
     today: String,

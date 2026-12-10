@@ -11,7 +11,6 @@ import androidx.compose.ui.Modifier
 import org.jetbrains.compose.resources.stringResource
 import uk.tsundokus.features.orders.domain.models.ReadState
 
-/** Segmented control over the [ReadState] values (Want / Reading / Read). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ReadStateSegmented(

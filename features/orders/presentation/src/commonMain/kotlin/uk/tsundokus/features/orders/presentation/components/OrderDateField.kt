@@ -33,12 +33,7 @@ import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 import uk.tsundokus.features.orders.domain.dates.epochMillisFromIso
 import uk.tsundokus.features.orders.domain.dates.isoFromEpochMillis
 
-/**
- * Date input backed by the Material date picker. The value in/out is an ISO `yyyy-MM-dd` string
- * (blank when unset); the field renders it as `d MMM yyyy` and is read-only, so a date can only be
- * set through the picker or cleared through the trailing action — it can never hold a malformed
- * value.
- */
+// Read-only, so a date can only come from the picker and is never malformed.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun OrderDateField(

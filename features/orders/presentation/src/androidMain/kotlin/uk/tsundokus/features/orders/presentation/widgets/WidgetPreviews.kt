@@ -7,10 +7,7 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import uk.tsundokus.features.orders.domain.dates.isoPlusDays
 
-/**
- * What the widget picker shows: made-up orders, so the picker looks the same signed in or out and
- * never shows anyone's own titles. Dated from [today] so "today" and "tomorrow" read right.
- */
+// Made-up orders, so the picker looks the same signed in or out and never shows anyone's own titles.
 internal fun previewSnapshot(today: String): WidgetSnapshot =
     WidgetSnapshot(
         signedIn = true,
@@ -23,7 +20,6 @@ internal fun previewSnapshot(today: String): WidgetSnapshot =
         unread = 12,
         reading = 2,
         oldestUnreadSince = isoPlusDays(today, -150),
-        // Twelve volumes, from one that has a spider to one that came this week.
         pile =
             listOf(150, 95, 70, 52, 41, 33, 25, 18, 12, 8, 5, 2).mapIndexed { index, days ->
                 WidgetPileBook(
@@ -35,11 +31,7 @@ internal fun previewSnapshot(today: String): WidgetSnapshot =
             },
     )
 
-/**
- * Hands the launcher both widgets' picker previews, drawn from their providePreview (Android 15 and
- * later; earlier the picker shows the app icon). Once per app version: the system rate-limits these
- * calls, and a preview only changes when the widget's code does.
- */
+// Once per app version: the system rate-limits these calls, and a preview only changes with the widget's code.
 internal object WidgetPreviews {
     private const val PREFS = "widget_previews"
     private const val PUBLISHED_VERSION = "published_version"

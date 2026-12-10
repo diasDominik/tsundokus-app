@@ -16,12 +16,8 @@ import uk.tsundokus.features.settings.domain.models.AppSettings
 import uk.tsundokus.features.settings.domain.settings.SettingsRepository
 import uk.tsundokus.features.settings.domain.settings.SettingsService
 
-/**
- * Both settings live in the local [AppPreferencesRepository] so the app reacts to a change
- * instantly, and so a restart shows the user's own choice rather than a default until the first
- * [fetch] lands. Currency stays server-owned — [fetch] overwrites the local mirror with whatever
- * the server holds — but every feature can read it without depending on this one.
- */
+// Both settings are mirrored in [AppPreferencesRepository] so the app reacts at once and a restart shows the
+// user's own choice, not a default until the first [fetch] lands.
 @Single(binds = [SettingsRepository::class])
 class DefaultSettingsRepository(
     private val settingsService: SettingsService,

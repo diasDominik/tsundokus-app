@@ -5,6 +5,5 @@ sealed interface SeriesListAction {
 
     data class OnSortSelected(val sort: SeriesSort) : SeriesListAction
 
-    /** Wide screens: show this series beside the list. */
     data class OnSeriesSelected(val key: String) : SeriesListAction
 }

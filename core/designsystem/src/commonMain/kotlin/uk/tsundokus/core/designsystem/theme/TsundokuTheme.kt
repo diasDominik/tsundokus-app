@@ -34,7 +34,7 @@ private val DarkExtendedColors =
         positive = extended_dark_positive,
     )
 
-/** The app's light colours; public so Android home-screen widgets can wear them too. */
+// Public so Android home-screen widgets can use them too.
 val TsundokuLightColorScheme =
     lightColorScheme(
         primary = md_theme_light_primary,
@@ -75,7 +75,7 @@ val TsundokuLightColorScheme =
         scrim = md_theme_light_scrim,
     )
 
-/** The app's dark colours; public so Android home-screen widgets can wear them too. */
+// Public so Android home-screen widgets can use them too.
 val TsundokuDarkColorScheme =
     darkColorScheme(
         primary = md_theme_dark_primary,

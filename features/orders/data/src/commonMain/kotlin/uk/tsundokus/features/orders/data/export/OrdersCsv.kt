@@ -29,11 +29,7 @@ internal val CSV_COLUMNS =
         "added_at",
     )
 
-/**
- * [orders] as RFC 4180 CSV: comma-separated, CRLF line ends, fields quoted when they need to be. It
- * starts with a byte order mark, without which Excel reads UTF-8 as a legacy code page and mangles
- * every title not in plain English.
- */
+// Starts with a byte order mark: without it Excel reads UTF-8 as a legacy code page.
 internal fun ordersToCsv(orders: List<Order>): String =
     buildString {
         append(BYTE_ORDER_MARK)
@@ -70,7 +66,6 @@ private fun StringBuilder.appendCsvRow(cells: List<String>) {
     append("\r\n")
 }
 
-/** Quoted, with its quotes doubled, when it holds a comma, a quote or a line break; as is otherwise. */
 internal fun escapeCsvCell(cell: String): String =
     if (cell.any { it == ',' || it == '"' || it == '\n' || it == '\r' }) {
         "\"" + cell.replace("\"", "\"\"") + "\""

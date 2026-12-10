@@ -17,17 +17,11 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * The pile widget's picture: every unread volume as a book lying in a stack, the longest-waiting at
- * the bottom, gathering dust, cobwebs and finally a spider the longer it waits.
- *
- * Glance has no canvas, so this is drawn into a bitmap at the widget's exact size. The words go
- * above the pile: nothing is drawn above [draw]'s `top`, so a pile taller than the room under them
- * runs out of the top of its space. Its colours don't
- * follow the theme — books have their own — and the cobwebs and the spider carry both a light and a
- * dark edge, so the one picture reads on a light card, a dark card and the bare wallpaper alike.
+ * Glance has no canvas, so this is drawn into a bitmap at the widget's exact size. Its colours don't follow
+ * the theme (books have their own); cobwebs and the spider carry a light and a dark edge, so the picture
+ * reads on a light card, a dark card and the bare wallpaper alike.
  */
 internal object PileArt {
-    /** Thickest a volume is drawn, when the pile is short. */
     private const val MAX_THICKNESS_DP = 13f
 
     /** Thinnest: a pile taller than the widget at this thickness runs out of the top. */
@@ -39,23 +33,22 @@ internal object PileArt {
     /** Of the widget's width the pile takes, at the right; dust bunnies gather on the left. */
     private const val PILE_WIDTH_FRACTION = 0.72f
 
-    /** How far a volume being read is pulled out of the pile, of the pile's width. */
     private const val PULLED_OUT = 0.2f
 
     private val SPINES =
         intArrayOf(
-            0xFF8E2C2C.toInt(), // oxblood
-            0xFF1F3A5F.toInt(), // navy
-            0xFF2E5E4E.toInt(), // forest
-            0xFFC9A227.toInt(), // mustard
-            0xFF2A7F86.toInt(), // teal
-            0xFF5B3A6B.toInt(), // plum
-            0xFFC4622D.toInt(), // burnt orange
-            0xFF4A5560.toInt(), // slate
-            0xFFE9E3D5.toInt(), // manga white
-            0xFF7A2E4A.toInt(), // wine
-            0xFF3F6E9E.toInt(), // blue
-            0xFF6B7F3A.toInt(), // olive
+            0xFF8E2C2C.toInt(),
+            0xFF1F3A5F.toInt(),
+            0xFF2E5E4E.toInt(),
+            0xFFC9A227.toInt(),
+            0xFF2A7F86.toInt(),
+            0xFF5B3A6B.toInt(),
+            0xFFC4622D.toInt(),
+            0xFF4A5560.toInt(),
+            0xFFE9E3D5.toInt(),
+            0xFF7A2E4A.toInt(),
+            0xFF3F6E9E.toInt(),
+            0xFF6B7F3A.toInt(),
         )
 
     private const val DUST = 0xFF857E70.toInt()
@@ -71,7 +64,6 @@ internal object PileArt {
         var rightTop = Float.MAX_VALUE
     }
 
-    /** One volume where it ends up in the picture. */
     private class Placed(
         val book: WidgetPileBook,
         val look: PileBookLook,
@@ -151,7 +143,6 @@ internal object PileArt {
         val radius = min(book.thickness * 0.25f, density * 2f)
         val outline = bookOutline(book, radius, sag)
 
-        // Shadow on the book underneath.
         canvas.drawPath(
             Path(outline).apply { offset(0f, density * 0.8f) },
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -173,7 +164,6 @@ internal object PileArt {
         } else {
             drawSpine(canvas, density, book, base)
         }
-        // Light catching the rounded top of the spine.
         canvas.drawRect(
             book.left,
             book.top + book.thickness * 0.12f,
@@ -187,7 +177,6 @@ internal object PileArt {
         if (book.book.reading) drawRibbon(canvas, density, book)
     }
 
-    /** A rounded rectangle, bowed down in the middle when [sag] says it has started to give way. */
     private fun bookOutline(
         book: Placed,
         radius: Float,
@@ -231,7 +220,6 @@ internal object PileArt {
             book.bottom + density * 3f,
             Paint().apply { shader = roundness(book, base) },
         )
-        // Bands near each end, and a label in the middle on a spine thick enough to show one.
         val band =
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color =
@@ -261,7 +249,6 @@ internal object PileArt {
         }
     }
 
-    /** A volume lying the other way: the cream block of its pages between the two covers. */
     private fun drawPageEdge(
         canvas: Canvas,
         density: Float,
@@ -331,7 +318,6 @@ internal object PileArt {
         }
         val random = Random(book.look.seed)
         val length = book.right - book.left
-        // A soft, uneven layer settled along the top edge; never more than a slice of a thin volume.
         val depth = min(density * lip, book.thickness * 0.3f)
         val lipPath =
             Path().apply {
@@ -356,7 +342,6 @@ internal object PileArt {
                 maskFilter = BlurMaskFilter(density * 0.35f, BlurMaskFilter.Blur.NORMAL)
             },
         )
-        // Grime: specks on the top edge at first, all over once it has been there a while.
         val grain = Paint(Paint.ANTI_ALIAS_FLAG)
         val count = (length / density * grains).toInt()
         val reach = if (book.stage == DustStage.LIGHT) 0.35f else 1f
@@ -369,7 +354,6 @@ internal object PileArt {
         }
     }
 
-    /** The bookmark hanging out of a volume being read, notched at the end. */
     private fun drawRibbon(
         canvas: Canvas,
         density: Float,
@@ -394,10 +378,6 @@ internal object PileArt {
         canvas.drawPath(ribbon, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = RIBBON })
     }
 
-    /**
-     * A cobweb in the corner where [upper] lies on [lower], on the side where [lower] sticks out more.
-     * Only once [lower] has waited long enough for spiders to bother.
-     */
     private fun drawWebBetween(
         canvas: Canvas,
         density: Float,
@@ -423,7 +403,6 @@ internal object PileArt {
         drawCornerWeb(canvas, density, cornerX, lower.top, size, towardsLeft = onLeft, seed = lower.look.seed)
     }
 
-    /** Threads fanned out from a corner, with sagging rings between them. */
     private fun drawCornerWeb(
         canvas: Canvas,
         density: Float,
@@ -436,7 +415,6 @@ internal object PileArt {
         val random = Random(seed xor 0x5EB)
         val spokes = 5
         val direction = if (towardsLeft) -1f else 1f
-        // From along the lower book's top (0°) up to along the upper book's side (90°).
         val ends =
             (0 until spokes).map { spoke ->
                 val angle = (spoke / (spokes - 1f)) * (PI / 2).toFloat()
@@ -454,7 +432,6 @@ internal object PileArt {
                 val fromY = cornerY + (from.second - cornerY) * ring
                 val toX = cornerX + (to.first - cornerX) * ring
                 val toY = cornerY + (to.second - cornerY) * ring
-                // Sag towards the corner, a little different on every ring.
                 val pull = 0.22f + ((index + ring * 10).toInt() % 3) * 0.05f
                 val controlX = (fromX + toX) / 2f + (cornerX - (fromX + toX) / 2f) * pull
                 val controlY = (fromY + toY) / 2f + (cornerY - (fromY + toY) / 2f) * pull
@@ -481,10 +458,6 @@ internal object PileArt {
         )
     }
 
-    /**
-     * The spider: on its web on the highest volume that has waited long enough for one, or, with no
-     * web to sit in, dangling on a thread off that volume's end.
-     */
     private fun drawSpider(
         canvas: Canvas,
         density: Float,
@@ -495,13 +468,10 @@ internal object PileArt {
         val size = density * 3f
         val (x, y) =
             if (above == null) {
-                // Top of the pile: walking across the top of it.
                 Pair(home.left + (home.right - home.left) * 0.7f, home.top - size * 1.1f)
             } else {
-                // Hanging off the end that sticks out more, on a thread from under the volume above.
                 val onLeft = above.left - home.left >= home.right - above.right
                 val threadX = if (onLeft) home.left - size * 1.5f else home.right + size * 1.5f
-                // Down past the volume, but not through the floor.
                 val bottom = min(home.bottom + size * 3.5f, floor - size * 1.5f)
                 canvas.drawLine(
                     threadX,
@@ -515,8 +485,6 @@ internal object PileArt {
                 )
                 Pair(threadX, bottom)
             }
-        // Four legs a side from the front body: the front pair reaching forward, the back pair back,
-        // each bent up at the knee and down to the foot.
         val legs =
             Path().apply {
                 listOf(-1f, 1f).forEach { side ->
@@ -568,10 +536,6 @@ internal object PileArt {
         )
     }
 
-    /**
-     * Fluff on the floor beside a pile that has volumes old enough for a spider, as many as fit
-     * beside the bottom of the pile.
-     */
     private fun drawDustBunnies(
         canvas: Canvas,
         density: Float,
@@ -625,7 +589,6 @@ internal object PileArt {
                 fluff,
             )
         }
-        // Stray fibres sticking out.
         val fibre =
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
@@ -647,7 +610,6 @@ internal object PileArt {
         }
     }
 
-    /** [colour] bleached and greyed the longer the volume has waited. */
     private fun faded(
         colour: Int,
         stage: DustStage,

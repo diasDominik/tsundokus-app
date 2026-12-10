@@ -25,7 +25,6 @@ interface AuthService {
      */
     suspend fun beginPasskeyLogin(): Result<PasskeyCeremony, DataError.Remote>
 
-    /** Hands back what the authenticator signed. Succeeds into a session like [login] does. */
     suspend fun finishPasskeyLogin(
         ceremonyId: String,
         responseJson: String,

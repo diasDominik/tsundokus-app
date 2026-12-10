@@ -34,7 +34,6 @@ struct SnapshotProvider<Configuration: WidgetConfigurationIntent>: AppIntentTime
 }
 
 extension WidgetSnapshot {
-    /// Made-up orders for the widget gallery and previews, dated from `today`.
     static func preview(on today: String) -> WidgetSnapshot {
         WidgetSnapshot(
             signedIn: true,
@@ -47,7 +46,6 @@ extension WidgetSnapshot {
             unread: 12,
             reading: 2,
             oldestUnreadSince: IsoDay.adding(-150, to: today),
-            // Twelve volumes, from one that has a spider to one that came this week.
             pile: [150, 95, 70, 52, 41, 33, 25, 18, 12, 8, 5, 2].enumerated().map { index, days in
                 WidgetPileBook(
                     id: "preview-pile-\(index)",

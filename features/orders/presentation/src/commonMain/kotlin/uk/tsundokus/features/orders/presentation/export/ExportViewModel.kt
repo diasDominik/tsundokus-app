@@ -22,10 +22,7 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.order.OrderRepository
 import kotlin.time.Duration.Companion.seconds
 
-/**
- * Builds the export and hands it to the screen, which owns the save dialog; the screen reports back
- * how the dialog ended. Reads the cached orders only, so it works offline.
- */
+// Reads the cached orders only, so it works offline.
 @KoinViewModel
 class ExportViewModel(
     orderRepository: OrderRepository,

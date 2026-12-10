@@ -119,14 +119,11 @@ private val savedStateConfiguration = SavedStateConfiguration {
     serializersModule = authSerializersModule + ordersSerializersModule + settingsSerializersModule
 }
 
-// Official Navigation3 deep-link matchers (DeepLinkRequest / UriDeepLinkMatcher) for the
-// email-verification and password-reset links.
 private val deepLinkMatchers = buildDeepLinkMatchers(devBaseUrl = BuildKonfig.BASE_URL_HTTP)
 
 private const val NAV_TRANSITION_DURATION_MS = 300
 private const val PREDICTIVE_POP_EXIT_TARGET_SCALE = 0.92f
 
-/** How long the outgoing screen takes to fade; the incoming one fades in over the rest of the transition. */
 private const val NAV_FADE_OUT_MS = 90
 
 /** Shared-axis slide distance, as a fraction of the screen width (Material's ~30dp on a phone). */
@@ -158,10 +155,7 @@ private fun sharedAxisTransition(forward: Boolean): ContentTransform {
     )
 }
 
-/**
- * Switching tabs: Material's fade-through. Tabs are siblings, not a step deeper, so nothing slides; the
- * old tab fades out quickly and the new one fades and settles in from slightly smaller.
- */
+/** Switching tabs: Material's fade-through. Tabs are siblings, not a step deeper, so nothing slides. */
 private val fadeThroughTransition: ContentTransform
     get() {
         val incoming =
@@ -250,7 +244,6 @@ fun App() {
                 onBack = { backStack.removeLastOrNull() },
             )
 
-            // Drop to the sign-in screen when the session is invalidated (logout / refresh failure).
             ObserveAsEvents(mainViewModel.isLoggedIn) { loggedIn ->
                 if (!loggedIn && currentKey is LoggedIn) {
                     backStack.clear()
@@ -258,21 +251,16 @@ fun App() {
                 }
             }
 
-            // Resolve incoming deep links (email verification / password reset) to a nav key and show it.
-            // Both targets are auth-graph screens, so rebuild a homogeneous auth stack ([SignIn, key]) —
-            // this keeps the auth NavDisplay free of logged-in keys it can't render, and works whether
-            // or not a session exists (verification can happen either way).
+            // Auth targets get a homogeneous auth stack ([SignIn, key]), so the auth NavDisplay never holds
+            // logged-in keys it can't render.
             fun openFromOutside(navKey: NavKey) {
                 when {
-                    // An order (a tapped reminder) or a new one (a share), signed in: open it over the
-                    // Orders tab.
                     navKey is LoggedIn && mainViewModel.isLoggedIn.value -> {
                         backStack.clear()
                         backStack.add(Orders)
                         backStack.add(navKey)
                     }
 
-                    // Signed out: sign in first; the screen opens once that succeeds.
                     navKey is LoggedIn -> {
                         mainViewModel.setPendingPostAuthNavKey(navKey)
                         backStack.clear()
@@ -291,7 +279,6 @@ fun App() {
                 DeepLinkHandler.listener = listener@{ uri ->
                     openFromOutside(deepLinkMatchers.matchOrNull(uri) ?: return@listener)
                 }
-                // A screenshot or text shared from another app starts a new order with its ISBN.
                 ShareHandler.listener = { shared ->
                     val source =
                         when (shared) {
@@ -432,7 +419,6 @@ fun App() {
                                 backStack = backStack,
                                 onBack = { backStack.removeLastOrNull() },
                                 entryDecorators = rememberEntryDecorators(backStack),
-                                // A tab switch replaces the top of the stack with another tab.
                                 transitionSpec = {
                                     if (backStack.lastOrNull() is TopLevelTab) {
                                         fadeThroughTransition
@@ -509,7 +495,6 @@ fun App() {
                                     mainViewModel.reconcileAfterLogin()
                                     backStack.clear()
                                     backStack.add(Orders)
-                                    // A link that arrived while signed out, e.g. a tapped reminder.
                                     mainViewModel.consumePendingPostAuthNavKey()?.let(backStack::add)
                                 },
                                 snackbarHostState = snackbarHostState,

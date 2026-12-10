@@ -20,11 +20,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
-/**
- * A single line of chips that scrolls sideways when they do not fit. A scrolling row gives no sign
- * of it on its own — chips simply run off the edge, and the last ones look like they do not exist —
- * so whichever side has more to reach fades out.
- */
+// A scrolling row gives no sign of it on its own, so whichever side has more to reach fades out.
 @Composable
 internal fun FadingChipRow(
     modifier: Modifier = Modifier,
@@ -49,7 +45,6 @@ internal fun FadingChipRow(
     }
 }
 
-/** A short gradient over the scrolling edge, purely a hint that the row continues. */
 @Composable
 private fun BoxScope.EdgeFade(
     alignment: Alignment,

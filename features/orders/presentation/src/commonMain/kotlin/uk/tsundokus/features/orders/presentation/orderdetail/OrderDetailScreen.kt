@@ -82,7 +82,6 @@ import uk.tsundokus.features.orders.presentation.components.priceLabel
 @Composable
 fun OrderDetailRoot(
     orderId: String,
-    /** This screen's own route when it has one; null inside the orders list's detail pane. */
     navKey: NavKey?,
     snackbar: SnackbarController,
     onEdit: () -> Unit,
@@ -339,7 +338,6 @@ private fun OrderFacts(
     }
 }
 
-/** Where an estimate comes from, so it reads as one: "Based on 9 deliveries from this store". */
 @Composable
 private fun estimateCaption(estimate: ArrivalEstimate): String =
     when (estimate.basis) {

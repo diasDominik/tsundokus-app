@@ -12,13 +12,7 @@ import uk.tsundokus.features.orders.domain.models.Order
 import uk.tsundokus.features.orders.domain.models.OrderChange
 import uk.tsundokus.features.orders.domain.order.OrderRepository
 
-/**
- * The orders picked on a list, and acting on them together. [picked] is null while the list is not
- * in selection mode.
- *
- * The last change is remembered as the orders were before it, so it can be undone by saving them
- * back. Deleting is not undoable: the list asks before it deletes.
- */
+// Deleting is not undoable: the list asks before it deletes.
 class OrderSelection(
     private val orderRepository: OrderRepository,
 ) {
@@ -27,7 +21,6 @@ class OrderSelection(
 
     private var beforeLastChange: List<Order> = emptyList()
 
-    /** Picks or unpicks [id], starting selection mode if needed; unpicking the last one ends it. */
     fun toggle(id: String) {
         val current = pickedIds.value.orEmpty()
         val next = if (id in current) current - id else current + id
@@ -42,10 +35,6 @@ class OrderSelection(
         pickedIds.value = null
     }
 
-    /**
-     * Makes [change] to the picked orders among [orders] and leaves selection mode. Returns how many
-     * changed; 0 means none of them could, and the selection stays so another action can be tried.
-     */
     suspend fun apply(
         change: OrderChange,
         orders: List<Order>,
@@ -65,7 +54,6 @@ class OrderSelection(
             }.map { changes.size }
     }
 
-    /** Deletes the picked orders among [orders] and leaves selection mode; returns how many. */
     suspend fun delete(orders: List<Order>): Result<Int, DataError.Remote> {
         val picked = pickedIds.value ?: return Result.Success(0)
         val ids = orders.map(Order::id).filter { it in picked }
@@ -77,7 +65,6 @@ class OrderSelection(
             }.map { ids.size }
     }
 
-    /** Saves the orders changed last back as they were. Does nothing once undone, or after a delete. */
     suspend fun undo(): EmptyResult<DataError.Remote> {
         val before = beforeLastChange
         if (before.isEmpty()) return Result.Success(Unit)

@@ -19,11 +19,7 @@ import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import java.util.concurrent.Executors
 
-/**
- * The camera preview, reading printed text frame by frame with ML Kit until one ISBN holds steady
- * (see [IsbnTextSightings]). The analyser keeps only the latest frame, so a slow read skips frames
- * rather than falling behind the picture.
- */
+// The analyser keeps only the latest frame, so a slow read skips frames rather than falling behind.
 @Composable
 internal fun TextIsbnCameraView(
     accept: (isbn: String) -> Boolean,
@@ -79,7 +75,6 @@ internal fun TextIsbnCameraView(
     )
 }
 
-/** Hands the frame to [read] upright, or closes it straight away when it carries no image. */
 @androidx.annotation.OptIn(ExperimentalGetImage::class)
 private fun readFrame(
     frame: ImageProxy,

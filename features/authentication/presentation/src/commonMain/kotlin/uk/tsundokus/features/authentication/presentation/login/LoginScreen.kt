@@ -124,10 +124,7 @@ fun LoginRoot(
     )
 }
 
-/**
- * Maps a failed ceremony to something worth showing. A cancellation is the user's own decision and
- * says nothing they do not already know, so it shows nothing at all.
- */
+// A cancellation is the user's own decision, so it shows nothing.
 private fun PasskeyException.toUiText(): UiText? =
     when (this) {
         is PasskeyException.UserCanceled -> null

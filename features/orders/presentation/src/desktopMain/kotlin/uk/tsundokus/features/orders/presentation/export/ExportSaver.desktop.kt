@@ -9,7 +9,6 @@ import io.github.vinceglb.filekit.write
 import kotlinx.coroutines.CancellationException
 import uk.tsundokus.features.orders.domain.export.ExportedFile
 
-/** The native save dialog. */
 @Composable
 actual fun rememberExportSaver(): ExportSaver = remember { ExportSaver(::saveWithDialog) }
 

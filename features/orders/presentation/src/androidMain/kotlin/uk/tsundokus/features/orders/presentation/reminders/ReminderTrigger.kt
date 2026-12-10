@@ -28,10 +28,6 @@ internal fun reminderTriggerMillis(
         null
     }
 
-/**
- * How long from now, on [clock], until that reminder fires in the clock's time zone; null when its
- * moment has already passed (or the date doesn't parse), so it isn't scheduled.
- */
 internal fun reminderDelayMillis(
     date: String,
     hour: Int,

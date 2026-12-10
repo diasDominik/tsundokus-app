@@ -31,12 +31,7 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
 import uk.tsundokus.features.orders.domain.stats.ArrivalEstimate
 
-/**
- * A single order row: status tile, then title and price, subtitle, date and read-state. Only the
- * price shares the title's line, so a long title keeps the room. [checked] is null outside selection
- * mode; in it, the row shows a checkbox and a tap toggles it. [onLongClick] starts selection mode.
- * [estimate] is shown, as an estimate, when a shipped order has no ETA of its own.
- */
+// Only the price shares the title's line, so a long title keeps the room.
 @Composable
 fun OrderRow(
     order: Order,
@@ -136,10 +131,6 @@ internal fun selectedRowColors(selected: Boolean): CardColors =
         CardDefaults.outlinedCardColors()
     }
 
-/**
- * A list row's taps: [onClick] opens the row, or toggles it while the list is picking orders
- * ([checked] not null), where the row reads out as a checkbox. A long press runs [onLongClick].
- */
 internal fun Modifier.pickableRowClicks(
     checked: Boolean?,
     onClick: () -> Unit,

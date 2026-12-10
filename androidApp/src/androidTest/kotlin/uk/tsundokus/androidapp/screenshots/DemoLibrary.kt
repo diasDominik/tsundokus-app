@@ -5,11 +5,8 @@ import java.time.LocalDate
 import java.time.ZoneOffset
 
 /**
- * The made-up collection the store screenshots show. Series, authors, publishers and shops are
- * invented, so the screenshots carry no third-party titles or cover art.
- *
- * Dates are relative to [today], so every run shows the same picture: something delayed, parcels
- * on the way, pre-orders, a reading pile and a year of deliveries for the stats.
+ * Series, authors, publishers and shops are invented, so the screenshots carry no third-party titles or
+ * cover art. Dates are relative to [today], so every run shows the same picture.
  */
 internal class DemoLibrary(
     private val today: LocalDate = LocalDate.now(),
@@ -252,7 +249,6 @@ internal class DemoLibrary(
         const val READING = "READING"
         const val READ = "READ"
 
-        /** A valid ISBN-13 in the 979-8 range, from [seed]. */
         fun isbn13(seed: Long): String {
             val body = "9798" + (seed % 100_000_000).toString().padStart(8, '0')
             val sum = body.mapIndexed { index, digit -> (digit - '0') * if (index % 2 == 0) 1 else 3 }.sum()

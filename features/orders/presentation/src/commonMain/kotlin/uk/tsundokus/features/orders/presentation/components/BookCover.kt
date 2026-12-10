@@ -25,20 +25,15 @@ import uk.tsundokus.core.data.AppBuildInfo
 import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 import uk.tsundokus.features.orders.domain.models.OrderStatus
 
-/**
- * Where the server serves a book's cover. The same URL for every device and every order with that
- * ISBN, so each cover is downloaded once and then comes from the image cache.
- */
+// The same URL for every device and order with that ISBN, so each cover is downloaded once.
 fun coverUrl(isbn: String): String = "${AppBuildInfo.baseUrl.trimEnd('/')}/api/books/$isbn/cover.jpg"
 
 /** Books are roughly 1:1.4; every cover is drawn at that ratio so nothing shifts once it loads. */
 private const val COVER_ASPECT = 1.4f
 
 /**
- * A book cover of fixed size. [placeholder] is drawn underneath and shows until the image arrives —
- * or for good, offline with nothing cached — so the layout never waits on the network or jumps.
- * Only call this for an ISBN the server has a cover for: that is what keeps lists from asking for
- * covers that do not exist.
+ * Only call this for an ISBN the server has a cover for, so lists don't ask for covers that don't exist.
+ * [placeholder] shows until the image arrives, so the layout never waits on the network or jumps.
  */
 @Composable
 fun BookCover(
@@ -61,10 +56,6 @@ fun BookCover(
     }
 }
 
-/**
- * The leading visual of an order row: its cover when there is one, with the status as a coloured dot
- * in the corner; otherwise the status tile, as before.
- */
 @Composable
 fun OrderThumbnail(
     isbn: String,
@@ -88,10 +79,6 @@ fun OrderThumbnail(
     }
 }
 
-/**
- * The leading visual of a series row: the series' cover, or a book placeholder when none of its volumes
- * has one, with the series' status as a dot in the corner.
- */
 @Composable
 fun SeriesThumbnail(
     coverIsbn: String?,
@@ -116,11 +103,7 @@ fun SeriesThumbnail(
     }
 }
 
-/**
- * The leading visual of a reading-shelf row. On the shelf a book is already sorted by its section, so
- * the delivery status of a book in hand is noise: it shows the cover, or a plain book when there is none.
- * Only books still on the way keep their status tile, since that is the one thing to know about them.
- */
+// On the shelf a book's delivery status is noise; only books still on the way keep their status tile.
 @Composable
 fun ShelfThumbnail(
     isbn: String,
@@ -156,7 +139,6 @@ private fun BookPlaceholderIcon() {
     )
 }
 
-/** A cover-shaped slot: fixed size and ratio, rounded, filled until something is drawn over it. */
 @Composable
 private fun CoverFrame(
     width: Dp,

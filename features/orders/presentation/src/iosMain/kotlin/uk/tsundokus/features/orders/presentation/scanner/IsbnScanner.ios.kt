@@ -87,7 +87,6 @@ internal actual fun PlatformIsbnCamera(
     }
 }
 
-/** The KScan preview, narrowed to barcodes that are ISBNs. */
 @Composable
 private fun KScanIsbnView(
     accept: (isbn: String) -> Boolean,

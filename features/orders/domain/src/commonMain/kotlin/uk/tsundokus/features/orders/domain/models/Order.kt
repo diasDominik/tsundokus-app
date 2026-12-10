@@ -2,11 +2,7 @@ package uk.tsundokus.features.orders.domain.models
 
 import uk.tsundokus.core.domain.preferences.AppCurrency
 
-/**
- * A tracked manga order. Dates are ISO `yyyy-MM-dd` strings (empty = unset) to mirror the design
- * and avoid a datetime dependency; [createdAt] is epoch milliseconds and is the RECENT sort key.
- * [isbn] is the 13 ISBN-13 digits (see [Isbn]); blank only on orders made before it was recorded.
- */
+/** Dates are ISO `yyyy-MM-dd` strings (empty = unset) to avoid a datetime dependency. */
 data class Order(
     val id: String,
     val title: String,
@@ -25,7 +21,6 @@ data class Order(
     val receivedDate: String = "",
     val delayedTo: String = "",
     val isbn: String = "",
-    /** The server found a cover for [isbn]; see the cover endpoint. Set by the server only. */
     val hasCover: Boolean = false,
     val createdAt: Long = 0L,
 ) {

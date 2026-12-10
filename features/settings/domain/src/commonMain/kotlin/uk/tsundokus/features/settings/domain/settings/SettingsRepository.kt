@@ -7,10 +7,6 @@ import uk.tsundokus.core.domain.util.DataError
 import uk.tsundokus.core.domain.util.EmptyResult
 import uk.tsundokus.features.settings.domain.models.AppSettings
 
-/**
- * Source of truth for [AppSettings]: combines the locally persisted theme with the server-owned
- * currency flag. Mutations update both the local cache and the remote service.
- */
 interface SettingsRepository {
     fun observe(): Flow<AppSettings>
 

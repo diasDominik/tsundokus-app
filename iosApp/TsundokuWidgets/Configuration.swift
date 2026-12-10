@@ -2,7 +2,6 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-/// The colours a widget wears: the system's, or the app's own.
 enum WidgetColours: String, AppEnum {
     case system
     case tsundoku
@@ -14,8 +13,7 @@ enum WidgetColours: String, AppEnum {
     ]
 }
 
-/// Edit Widget for Next arrivals. The same choices as the Android settings screen, except the
-/// background: iOS doesn't allow see-through home screen widgets, and its own tinted and clear
+/// The background is left out: iOS doesn't allow see-through home screen widgets, and its tinted and clear
 /// modes take that role.
 struct NextArrivalsConfiguration: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Next arrivals"
@@ -31,7 +29,6 @@ struct NextArrivalsConfiguration: WidgetConfigurationIntent {
     var colours: WidgetColours
 }
 
-/// Edit Widget for Your pile.
 struct PileConfiguration: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Your pile"
     static let description = IntentDescription("How many arrived volumes are waiting to be read.")

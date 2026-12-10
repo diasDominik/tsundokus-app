@@ -72,7 +72,6 @@ class ReadingListViewModel(
         searchQuery.value = query
     }
 
-    /** Picks or unpicks an order; a long press starts picking with it. */
     fun onTogglePicked(orderId: String) {
         selection.toggle(orderId)
     }

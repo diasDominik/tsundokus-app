@@ -5,7 +5,6 @@ import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Writes the snapshot where the widgets read it and has every placed widget redraw. */
 class GlanceWidgetPublisher(
     private val context: Context,
 ) : WidgetPublisher {

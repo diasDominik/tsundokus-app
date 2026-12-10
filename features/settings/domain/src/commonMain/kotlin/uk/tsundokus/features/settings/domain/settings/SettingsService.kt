@@ -6,7 +6,6 @@ import uk.tsundokus.core.domain.util.DataError
 import uk.tsundokus.core.domain.util.Result
 import uk.tsundokus.features.settings.domain.models.AppSettings
 
-/** Remote API for settings. Implemented in :features:settings:data by KtorSettingsService. */
 interface SettingsService {
     suspend fun getSettings(): Result<AppSettings, DataError.Remote>
 

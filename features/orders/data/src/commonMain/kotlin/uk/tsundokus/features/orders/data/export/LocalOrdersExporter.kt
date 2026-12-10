@@ -9,10 +9,7 @@ import uk.tsundokus.features.orders.domain.export.OrdersExporter
 import uk.tsundokus.features.orders.domain.order.OrderRepository
 import kotlin.time.Clock
 
-/**
- * Exports the orders on this device — cancelled ones too, with their status — oldest first. The
- * local copy is complete (sync keeps it so) and holds edits not yet synced, so this works offline.
- */
+// The local copy is complete and holds unsynced edits, so this works offline.
 @Single(binds = [OrdersExporter::class])
 class LocalOrdersExporter(
     private val orderRepository: OrderRepository,

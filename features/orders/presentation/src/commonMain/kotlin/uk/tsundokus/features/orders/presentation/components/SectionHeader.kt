@@ -16,7 +16,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import uk.tsundokus.core.designsystem.spacer.HorizontalSpacer
 
-/** Group header used by the orders/reading lists: optional dot + label + count. */
 @Composable
 fun SectionHeader(
     label: String,

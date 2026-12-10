@@ -49,10 +49,6 @@ import tsundokuapp.core.presentation.generated.resources.currency_picker_title
 import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 import uk.tsundokus.core.domain.preferences.AppCurrency
 
-/**
- * Shows the chosen currency and opens [CurrencyPickerDialog] to change it. [suggested] are offered
- * first in the picker — the ones this user actually uses.
- */
 @Composable
 fun CurrencyField(
     currency: AppCurrency,
@@ -90,10 +86,6 @@ fun CurrencyField(
     }
 }
 
-/**
- * Every currency, searchable by code, name or symbol. With no search typed, [suggested] come first
- * so the usual pick is one tap away, then the full list.
- */
 @Composable
 fun CurrencyPickerDialog(
     selected: AppCurrency,

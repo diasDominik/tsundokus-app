@@ -8,45 +8,31 @@ import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 
 enum class WidgetBackground {
-    /** The launcher's widget card. */
     SOLID,
 
-    /** The card, with the wallpaper showing through. */
     TRANSLUCENT,
 
-    /** No card: the text sits on the wallpaper. */
     NONE,
 }
 
-/**
- * Text colour without a background. With a card the theme picks text that reads on it; on the bare
- * wallpaper only the user can tell whether light or dark text reads better.
- */
+/** On the bare wallpaper only the user can tell whether light or dark text reads better. */
 enum class WidgetTextTone { AUTOMATIC, LIGHT, DARK }
 
 enum class WidgetPalette {
-    /** Material You: colours taken from the wallpaper (Android 12 and later). */
     WALLPAPER,
 
-    /** The app's own colours. */
     TSUNDOKU,
 }
 
-/**
- * How one placed widget looks, chosen in its settings screen and kept in that widget's Glance state,
- * so two widgets of the same kind can differ. What it shows comes from the snapshot either way.
- */
+/** Kept in the widget's Glance state, so two widgets of the same kind can differ. */
 data class WidgetStyle(
     val background: WidgetBackground = WidgetBackground.SOLID,
     val textTone: WidgetTextTone = WidgetTextTone.AUTOMATIC,
     val palette: WidgetPalette = WidgetPalette.WALLPAPER,
     val showHeading: Boolean = true,
-    /** Next arrivals: include orders still waiting for their release, not just parcels on the way. */
     val showReleases: Boolean = true,
-    /** Your pile: the line with how many are being read and how long the oldest has waited. */
     val showDetail: Boolean = true,
 ) {
-    /** Wallpaper colours exist from Android 12; before that the app's own stand in. */
     val usesWallpaperColors: Boolean
         get() = palette == WidgetPalette.WALLPAPER && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
@@ -59,7 +45,6 @@ data class WidgetStyle(
         preferences[SHOW_DETAIL] = showDetail
     }
 
-    /** This style as widget state, to render a preview of it before it is saved. */
     fun toPreferences(): Preferences = mutablePreferencesOf().also(::writeTo)
 
     companion object {
@@ -70,7 +55,6 @@ data class WidgetStyle(
         private val SHOW_RELEASES = booleanPreferencesKey("style.showReleases")
         private val SHOW_DETAIL = booleanPreferencesKey("style.showDetail")
 
-        /** The style kept in [preferences]; the defaults for a widget never configured. */
         fun from(preferences: Preferences): WidgetStyle {
             val defaults = WidgetStyle()
             return WidgetStyle(

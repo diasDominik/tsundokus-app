@@ -31,7 +31,6 @@ class BuildKonfigConventionPlugin : Plugin<Project> {
                             "or in local.properties.",
                     )
 
-            // App version exposed cross-platform, from the git tag only.
             val appVersion = appVersion()
 
             extensions.configure<BuildKonfigExtension> {

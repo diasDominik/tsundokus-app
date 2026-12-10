@@ -24,11 +24,7 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
 import uk.tsundokus.features.orders.domain.models.SortDirection
 
-/**
- * Display copy for the domain enums. The enums themselves carry no user-facing text, so this is
- * the single place a status or read state is named — including for the ViewModels, which pair
- * these with [uk.tsundokus.core.presentation.util.UiText.Resource].
- */
+// The enums carry no user-facing text, so this is the single place a status or read state is named.
 
 val OrderStatus.labelRes: StringResource
     get() =
@@ -40,7 +36,6 @@ val OrderStatus.labelRes: StringResource
             OrderStatus.CANCELLED -> Res.string.order_status_cancelled
         }
 
-/** Short form used on badges and pills. */
 val ReadState.labelRes: StringResource
     get() =
         when (this) {
@@ -49,7 +44,6 @@ val ReadState.labelRes: StringResource
             ReadState.READ -> Res.string.read_state_read
         }
 
-/** Long form used on section headers and the read-state picker. */
 val ReadState.fullLabelRes: StringResource
     get() =
         when (this) {

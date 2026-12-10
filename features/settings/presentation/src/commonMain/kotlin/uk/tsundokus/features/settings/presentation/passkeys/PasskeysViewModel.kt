@@ -30,7 +30,6 @@ class PasskeysViewModel(
     private val eventChannel = Channel<PasskeysEvent>()
     val events = eventChannel.receiveAsFlow()
 
-    /** The enrolment the authenticator is answering; the server pairs the response back to it. */
     private var pendingCeremonyId: String? = null
 
     init {
@@ -53,7 +52,6 @@ class PasskeysViewModel(
         }
     }
 
-    /** What the authenticator signed, on its way to the server for verification. */
     fun onEnrolmentResponse(responseJson: String) {
         val ceremonyId = pendingCeremonyId ?: return
 
@@ -70,10 +68,7 @@ class PasskeysViewModel(
         }
     }
 
-    /**
-     * The ceremony ended at the authenticator — cancelled, or unsupported on this device. A
-     * cancellation is the user's own doing, so it passes without a message.
-     */
+    // A cancellation is the user's own doing, so it passes without a message.
     fun onEnrolmentCeremonyFailed(message: UiText?) {
         viewModelScope.launch {
             if (message == null) {

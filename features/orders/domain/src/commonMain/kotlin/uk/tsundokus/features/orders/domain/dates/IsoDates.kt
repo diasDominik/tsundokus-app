@@ -5,7 +5,6 @@ import kotlin.time.Clock
 // Dates are stored and compared as ISO `yyyy-MM-dd` strings, which sort lexicographically in
 // chronological order, so `<` / `>` work directly. These do the calendar maths on them.
 
-/** The parts of an ISO `yyyy-MM-dd` date, as a platform scheduler needs them. */
 data class IsoDate(
     val year: Int,
     val month: Int,
@@ -31,18 +30,10 @@ private fun daysIn(
         else -> 31
     }
 
-/** Today as an ISO `yyyy-MM-dd` string (UTC), used for "releases/expected" comparisons. */
 fun todayIso(): String = isoFromEpochMillis(Clock.System.now().toEpochMilliseconds())
 
-/**
- * ISO `yyyy-MM-dd` for a UTC epoch-millis instant — the form the Material date picker hands back.
- */
 fun isoFromEpochMillis(millis: Long): String = isoFromEpochDay(millis.floorDiv(MILLIS_PER_DAY))
 
-/**
- * UTC epoch millis for midnight on an ISO `yyyy-MM-dd` date, or null when the string is blank or
- * malformed. Used to seed the Material date picker from a stored date.
- */
 fun epochMillisFromIso(iso: String): Long? {
     val parts = iso.split("-")
     if (parts.size != 3) return null
@@ -53,10 +44,7 @@ fun epochMillisFromIso(iso: String): Long? {
     return epochDayFromIso(year, month, day) * MILLIS_PER_DAY
 }
 
-/**
- * [iso] moved by [days] (negative goes back), or null when [iso] is not a real date. Checked with
- * [parseIsoDate] first: [epochMillisFromIso] alone would read "2026-02-29" as 1 March.
- */
+/** Checked with [parseIsoDate] first: [epochMillisFromIso] alone would read "2026-02-29" as 1 March. */
 fun isoPlusDays(
     iso: String,
     days: Int,
@@ -65,7 +53,6 @@ fun isoPlusDays(
     return epochMillisFromIso(iso)?.let { isoFromEpochMillis(it + days * MILLIS_PER_DAY) }
 }
 
-/** Whole days from [from] to [to] (negative when [to] comes first), or null unless both are real dates. */
 fun daysBetween(
     from: String,
     to: String,
@@ -76,7 +63,6 @@ fun daysBetween(
     return ((end - start) / MILLIS_PER_DAY).toInt()
 }
 
-/** Current epoch milliseconds — the [uk.tsundokus.features.orders.domain.models.Order] RECENT sort key. */
 fun nowEpochMillis(): Long = Clock.System.now().toEpochMilliseconds()
 
 private const val MILLIS_PER_DAY = 86_400_000L

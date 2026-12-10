@@ -121,7 +121,6 @@ fun SeriesDetailRoot(
     }
 }
 
-/** The next volume of [this] series, filled in the way its latest volume was ordered. */
 internal fun Series.nextOrderPrefill(): OrderPrefill {
     val details = this.details
     return OrderPrefill(
@@ -293,11 +292,6 @@ private fun SectionTitle(text: String) {
     )
 }
 
-/**
- * Every volume from the first to the last the user has: received ones filled in their reading colour
- * (the same as the rows' reading badge), those on the way outlined in their status colour, gaps dashed.
- * Tapping one opens its order. A legend below names only the kinds of tile this series shows.
- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun VolumeStrip(
@@ -324,7 +318,6 @@ private fun VolumeStrip(
     }
 }
 
-/** What the tile colours mean, listing only those present: reading states, then on the way, then gaps. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun VolumeLegend(
@@ -378,7 +371,6 @@ private fun LegendEntry(
     }
 }
 
-/** A dashed rounded outline, the mark for a volume the user doesn't have. */
 private fun Modifier.dashedOutline(
     color: Color,
     corner: Dp,

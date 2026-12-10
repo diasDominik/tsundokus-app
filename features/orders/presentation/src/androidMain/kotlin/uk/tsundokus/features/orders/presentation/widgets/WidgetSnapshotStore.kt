@@ -20,7 +20,6 @@ internal object WidgetSnapshotStore {
     @Volatile
     private var latest: MutableStateFlow<WidgetSnapshot>? = null
 
-    /** The current snapshot and every later one written in this process; read from the file at first. */
     fun snapshots(context: Context): StateFlow<WidgetSnapshot> = flowFor(context)
 
     fun write(

@@ -12,7 +12,6 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import java.io.ByteArrayOutputStream
 
-/** Draws a simple cover for a demo volume: the series colour, its title and the volume number. */
 internal object DemoCovers {
     private const val WIDTH = 400
     private const val HEIGHT = 600
@@ -41,7 +40,6 @@ internal object DemoCovers {
                     )
             },
         )
-        // A large soft circle, so the covers aren't flat.
         canvas.drawCircle(
             WIDTH * 0.72f,
             HEIGHT * 0.45f,

@@ -2,7 +2,6 @@ package uk.tsundokus.features.orders.data.dto
 
 import kotlinx.serialization.Serializable
 
-/** A realtime order change pushed over the WebSocket. Mirrors the server's OrderChangeMessage. */
 @Serializable
 data class OrderChangeDto(
     val type: String,

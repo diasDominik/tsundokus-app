@@ -13,10 +13,8 @@ import uk.tsundokus.features.orders.domain.stats.ShippingTimes
 import uk.tsundokus.features.orders.domain.stats.shippingTimes
 
 enum class ReminderKind {
-    /** Three days past the expected date and still not received. */
     OVERDUE,
 
-    /** A delayed order's new date has come round. */
     DELAYED_DATE_REACHED,
 
     NEW_VOLUME_ANNOUNCED,
@@ -24,18 +22,14 @@ enum class ReminderKind {
     OUT_THIS_MONTH,
 }
 
-/** A reminder to show on [date] (ISO `yyyy-MM-dd`), before its words are filled in. */
 data class PlannedReminder(
     /** Stable per order and kind, so rescheduling replaces rather than duplicates. */
     val id: String,
     val orderId: String,
     val kind: ReminderKind,
     val date: String,
-    /** "One Piece Vol. 107". */
     val orderLabel: String,
-    /** The date the order was expected on — what an overdue reminder refers to. */
     val expectedDate: String,
-    /** [expectedDate] was estimated from past deliveries, the order having no ETA of its own. */
     val isEstimate: Boolean = false,
     val seriesKey: String = "",
     val volumeNumber: Int = 0,
@@ -51,12 +45,9 @@ internal const val MAX_REMINDERS = 50
 private val STILL_COMING = setOf(OrderStatus.ORDERED, OrderStatus.SHIPPED, OrderStatus.DELAYED)
 
 /**
- * The reminders [orders] call for under [settings], soonest first. Pure, so it runs on every change
- * and the scheduler is only touched when the answer changes.
- *
- * [todayUtc] is today's date in UTC, not the device's: local "today" can be a day either side of it.
- * So reminders from the day before are kept too, and the platform scheduler — which knows the local
- * time — skips any whose moment has already passed.
+ * Pure, so it runs on every change and the scheduler is only touched when the answer changes. [todayUtc] is
+ * UTC, not the device's date, which can be a day either side: so yesterday's reminders are kept too, and the
+ * platform scheduler skips any whose moment has passed.
  */
 fun plannedReminders(
     orders: List<Order>,
@@ -84,8 +75,6 @@ private fun remindersFor(
     shippingTimes: ShippingTimes,
 ): List<PlannedReminder> {
     val label = listOf(order.title, order.volume).filter(String::isNotBlank).joinToString(" ")
-    // A delayed order is expected on its new date; any other on its ETA, or — shipped without one —
-    // when its past deliveries say.
     val estimate = shippingTimes.estimateFor(order)
     val expected =
         if (order.status == OrderStatus.DELAYED &&

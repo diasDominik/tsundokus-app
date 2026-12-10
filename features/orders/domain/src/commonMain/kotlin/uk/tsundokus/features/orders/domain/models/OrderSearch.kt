@@ -1,9 +1,6 @@
 package uk.tsundokus.features.orders.domain.models
 
-/**
- * Whether [query] finds this order: its title, author or publisher contain it, or its ISBN does,
- * typed with hyphens or not. One rule for every list that searches, so one habit works everywhere.
- */
+/** One rule for every list that searches, so one habit works everywhere. */
 fun Order.matchesQuery(query: String): Boolean {
     if (query.isBlank()) return true
     val needle = query.trim()

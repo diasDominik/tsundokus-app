@@ -23,7 +23,6 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import uk.tsundokus.core.designsystem.spacer.HorizontalSpacer
 
-/** Visual state of a single timeline node. */
 enum class TimelineNodeState {
     DONE,
     CURRENT,
@@ -33,10 +32,8 @@ enum class TimelineNodeState {
 }
 
 /**
- * One step in the order detail timeline. [date] is already display-formatted ("—" when unset).
- *
- * [isDateKnown] is what the dot is drawn from: a step the order has passed but carries no date for
- * is drawn hollow, so "shipped on the 3rd" and "shipped, date unknown" don't look identical.
+ * A passed step with no date is drawn hollow, so "shipped on the 3rd" and "shipped, date unknown" don't look
+ * identical.
  */
 data class TimelineNode(
     val label: StringResource,
@@ -45,7 +42,6 @@ data class TimelineNode(
     val isDateKnown: Boolean = true,
 )
 
-/** Vertical status timeline shown on the order detail screen. */
 @Composable
 fun StatusTimeline(
     nodes: List<TimelineNode>,

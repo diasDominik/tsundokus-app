@@ -345,10 +345,7 @@ private fun ListHeader(
     }
 }
 
-/**
- * The title row while picking. Marking received is the one action on its own button — it is what a
- * parcel of several volumes calls for; the rest sit in the reading-state and overflow menus.
- */
+// Marking received is the one action on its own button: it is what a parcel of several volumes calls for.
 @Composable
 private fun PickingHeader(
     count: Int,
@@ -421,11 +418,6 @@ private fun PickingHeader(
     }
 }
 
-/**
- * The sort control. Re-picking the active sort reverses it, which the arrow in the trailing
- * position reflects — the previous cycle-through-four-modes button gave no way to see the options
- * or to reverse any of them.
- */
 @Composable
 private fun SortMenu(
     state: OrdersListState,
@@ -535,7 +527,6 @@ private fun SyncStatusLine(
     }
 }
 
-/** Coarse relative time for the sync indicator; recomputed on each state emission. */
 @Composable
 private fun relativeTime(millis: Long): String {
     val diff = nowEpochMillis() - millis
@@ -626,11 +617,7 @@ private fun OrdersListBody(
     }
 }
 
-/**
- * Arrow keys walk the list and Enter opens the highlighted row; Space picks it and Ctrl/Cmd+A picks
- * everything shown — but only while the list itself holds focus, so the same keys still edit text
- * when the user is in the search field.
- */
+// Only while the list holds focus, so the same keys still edit text in the search field.
 @Composable
 private fun Modifier.listKeyboardNavigation(
     state: OrdersListState,
@@ -661,7 +648,6 @@ private fun Modifier.listKeyboardNavigation(
                     displayed.getOrNull(index)?.let { onOrderClick(it.id) } != null
                 }
 
-                // Space picks the highlighted order, starting picking if needed.
                 Key.Spacebar -> {
                     displayed.getOrNull(index)?.let { onAction(OrdersListAction.OnTogglePicked(it.id)) } != null
                 }
@@ -717,7 +703,6 @@ private fun OrdersLazyColumn(
                     checked = picked?.let { order.id in it },
                     onLongClick = { onAction(OrdersListAction.OnTogglePicked(order.id)) },
                     estimate = state.estimates[order.id],
-                    // A status change or a filter moves rows between sections; let them travel there.
                     modifier = Modifier.animateItem(),
                 )
             }
@@ -725,10 +710,7 @@ private fun OrdersLazyColumn(
     }
 }
 
-/**
- * Shown when the user's own search or status filter hides everything — a different situation from
- * having no orders at all, and one they can undo right here rather than hunting for what to reset.
- */
+// A different situation from having no orders at all, and one the user can undo right here.
 @Composable
 private fun NoMatchesState(
     state: OrdersListState,

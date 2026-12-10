@@ -147,10 +147,7 @@ private fun ScanToReceiveScreen(
 
 private val MAX_WIDTH = 600.dp
 
-/**
- * The camera, switched off while a choice or a write is pending. Removing it rather than covering
- * it matters on web, where the preview is an HTML element that would sit above any dialog.
- */
+// Removed rather than covered: on web the preview is an HTML element that would sit above any dialog.
 @Composable
 private fun Viewfinder(
     state: ScanToReceiveState,

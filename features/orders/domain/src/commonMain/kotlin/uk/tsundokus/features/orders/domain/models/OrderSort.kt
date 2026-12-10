@@ -7,10 +7,6 @@ enum class OrderSort {
     PRICE,
     ;
 
-    /**
-     * The direction that reads as "obvious" for this key, used when the user first picks it:
-     * newest and priciest first, but earliest release and A-to-Z titles.
-     */
     val defaultDirection: SortDirection
         get() =
             when (this) {

@@ -20,7 +20,6 @@ import uk.tsundokus.features.orders.domain.models.Order
 import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.order.OrderRepository
 
-/** Scan books as they come out of the box, one after another, marking each order received. */
 @KoinViewModel
 class ScanToReceiveViewModel(
     private val orderRepository: OrderRepository,
@@ -120,10 +119,7 @@ class ScanToReceiveViewModel(
         }
     }
 
-    /**
-     * Marks [order] received, recording [isbn] on it — which is how an order from before ISBNs gets
-     * one. The received date is filled in here rather than left to the server, so it shows at once.
-     */
+    // The received date is filled in here rather than left to the server, so it shows at once.
     private suspend fun receive(
         order: Order,
         isbn: String,

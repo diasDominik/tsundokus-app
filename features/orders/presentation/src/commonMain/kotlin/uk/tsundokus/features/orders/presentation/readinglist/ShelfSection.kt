@@ -11,9 +11,8 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
 
 /**
- * Where an order sits on the reading shelf, in the order the shelf shows them. "Want to read" alone
- * mixed two different things: books on the user's own pile, ready to pick up, and books still in
- * the post that cannot be read yet. Splitting them makes the pile here the same pile Stats counts.
+ * "Want to read" alone mixed books on the pile with books still in the post; splitting them makes this pile
+ * the one Stats counts.
  */
 enum class ShelfSection(
     val labelRes: StringResource,

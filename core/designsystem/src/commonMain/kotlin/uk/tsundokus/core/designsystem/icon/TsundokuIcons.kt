@@ -67,7 +67,6 @@ object TsundokuIcons {
     val ExpandMore: ImageVector =
         icon("ExpandMore", "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z")
 
-    /** A stack of books: the series collection. */
     val LibraryBooks: ImageVector =
         icon(
             "LibraryBooks",
@@ -112,7 +111,6 @@ object TsundokuIcons {
                 "9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
         )
 
-    /** A barcode inside a viewfinder's four corners: "scan a barcode". */
     val BarcodeScanner: ImageVector =
         icon(
             "BarcodeScanner",
@@ -120,7 +118,6 @@ object TsundokuIcons {
                 "0h1v10h-1zm2 0h2v10h-2zm3 0h1v10h-1zm2 0h1v10h-1zm1.5 0h1v10h-1z",
         )
 
-    /** A picture with a magnifier: "find something in an image". */
     val ImageSearch: ImageVector =
         icon(
             "ImageSearch",

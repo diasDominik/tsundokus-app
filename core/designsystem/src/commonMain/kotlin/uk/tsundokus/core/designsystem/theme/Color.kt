@@ -2,7 +2,6 @@ package uk.tsundokus.core.designsystem.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ---- Light (from Tsundoku design tokens) ----
 val md_theme_light_primary = Color(0xFF9A4A00)
 val md_theme_light_onPrimary = Color(0xFFFFFFFF)
 val md_theme_light_primaryContainer = Color(0xFFFFDCBE)
@@ -40,7 +39,6 @@ val md_theme_light_inversePrimary = Color(0xFFFFB77A)
 val md_theme_light_surfaceTint = Color(0xFF9A4A00)
 val md_theme_light_scrim = Color(0xFF000000)
 
-// ---- Dark ----
 val md_theme_dark_primary = Color(0xFFFFB77A)
 val md_theme_dark_onPrimary = Color(0xFF522300)
 val md_theme_dark_primaryContainer = Color(0xFF7A3900)
@@ -78,7 +76,6 @@ val md_theme_dark_inversePrimary = Color(0xFF9A4A00)
 val md_theme_dark_surfaceTint = Color(0xFFFFB77A)
 val md_theme_dark_scrim = Color(0xFF000000)
 
-// ---- Extended semantic colors (success) ----
 val extended_light_positive = Color(0xFF006B5F)
 
 val extended_dark_positive = Color(0xFF6FD5C4)

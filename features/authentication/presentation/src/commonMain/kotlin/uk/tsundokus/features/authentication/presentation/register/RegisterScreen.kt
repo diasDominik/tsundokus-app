@@ -201,11 +201,7 @@ private fun RegisterScreen(
     }
 }
 
-/**
- * Informational fine print shown where the account is created, so the privacy policy is one tap away
- * at the moment data is collected. No consent checkbox: sign-up data is processed to perform the
- * contract, not on the basis of consent.
- */
+// No consent checkbox: sign-up data is processed to perform the contract, not on the basis of consent.
 @Composable
 private fun PrivacyNotice(modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current

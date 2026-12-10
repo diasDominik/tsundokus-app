@@ -10,13 +10,6 @@ import tsundokuapp.features.orders.presentation.generated.resources.order_delete
 import tsundokuapp.features.orders.presentation.generated.resources.order_delete_confirm_title
 import uk.tsundokus.core.designsystem.dialog.TsundokuConfirmDialog
 
-/**
- * Guards the one action in the app that destroys data. Deleting an order is not undoable from the
- * UI, so it asks first — from wherever it is offered (order detail, and the edit form).
- *
- * @param orderTitle named back to the user so they can see *which* order they are about to lose;
- *   a blank title (an order saved before the title became required) falls back to generic copy.
- */
 @Composable
 fun OrderDeleteConfirmDialog(
     orderTitle: String,

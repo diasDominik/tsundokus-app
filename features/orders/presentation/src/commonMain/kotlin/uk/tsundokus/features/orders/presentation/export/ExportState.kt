@@ -9,7 +9,6 @@ data class ExportState(
     val format: ExportFormat = ExportFormat.CSV,
     val orderCount: Int = 0,
     val cancelledCount: Int = 0,
-    /** Between pressing save and the file being written, or the dialog being dismissed. */
     val isSaving: Boolean = false,
 ) {
     val canSave: Boolean get() = orderCount > 0 && !isSaving

@@ -42,10 +42,7 @@ import tsundokuapp.features.settings.presentation.generated.resources.settings_r
 import uk.tsundokus.core.domain.preferences.ReminderSettings
 import uk.tsundokus.core.presentation.notifications.rememberNotificationPermissionRequester
 
-/**
- * Reminders for overdue and delayed orders. Off until switched on here, which is when notification
- * permission is asked for — never before, and never without the user reaching for it.
- */
+// Notification permission is asked for when reminders are switched on here, never before.
 @Composable
 internal fun RemindersCard(
     reminders: ReminderSettings,

@@ -48,7 +48,6 @@ private const val MIN_SUGGESTION_QUERY = 2
 /** Enough for the handful a collector really uses, few enough to leave the full list in view. */
 private const val MAX_SUGGESTED_CURRENCIES = 5
 
-/** How long typing has to pause before a typed ISBN is looked up. */
 private const val TYPED_ISBN_PAUSE_MILLIS = 400L
 
 private val DATE_FIELDS =
@@ -60,21 +59,14 @@ private val DATE_FIELDS =
         OrderFormField.DELAYED_TO,
     )
 
-/**
- * What the form opens on: the order to edit ([orderId]), or a new order, optionally with an ISBN
- * already read from a barcode. One object rather than two injected parameters, since Koin matches
- * injected parameters by type and both would be strings.
- */
+/** One object rather than two injected parameters: Koin matches by type and both would be strings. */
 data class AddEditOrderArgs(
     val orderId: String? = null,
     val initialIsbn: String = "",
     val prefill: OrderPrefill? = null,
 )
 
-/**
- * The form as it opens: blank for a new order, with a scanned ISBN or a series' next volume already in
- * it where the route carries one. All of it counts as untouched, so leaving asks nothing.
- */
+// All of it counts as untouched, so leaving asks nothing.
 private fun initialState(args: AddEditOrderArgs): AddEditOrderState {
     val prefill = args.prefill ?: OrderPrefill()
     val blank =
@@ -121,8 +113,6 @@ class AddEditOrderViewModel(
     @OptIn(ExperimentalUuidApi::class)
     private val ownId = args.orderId ?: Uuid.random().toString()
 
-    // A new order started from a scan arrives with its ISBN already read; it counts as part of the
-    // blank form, so leaving without touching anything else asks nothing.
     private val _state = MutableStateFlow(initialState(args))
     val state = _state.asStateFlow()
 
@@ -131,29 +121,18 @@ class AddEditOrderViewModel(
 
     private var originalCreatedAt = 0L
 
-    /** The book lookup for the current ISBN; replaced, cancelling the old one, on every change. */
     private var lookupJob: Job? = null
 
-    /**
-     * The values the user has already used, most-used first. Kept out of the state: only the handful
-     * that match what is being typed is UI.
-     */
+    // Kept out of the state: only the handful matching what is typed is UI.
     private var titles = emptyList<String>()
     private var authors = emptyList<String>()
     private var publishers = emptyList<String>()
     private var stores = emptyList<String>()
     private var otherOrders = emptyList<Order>()
 
-    /**
-     * The form as it was last handed to the user — on open, and again after a successful save.
-     * Everything that follows is compared against it to decide whether there is anything to lose.
-     */
     private var pristine = _state.value
 
-    /**
-     * What the last book lookup wrote into the form, by field, and the currency that came with its
-     * price. Kept so a lookup for another ISBN can take the previous book's details back out again.
-     */
+    // Kept so a lookup for another ISBN can take the previous book's details back out.
     private var lookupFills: Map<LookedUpField, String> = emptyMap()
     private var lookupCurrency: AppCurrency? = null
 
@@ -317,20 +296,13 @@ class AddEditOrderViewModel(
     private fun AddEditOrderState.withIsbn(raw: String): AddEditOrderState =
         copy(isbn = Isbn.sanitize(raw)).clearing(OrderFormField.ISBN).checkingIsbnTaken()
 
-    /**
-     * Whether the form's ISBN belongs to another order. An edit that leaves the ISBN as it was passes:
-     * orders from before this check can already share one, and they must stay editable.
-     */
+    // An edit that leaves the ISBN as it was passes: older orders can already share one and must stay editable.
     private fun AddEditOrderState.isIsbnTaken(): Boolean {
         val unchanged = isEdit && Isbn.normalize(isbn) == Isbn.normalize(pristine.isbn)
         return !unchanged && OrderValidator.isIsbnTaken(isbn, otherOrders)
     }
 
-    /**
-     * Flags a taken ISBN as soon as it is known, rather than after the whole form has been filled in.
-     * Re-run when the orders change too, since a sync can take the ISBN or free it. An ISBN that does
-     * not parse is left alone: that error belongs to saving.
-     */
+    // Re-run when the orders change too, since a sync can take the ISBN or free it.
     private fun AddEditOrderState.checkingIsbnTaken(): AddEditOrderState =
         when {
             isIsbnTaken() -> copy(errors = errors + OrderFormField.ISBN)
@@ -338,11 +310,8 @@ class AddEditOrderViewModel(
             else -> this
         }
 
-    /**
-     * Applies a user edit and re-derives [AddEditOrderState.isDirty] from it. Comparing against
-     * [pristine] rather than latching a flag means undoing an edit by hand — retyping the original
-     * title, re-picking the original status — correctly leaves nothing to discard.
-     */
+    // Compared against [pristine] rather than latching a flag, so undoing an edit by hand leaves nothing to
+    // discard.
     private fun updateForm(transform: (AddEditOrderState) -> AddEditOrderState) {
         _state.update { current ->
             val next = transform(current)
@@ -356,10 +325,7 @@ class AddEditOrderViewModel(
         }
     }
 
-    /**
-     * Rebuilds the pools from the cached orders. The order being edited is left out: offering the
-     * user the value they are currently changing is never a useful suggestion.
-     */
+    // The order being edited is left out: offering the value being changed is never useful.
     private fun indexSuggestions(orders: List<Order>) {
         val others = orders.filter { it.id != ownId }
         otherOrders = others
@@ -367,7 +333,6 @@ class AddEditOrderViewModel(
         authors = rank(others.map(Order::author))
         publishers = rank(others.map(Order::publisher))
         stores = rank(others.map(Order::store))
-        // The currencies this user actually orders in, most-used first: offered first in the picker.
         val currencies =
             orders
                 .groupingBy { it.currency }
@@ -384,7 +349,6 @@ class AddEditOrderViewModel(
         state.suggestionField?.let { field -> offerSuggestions(field, state.valueOf(field)) }
     }
 
-    /** Distinct values, most-used first, keeping the spelling the user typed most often. */
     private fun rank(values: List<String>): List<String> =
         values
             .map(String::trim)
@@ -409,11 +373,7 @@ class AddEditOrderViewModel(
         _state.update { it.copy(suggestionField = field, suggestions = matches) }
     }
 
-    /**
-     * Matches anywhere in the value, not only at the start — a series is as often remembered by a
-     * word in the middle of its title as by its first one — but what starts with the query is
-     * offered first. The value already typed in full is dropped: it has nothing left to complete.
-     */
+    // Matches anywhere, not only at the start: a series is as often remembered by a word in the middle.
     private fun matchesFor(
         field: OrderFormField,
         query: String,
@@ -463,11 +423,7 @@ class AddEditOrderViewModel(
         }
     }
 
-    /**
-     * A new volume of a series is usually the same author, publisher, shop and price as the last one,
-     * so the form's title fills those in from the series — but only where the user has left them empty,
-     * since what they typed themselves is the better answer.
-     */
+    // Only where the user left fields empty: what they typed is the better answer.
     private fun AddEditOrderState.withSeriesDetails(): AddEditOrderState {
         val details = otherOrders.seriesDetailsFor(title, Isbn.normalize(isbn).orEmpty()) ?: return this
         return copy(
@@ -491,7 +447,6 @@ class AddEditOrderViewModel(
         )
     }
 
-    /** The book's list price, on the same terms as [withSeriesPrice]. */
     private fun AddEditOrderState.withListPrice(book: BookInfo): AddEditOrderState {
         val price = book.price ?: return this
         val bookCurrency = book.currency ?: return this
@@ -500,15 +455,9 @@ class AddEditOrderViewModel(
         return copy(currency = bookCurrency, price = formatAmount(price, bookCurrency.decimals))
     }
 
-    /** Drops the "required" errors of fields that have been filled in for the user. */
     private fun AddEditOrderState.clearingFilled(): AddEditOrderState =
         copy(errors = errors.filterNot { field -> valueOf(field).isNotBlank() }.toSet())
 
-    /**
-     * Looks the current ISBN up and fills in what the user has left blank. Never blocks the form:
-     * typing carries on while it runs, and a newer ISBN cancels it. When it fails, nothing happens —
-     * the fields are still there to fill by hand.
-     */
     private fun lookUpBook(delayMillis: Long) {
         lookupJob?.cancel()
         val isbn = Isbn.normalize(_state.value.isbn)
@@ -527,14 +476,8 @@ class AddEditOrderViewModel(
     }
 
     /**
-     * Fills only the blank fields: whatever the user typed — before or while the lookup ran — is the
-     * better answer. What the book databases don't know, the user's orders of that series may; the
-     * book's list price comes before the price the user paid for the series last time. Goes
-     * through [updateForm] so it counts as an edit like any other.
-     *
-     * What an earlier lookup filled in for another ISBN is taken out first, so a second pick doesn't
-     * leave the first book's title beside the new ISBN; a field the user has since changed stays. When
-     * nothing is known about [isbn], that is all that happens.
+     * Fills only blank fields: what the user typed is the better answer. What an earlier lookup filled in for
+     * another ISBN is taken out first, so a second pick doesn't leave the first book's title beside the new ISBN.
      */
     private fun fillFrom(
         isbn: String,
@@ -570,7 +513,6 @@ class AddEditOrderViewModel(
         }
     }
 
-    /** The form with what the last lookup wrote blanked again, wherever it still holds just that. */
     private fun AddEditOrderState.withoutLookupFills(): AddEditOrderState {
         var form = this
         for ((field, value) in lookupFills) {
@@ -584,7 +526,6 @@ class AddEditOrderViewModel(
         return form
     }
 
-    /** Adopts the current form as the new baseline: nothing here counts as unsaved any more. */
     private fun markPristine() {
         pristine = _state.value
         _state.update { it.copy(isDirty = false) }
@@ -603,11 +544,7 @@ class AddEditOrderViewModel(
             addAll(impossibleDates())
         }
 
-    /**
-     * Dates that describe a sequence that cannot have happened: nothing about an order can precede
-     * the day it was ordered, and it cannot arrive before it shipped. Each offending field is
-     * flagged rather than the order date, so the error sits on the value the user should change.
-     */
+    // Each offending field is flagged rather than the order date, so the error sits on the value to change.
     private fun AddEditOrderState.impossibleDates(): Set<OrderFormField> =
         buildSet {
             if (OrderValidator.isBefore(shipDate, orderDate)) add(OrderFormField.SHIP_DATE)
@@ -670,7 +607,6 @@ class AddEditOrderViewModel(
             result
                 .onSuccess {
                     _state.update { it.copy(isSaving = false) }
-                    // Saved: there is nothing left to warn about on the way out.
                     markPristine()
                     val message =
                         if (current.isEdit) {
@@ -734,7 +670,6 @@ class AddEditOrderViewModel(
     }
 }
 
-/** The fields a book lookup fills in, from the book itself or from the user's orders of its series. */
 private enum class LookedUpField(
     val read: (AddEditOrderState) -> String,
     val write: (AddEditOrderState, String) -> AddEditOrderState,

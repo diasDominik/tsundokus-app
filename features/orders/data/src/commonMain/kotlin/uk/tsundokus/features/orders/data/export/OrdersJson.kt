@@ -5,11 +5,7 @@ import kotlinx.serialization.json.Json
 import uk.tsundokus.features.orders.domain.models.Order
 import kotlin.time.Instant
 
-/**
- * The JSON export: a document naming its [format] and [version], so an import can tell a file is
- * ours and read old ones. Its own model rather than the API's, so the file stays the same when the
- * API changes.
- */
+// Its own model rather than the API's, so the file stays the same when the API changes.
 @Serializable
 internal data class OrdersExportDocument(
     val format: String = FORMAT_NAME,
@@ -18,7 +14,6 @@ internal data class OrdersExportDocument(
     val orders: List<ExportedOrder>,
 )
 
-/** One order. Text and dates that are not set are null rather than empty. */
 @Serializable
 internal data class ExportedOrder(
     val id: String,
@@ -83,6 +78,5 @@ private fun Order.toExported(): ExportedOrder =
         addedAt = addedAtIso(createdAt).ifBlank { null },
     )
 
-/** When the order was added, as an ISO instant; blank for orders from before that was recorded. */
 internal fun addedAtIso(createdAtMillis: Long): String =
     if (createdAtMillis > 0) Instant.fromEpochMilliseconds(createdAtMillis).toString() else ""

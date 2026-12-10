@@ -108,5 +108,4 @@ fun SyncResponseDto.toDomain(): OrderSync =
         deletedIds = deleted,
     )
 
-/** App stores unset dates as blank; the JSON contract transmits them as null. */
 private fun String.toNullableDate(): String? = ifBlank { null }

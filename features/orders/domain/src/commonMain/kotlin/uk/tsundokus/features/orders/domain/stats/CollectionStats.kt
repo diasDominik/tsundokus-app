@@ -9,70 +9,50 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
 import uk.tsundokus.features.orders.domain.series.toSeries
 
-/** The stretch of time spend, top lists, delivery and store reliability are worked out over. */
 enum class StatsPeriod {
-    /** This month and the eleven before it, a bar per month. */
     LAST_12_MONTHS,
 
-    /** January to this month, a bar per month. */
     THIS_YEAR,
 
-    /** Everything, a bar per year. */
     ALL_TIME,
 }
 
-/**
- * The collection in numbers, worked out from the orders alone. Cancelled orders are left out
- * everywhere: they were never bought. [pile] and [collection] are what the user has now, whatever
- * the period; the rest only counts orders placed in it.
- */
+/** Cancelled orders are left out everywhere: they were never bought. */
 data class CollectionStats(
     val pile: PileStats,
     val collection: CollectionCounts,
-    /** One entry per currency: the user's own first, then the most used. Amounts are never converted. */
+    /** Per currency: amounts are never converted. */
     val spend: List<CurrencySpend>,
     val topStores: List<RankedName>,
     val topPublishers: List<RankedName>,
     val delivery: DeliveryStats,
-    /** Most often delayed first; only stores with [MIN_ORDERS_FOR_RELIABILITY] orders or more. */
     val storeReliability: List<StoreReliability>,
 ) {
-    /** Nothing ordered yet (or only cancelled orders): there is nothing to show. */
     val isEmpty: Boolean get() = collection.ordered == 0
 }
 
-/** Arrived and not read yet: the tsundoku. */
 data class PileStats(
     val unread: Int,
-    /** Of [unread], the books being read right now. */
     val reading: Int,
-    /** How long the longest-waiting unread book (not one being read) has been here; null if none has a date. */
     val oldestWaitingDays: Int?,
 )
 
 data class CollectionCounts(
-    /** Every order that is not cancelled, arrived or not. */
     val ordered: Int,
     val owned: Int,
-    /** Owned and read. */
     val read: Int,
-    /** Series with at least one volume owned. */
     val series: Int,
 )
 
-/** What was spent in one currency over the period. */
 data class CurrencySpend(
     val currency: AppCurrency,
     val total: Double,
     val volumes: Int,
-    /** The mean price of the volumes that have one; null when none does. */
     val averagePrice: Double?,
-    /** Committed to orders still on the way — ordered, shipped or delayed — whenever they were placed. */
     val onTheWay: Double,
     val buckets: List<SpendBucket>,
 )
 
-/** One bar of the spend chart: a month, or a whole year when [month] is null. */
 data class SpendBucket(
     val year: Int,
     val month: Int?,
@@ -86,13 +66,9 @@ data class RankedName(
 
 /** Medians, so one parcel lost for three months doesn't make every delivery look slow. */
 data class DeliveryStats(
-    /** Days from dispatch to arrival. */
     val medianShippingDays: Int?,
     val shippingSample: Int,
-    /**
-     * Days from ordering to arrival, counted from the release date for a pre-order: waiting for a book
-     * to come out is not the store being slow.
-     */
+    /** Counted from the release date for a pre-order: waiting for a book to come out is not the store being slow. */
     val medianWaitDays: Int?,
     val waitSample: Int,
 )
@@ -101,7 +77,6 @@ data class StoreReliability(
     val store: String,
     val orders: Int,
     val delayed: Int,
-    /** How much later than promised a delayed order was expected, in days; null when none says. */
     val medianSlipDays: Int?,
 ) {
     val delayRate: Double get() = delayed.toDouble() / orders
@@ -110,10 +85,6 @@ data class StoreReliability(
 const val MIN_ORDERS_FOR_RELIABILITY = 3
 private const val TOP_COUNT = 5
 
-/**
- * Works the stats out as of [today] (ISO `yyyy-MM-dd`). [ownCurrency] is the user's chosen currency,
- * whose spend is listed first.
- */
 fun List<Order>.toCollectionStats(
     today: String,
     period: StatsPeriod,
@@ -144,7 +115,6 @@ fun List<Order>.toCollectionStats(
     )
 }
 
-/** When an order counts as spent: the day it was placed, else the day it was added to the app. */
 private val Order.spendDate: String
     get() = orderDate.takeIf { parseIsoDate(it) != null } ?: isoFromEpochMillis(createdAt)
 
@@ -162,7 +132,6 @@ private fun List<Order>.toPile(today: String): PileStats {
     )
 }
 
-/** A bar's time span: a month, or a year when [month] is null. */
 private data class BucketSpan(
     val year: Int,
     val month: Int?,
@@ -234,10 +203,7 @@ private fun spendByCurrency(
         )
 }
 
-/**
- * The names used most, counted case- and space-insensitively and shown in the spelling used most,
- * so one "amazon" among the "Amazon"s doesn't make a second store.
- */
+/** Case- and space-insensitive, so one "amazon" among the "Amazon"s doesn't make a second store. */
 private fun List<Order>.topNames(name: (Order) -> String): List<RankedName> =
     map { name(it).trim() }
         .filter(String::isNotEmpty)
@@ -258,17 +224,13 @@ private fun List<Order>.toDelivery(): DeliveryStats {
     )
 }
 
-/** Days from ordering — or from release, for a pre-order — to arrival. */
 private fun Order.waitDays(): Int? {
     if (parseIsoDate(orderDate) == null) return null
     val start = if (parseIsoDate(releaseDate) != null) maxOf(orderDate, releaseDate) else orderDate
     return daysBetween(start, receivedDate)?.takeIf { it >= 0 }
 }
 
-/**
- * Stores judged on the orders whose outcome is known: arrived, or already reported delayed. An order
- * that arrived after a delay still counts as delayed — reporting one keeps its delayed-to date.
- */
+/** An order that arrived after a delay still counts as delayed. */
 private fun List<Order>.toStoreReliability(shippingTimes: ShippingTimes): List<StoreReliability> =
     filter { it.store.isNotBlank() && (it.status == OrderStatus.RECEIVED || it.wasDelayed) }
         .groupBy { nameKey(it.store) }
@@ -291,10 +253,6 @@ private fun List<Order>.toStoreReliability(shippingTimes: ShippingTimes): List<S
 private val Order.wasDelayed: Boolean
     get() = status == OrderStatus.DELAYED || delayedTo.isNotBlank()
 
-/**
- * How much later the delayed-to date is than the one first expected: the ETA, else — once shipped —
- * the arrival its store's shipping time points to, else the release date.
- */
 private fun Order.slipDays(shippingTimes: ShippingTimes): Int? {
     val promised = eta.ifBlank { shippingTimes.expectedArrival(this)?.date ?: releaseDate }
     return daysBetween(promised, delayedTo)?.takeIf { it > 0 }
@@ -308,7 +266,6 @@ private fun List<String>.mostCommon(): String =
         .maxBy { it.value }
         .key
 
-/** The middle value, the two middle ones' mean rounded up when there is an even number; null if empty. */
 internal fun List<Int>.median(): Int? {
     if (isEmpty()) return null
     val sorted = sorted()

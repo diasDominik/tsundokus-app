@@ -7,16 +7,7 @@ import androidx.compose.runtime.Composable
 import uk.tsundokus.core.designsystem.buttons.TsundokuButton
 import uk.tsundokus.core.designsystem.buttons.TsundokuButtonStyle
 
-/**
- * A two-button confirmation dialog for an action the user cannot walk back — deleting a record,
- * discarding unsaved edits.
- *
- * Copy is passed in rather than resolved here: `:core:designsystem` carries no strings, so the
- * calling feature owns (and translates) its own wording.
- *
- * @param isDestructive drives the confirm button's colour. Pass `true` when confirming destroys
- *   data, so the button reads as a warning rather than a plain default.
- */
+// Copy is passed in: `:core:designsystem` carries no strings, so the calling feature owns its wording.
 @Composable
 fun TsundokuConfirmDialog(
     title: String,

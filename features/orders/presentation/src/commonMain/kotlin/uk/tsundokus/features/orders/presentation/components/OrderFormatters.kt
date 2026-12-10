@@ -22,13 +22,6 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.formatAmount
 import uk.tsundokus.features.orders.domain.stats.ArrivalEstimate
 
-// Date / price formatting. Dates are stored and compared as ISO `yyyy-MM-dd` strings (see
-// uk.tsundokus.features.orders.domain.dates); only display goes through the platform formatter.
-
-/**
- * Formats an ISO `yyyy-MM-dd` string in the viewer's locale (`7 Mar 2026`, `Mar 7, 2026`,
- * `2026年3月7日`). Blank input gives "", and an unparseable date is passed through as-is.
- */
 fun fmtDate(iso: String): String {
     if (iso.isBlank()) return ""
     val parts = iso.split("-")
@@ -51,19 +44,13 @@ fun fmtMonth(yearMonth: String): String? {
 /** Put before a date that is estimated rather than known: a symbol, not translated copy. */
 const val ESTIMATE_MARK = "\u2248 "
 
-/** The order's price in its currency; see [amountLabel]. */
 fun priceLabel(order: Order): String = amountLabel(order.price, order.currency)
 
-/** [amount] with [currency]'s decimals and symbol: `19.99 €`, `$19.99`, `¥1200`. */
 fun amountLabel(
     amount: Double,
     currency: AppCurrency,
 ): String = currency.format(formatAmount(amount, currency.decimals))
 
-/**
- * Status-aware secondary label for a row (mirrors the design JS). [estimate] stands in, marked as
- * such, for a shipped order's missing ETA.
- */
 @Composable
 fun dateLabel(
     order: Order,
@@ -112,11 +99,6 @@ fun dateLabel(
         }
     }
 
-/**
- * The "expected arrival" date for an order, or null when it has none. Used both for ranking the
- * next-arrival hero and for the hero's subtitle. A shipped order's own ETA comes first; [estimate]
- * only fills in for a missing one.
- */
 fun arrivalDate(
     order: Order,
     today: String,

@@ -111,10 +111,6 @@ fun SeriesListRoot(
     )
 }
 
-/**
- * Two panes once the window is wide enough for both, as the Orders tab does: the list, and the
- * selected series beside it. Narrower, a series opens on its own screen.
- */
 @Composable
 private fun SeriesListScreen(
     state: SeriesListState,
@@ -271,7 +267,6 @@ private fun SeriesListContent(
                         series = series,
                         selected = showSelection && series.key == state.selectedKey,
                         onClick = { onSeriesClick(series.key) },
-                        // Re-sorting reorders the rows; let them move instead of jumping.
                         modifier = Modifier.animateItem(),
                     )
                 }
@@ -382,7 +377,6 @@ private fun SeriesRow(
     }
 }
 
-/** "5 volumes · 1 on the way · missing 6", or "One-shot". Shared by the list rows and the detail header. */
 @Composable
 internal fun SeriesSummary(series: Series) {
     val parts =
@@ -410,7 +404,6 @@ internal fun SeriesSummary(series: Series) {
     )
 }
 
-/** Up to three gaps, runs written as ranges, then how many more volumes: "1–8, 10, 14 +4". */
 @Composable
 private fun missingLabel(missing: List<Int>): String {
     val runs = missing.toRuns()
@@ -419,7 +412,6 @@ private fun missingLabel(missing: List<Int>): String {
     return if (more > 0) stringResource(Res.string.series_missing_more, shown, more) else shown
 }
 
-/** Ascending numbers grouped into consecutive runs: 1, 2, 3, 5 becomes 1..3 and 5..5. */
 internal fun List<Int>.toRuns(): List<IntRange> =
     fold(mutableListOf<IntRange>()) { runs, number ->
         val last = runs.lastOrNull()
