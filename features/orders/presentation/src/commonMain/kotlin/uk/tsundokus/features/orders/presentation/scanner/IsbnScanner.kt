@@ -30,24 +30,15 @@ import tsundokuapp.features.orders.presentation.generated.resources.scanner_erro
 import tsundokuapp.features.orders.presentation.generated.resources.scanner_retry
 import uk.tsundokus.features.orders.domain.models.Isbn
 
-/** Whether this platform can scan with a camera. Desktop cannot; it types the ISBN instead. */
 expect fun isCameraScanningSupported(): Boolean
 
-/** What the camera reads the ISBN from. */
 enum class IsbnCameraMode {
-    /** The EAN-13 barcode on the back of the book. */
     BARCODE,
 
-    /** The ISBN printed as text: on the copyright page, or on a screen showing an order. */
     TEXT,
 }
 
-/**
- * The platform's camera preview, reporting each ISBN it reads as ISBN-13 digits. Handles the camera
- * permission itself. Stops after the first ISBN [accept]s, like the KScan view underneath it;
- * [IsbnScanner] re-arms it. Never composed where [isCameraScanningSupported] is false, nor in
- * [IsbnCameraMode.TEXT] where [rememberImageTextReader] gives none.
- */
+/** Stops after the first ISBN [accept]s, like the KScan view underneath it; [IsbnScanner] re-arms it. */
 @Composable
 internal expect fun PlatformIsbnCamera(
     mode: IsbnCameraMode,
@@ -58,17 +49,14 @@ internal expect fun PlatformIsbnCamera(
 )
 
 /**
- * Settles on an ISBN read live off camera frames in [IsbnCameraMode.TEXT]. A frame's ISBN is taken
- * only once the next frame reads the same one: a misread digit that still passes the check digit is
- * rarely misread the same way twice. Several ISBNs in view at once (an order page listing several
- * books) settle nothing, so the camera is pointed at the one wanted.
+ * A frame's ISBN is taken only once the next frame reads the same one: a misread that still passes the check
+ * digit is rarely misread the same way twice.
  */
 internal class IsbnTextSightings(
     private val accept: (isbn: String) -> Boolean,
 ) {
     private var previous: String? = null
 
-    /** The ISBN this frame's [text] confirms, if any. */
     fun onFrame(text: String): String? {
         val seen = Isbn.findAll(text).filter(accept).singleOrNull()
         val confirmed = seen?.takeIf { it == previous }
@@ -78,14 +66,8 @@ internal class IsbnTextSightings(
 }
 
 /**
- * A camera viewfinder that reads ISBN barcodes, one book after another. Only EAN-13 codes that are
- * valid ISBNs count, so the second barcode on a Japanese volume is skipped rather than misread.
- *
- * [ignoreIsbn] is the book just handled: the camera re-arms right after a read while that book is
- * usually still in view, and without it would read the same cover again straight away.
- *
- * On web the camera preview is an HTML element drawn above the Compose canvas, so nothing should be
- * laid over this; put controls beside it.
+ * [ignoreIsbn]: the camera re-arms while the book just handled is usually still in view. On web the preview
+ * is an HTML element above the Compose canvas, so nothing should be laid over this.
  */
 @Composable
 fun IsbnScanner(
@@ -131,7 +113,6 @@ fun IsbnScanner(
     }
 }
 
-/** A line of text in the viewfinder's place, with an optional action — permission, errors. */
 @Composable
 internal fun ScannerMessage(
     text: String,

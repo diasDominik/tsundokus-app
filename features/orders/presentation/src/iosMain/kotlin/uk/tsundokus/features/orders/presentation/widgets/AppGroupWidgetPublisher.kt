@@ -15,10 +15,7 @@ private const val APP_GROUP_KEY = "TsundokuAppGroup"
 /** The file in the App Group container that the widget extension reads; see TsundokuWidgets. */
 private const val SNAPSHOT_FILE = "widget_snapshot.json"
 
-/**
- * Writes the snapshot into the App Group container the WidgetKit extension shares with the app, then
- * has WidgetKit reload. The extension is Swift and runs on its own, so a file is all it gets.
- */
+// The widget extension is Swift and runs on its own, so a file is all it gets.
 class AppGroupWidgetPublisher : WidgetPublisher {
     @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
     override suspend fun publish(snapshot: WidgetSnapshot) {

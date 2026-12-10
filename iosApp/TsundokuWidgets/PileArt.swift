@@ -1,12 +1,7 @@
 import SwiftUI
 
-/// The pile widget's picture: every unread volume as a book lying in a stack, the longest-waiting at
-/// the bottom, gathering dust, cobwebs and finally a spider the longer it waits.
-///
-/// A port of the Android `PileArt.kt`, in points where that one is in dp. A pile taller than its
-/// space runs out of the top. Its colours don't follow the theme — books have their own — and the
-/// cobwebs and the spider carry both a light and a dark edge, so the one picture reads on a light
-/// background, a dark one and the tinted and clear modes alike.
+/// A port of the Android `PileArt.kt`, in points where that one is in dp. Its colours don't follow the theme;
+/// the cobwebs and the spider carry a light and a dark edge, so the picture reads in every widget mode.
 struct PileArtView: View {
     let books: [WidgetPileBook]
     let today: String
@@ -21,7 +16,6 @@ struct PileArtView: View {
 }
 
 enum PileArt {
-    /// Thickest a volume is drawn, when the pile is short.
     private static let maxThickness: CGFloat = 13
     /// Thinnest: a pile taller than the space at this thickness runs out of the top.
     private static let minThickness: CGFloat = 3
@@ -29,22 +23,21 @@ enum PileArt {
     private static let maxPileWidth: CGFloat = 140
     /// Of the space's width the pile takes, at the right; dust bunnies gather on the left.
     private static let pileWidthFraction: CGFloat = 0.72
-    /// How far a volume being read is pulled out of the pile, of the pile's width.
     private static let pulledOut: CGFloat = 0.2
 
     private static let spines: [Rgb] = [
-        Rgb(0x8E2C2C), // oxblood
-        Rgb(0x1F3A5F), // navy
-        Rgb(0x2E5E4E), // forest
-        Rgb(0xC9A227), // mustard
-        Rgb(0x2A7F86), // teal
-        Rgb(0x5B3A6B), // plum
-        Rgb(0xC4622D), // burnt orange
-        Rgb(0x4A5560), // slate
-        Rgb(0xE9E3D5), // manga white
-        Rgb(0x7A2E4A), // wine
-        Rgb(0x3F6E9E), // blue
-        Rgb(0x6B7F3A), // olive
+        Rgb(0x8E2C2C),
+        Rgb(0x1F3A5F),
+        Rgb(0x2E5E4E),
+        Rgb(0xC9A227),
+        Rgb(0x2A7F86),
+        Rgb(0x5B3A6B),
+        Rgb(0xC4622D),
+        Rgb(0x4A5560),
+        Rgb(0xE9E3D5),
+        Rgb(0x7A2E4A),
+        Rgb(0x3F6E9E),
+        Rgb(0x6B7F3A),
     ]
 
     private static let dust = Rgb(0x857E70)
@@ -62,7 +55,6 @@ enum PileArt {
         var rightTop = CGFloat.greatestFiniteMagnitude
     }
 
-    /// One volume where it ends up in the picture.
     private struct Placed {
         let book: WidgetPileBook
         let look: PileBookLook
@@ -123,14 +115,12 @@ enum PileArt {
         return placed
     }
 
-    // MARK: - Books
 
     private static func drawBook(_ context: inout GraphicsContext, _ book: Placed) {
         let sag = book.stage == .spider ? min(book.thickness * 0.22, 2) : 0
         let radius = min(book.thickness * 0.25, 2)
         let outline = bookOutline(book, radius: radius, sag: sag)
 
-        // Shadow on the book underneath.
         var shadow = context
         shadow.addFilter(.blur(radius: 1.4))
         shadow.fill(outline.offsetBy(dx: 0, dy: 0.8), with: .color(black.color(alpha: 90)))
@@ -143,7 +133,6 @@ enum PileArt {
         } else {
             drawSpine(&inside, book, base: base)
         }
-        // Light catching the rounded top of the spine.
         inside.fill(
             Path(CGRect(x: book.left, y: book.top + book.thickness * 0.12, width: book.length, height: book.thickness * 0.12)),
             with: .color(white.color(alpha: 45))
@@ -153,7 +142,6 @@ enum PileArt {
         if book.book.isReading { drawRibbon(&context, book) }
     }
 
-    /// A rounded rectangle, bowed down in the middle when `sag` says it has started to give way.
     private static func bookOutline(_ book: Placed, radius: CGFloat, sag: CGFloat) -> Path {
         let rect = CGRect(x: book.left, y: book.top, width: book.length, height: book.thickness)
         if sag == 0 { return Path(roundedRect: rect, cornerRadius: radius) }
@@ -177,7 +165,6 @@ enum PileArt {
             Path(CGRect(x: book.left, y: book.top - 3, width: book.length, height: book.thickness + 6)),
             with: roundness(book, base)
         )
-        // Bands near each end, and a label in the middle on a spine thick enough to show one.
         let band = base.mixed(with: white, 0.45).color(alpha: 0x99)
         for at in [0.09, 0.91] as [CGFloat] {
             let x = book.left + book.length * at
@@ -199,7 +186,6 @@ enum PileArt {
         }
     }
 
-    /// A volume lying the other way: the cream block of its pages between the two covers.
     private static func drawPageEdge(_ context: inout GraphicsContext, _ book: Placed, base: Rgb) {
         let paper = faded(pages, book.stage)
         context.fill(
@@ -249,7 +235,6 @@ enum PileArt {
             )
         }
         var random = SeededRandom(seed: book.look.seed)
-        // A soft, uneven layer settled along the top edge; never more than a slice of a thin volume.
         let depth = min(lip, book.thickness * 0.3)
         var layer = Path()
         layer.move(to: CGPoint(x: book.left, y: book.top))
@@ -268,7 +253,6 @@ enum PileArt {
         soft.addFilter(.blur(radius: 0.35))
         soft.fill(layer, with: .color(dustLight.color(alpha: 0xC8)))
 
-        // Grime: specks on the top edge at first, all over once it has been there a while.
         let count = Int(book.length * grains)
         let reach: CGFloat = book.stage == .light ? 0.35 : 1
         for _ in 0..<count {
@@ -281,7 +265,6 @@ enum PileArt {
         }
     }
 
-    /// The bookmark hanging out of a volume being read, notched at the end.
     private static func drawRibbon(_ context: inout GraphicsContext, _ book: Placed) {
         let x = book.left + book.length * 0.16
         let width: CGFloat = 2.4
@@ -297,10 +280,7 @@ enum PileArt {
         context.fill(path, with: .color(ribbon.color()))
     }
 
-    // MARK: - Cobwebs and the spider
 
-    /// A cobweb in the corner where `upper` lies on `lower`, on the side where `lower` sticks out
-    /// more. Only once `lower` has waited long enough for spiders to bother.
     private static func drawWeb(_ context: inout GraphicsContext, lower: Placed, upper: Placed, webs: inout Webs) {
         if lower.stage < .cobweb { return }
         let leftOverhang = upper.left - lower.left
@@ -322,7 +302,6 @@ enum PileArt {
         )
     }
 
-    /// Threads fanned out from a corner, with sagging rings between them.
     private static func drawCornerWeb(
         _ context: inout GraphicsContext,
         corner: CGPoint,
@@ -333,7 +312,6 @@ enum PileArt {
         var random = SeededRandom(seed: seed ^ 0x5EB)
         let spokes = 5
         let direction: CGFloat = towardsLeft ? -1 : 1
-        // From along the lower book's top (0°) up to along the upper book's side (90°).
         let ends = (0..<spokes).map { spoke -> CGPoint in
             let angle = CGFloat(spoke) / CGFloat(spokes - 1) * .pi / 2
             let reach = size * (0.85 + random.nextFloat() * 0.25)
@@ -348,7 +326,6 @@ enum PileArt {
             for index in 0..<(ends.count - 1) {
                 let from = CGPoint(x: corner.x + (ends[index].x - corner.x) * ring, y: corner.y + (ends[index].y - corner.y) * ring)
                 let to = CGPoint(x: corner.x + (ends[index + 1].x - corner.x) * ring, y: corner.y + (ends[index + 1].y - corner.y) * ring)
-                // Sag towards the corner, a little different on every ring.
                 let pull = 0.22 + CGFloat((index + Int(ring * 10)) % 3) * 0.05
                 let midX = (from.x + to.x) / 2
                 let midY = (from.y + to.y) / 2
@@ -362,16 +339,12 @@ enum PileArt {
         context.stroke(web, with: .color(thread.color(alpha: 0xEE)), lineWidth: 0.55)
     }
 
-    /// The spider: on its web on the highest volume that has waited long enough for one, or, with no
-    /// web to sit in, dangling on a thread off that volume's end.
     private static func drawSpider(_ context: inout GraphicsContext, home: Placed, above: Placed?, floor: CGFloat) {
         let size: CGFloat = 3
         let x: CGFloat, y: CGFloat
         if let above {
-            // Hanging off the end that sticks out more, on a thread from under the volume above.
             let onLeft = above.left - home.left >= home.right - above.right
             let threadX = onLeft ? home.left - size * 1.5 : home.right + size * 1.5
-            // Down past the volume, but not through the floor.
             let bottom = min(home.bottom + size * 3.5, floor - size * 1.5)
             var line = Path()
             line.move(to: CGPoint(x: threadX, y: home.top - size))
@@ -379,11 +352,8 @@ enum PileArt {
             context.stroke(line, with: .color(thread.color(alpha: 0xCC)), lineWidth: 0.4)
             (x, y) = (threadX, bottom)
         } else {
-            // Top of the pile: walking across the top of it.
             (x, y) = (home.left + home.length * 0.7, home.top - size * 1.1)
         }
-        // Four legs a side from the front body: the front pair reaching forward, the back pair back,
-        // each bent up at the knee and down to the foot.
         var legs = Path()
         for side in [-1, 1] as [CGFloat] {
             for degrees in [-62, -22, 18, 52] as [CGFloat] {
@@ -413,10 +383,7 @@ enum PileArt {
         context.fill(circle(x - size * 0.25, y + size * 0.15, size * 0.18), with: .color(white.color(alpha: 140)))
     }
 
-    // MARK: - Dust bunnies
 
-    /// Fluff on the floor beside a pile that has volumes old enough for a spider, as many as fit
-    /// beside the bottom of the pile.
     private static func drawDustBunnies(_ context: inout GraphicsContext, _ placed: [Placed]) {
         guard let lowest = placed.first else { return }
         // One per three such volumes, rounded up: a big pile gets a few, not a carpet of them.
@@ -453,7 +420,6 @@ enum PileArt {
                 with: .color(colour.color(alpha: alpha))
             )
         }
-        // Stray fibres sticking out.
         var fibres = Path()
         for _ in 0..<9 {
             let angle = random.nextFloat() * 2 * .pi
@@ -469,9 +435,7 @@ enum PileArt {
         )
     }
 
-    // MARK: - Colours
 
-    /// `colour` bleached and greyed the longer the volume has waited.
     private static func faded(_ colour: Rgb, _ stage: DustStage) -> Rgb {
         let amount: CGFloat =
             switch stage {
@@ -489,7 +453,6 @@ enum PileArt {
     }
 }
 
-/// An opaque colour that can be mixed with another, as the drawing needs.
 private struct Rgb {
     let red: CGFloat
     let green: CGFloat

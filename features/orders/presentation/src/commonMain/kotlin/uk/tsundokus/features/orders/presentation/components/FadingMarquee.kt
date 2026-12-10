@@ -21,22 +21,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
-/** How long a scrolling title rests at its start, readable, before (and between) each pass. */
 private const val MARQUEE_REST_MILLIS = 3_000
 
-/** How far the closing fade reaches into the text itself, beyond the gap, while it overflows. */
 private val END_FADE_INTO_TEXT = 20.dp
 
 /**
- * A one-line title that scrolls when it is too long, fading out at its edges instead of being cut.
- * A plain marquee clips the text hard, so a glance mid-pass reads as a broken word ("erk Deluxe
- * Edition"); the fades make it read as text sliding past.
- *
- * The opening fade is drawn in [startGap], empty space the caller already leaves before the title, so
- * at rest the first letters are crisp and aligned with the lines below. The closing fade is drawn over
- * the title's own last stretch instead, never past its end: whatever sits next to it (a price) keeps
- * its clear gap, and the end of an overflowing title, cut off anyway, trails away before reaching it.
- * Only an overflowing title fades at all; a title that fits is drawn untouched.
+ * A plain marquee clips hard, so a glance mid-pass reads as a broken word; the fades make it read as text
+ * sliding past. The closing fade stays inside the title, so whatever sits next to it (a price) keeps its gap.
  */
 @Composable
 fun MarqueeTitle(

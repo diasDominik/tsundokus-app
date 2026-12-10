@@ -22,18 +22,6 @@ import androidx.compose.ui.unit.dp
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 
-/**
- * Shows optional [supportingText] message below the field. The actual input widget is provided via
- * the [textField] slot, which receives a pre-styled [Modifier] and a shared
- * [MutableInteractionSource] so that focus-driven visuals stay in sync.
- *
- * @param isError When `true`, the border and supporting text are tinted with the error color.
- * @param supportingText Optional helper or error message displayed below the text field.
- * @param onFocusChanged Callback invoked whenever the field gains or loses focus.
- * @param modifier [Modifier] applied to the outer [Column] container.
- * @param textField Slot composable that receives a styled [Modifier] and an
- *   [MutableInteractionSource] to be forwarded to the underlying input component.
- */
 @Composable
 fun TsundokuTextFieldLayout(
     isError: Boolean = false,

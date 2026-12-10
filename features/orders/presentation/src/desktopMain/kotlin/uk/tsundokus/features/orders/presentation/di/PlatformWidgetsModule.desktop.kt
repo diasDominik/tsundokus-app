@@ -6,7 +6,6 @@ import org.koin.core.annotation.Single
 import uk.tsundokus.features.orders.presentation.widgets.NoWidgetPublisher
 import uk.tsundokus.features.orders.presentation.widgets.WidgetPublisher
 
-/** No home-screen widgets here. */
 @Module
 @Configuration
 actual class PlatformWidgetsModule {

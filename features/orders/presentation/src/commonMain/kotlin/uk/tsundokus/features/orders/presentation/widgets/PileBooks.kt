@@ -3,31 +3,22 @@ package uk.tsundokus.features.orders.presentation.widgets
 import kotlinx.serialization.Serializable
 import uk.tsundokus.features.orders.domain.dates.daysBetween
 
-/** One unread volume in the pile widget's drawing. */
 @Serializable
 data class WidgetPileBook(
     val id: String,
-    /** When it arrived (ISO `yyyy-MM-dd`); blank when that was never recorded. */
     val since: String,
-    /** Being read: pulled half out of the pile, bookmark in, no dust. */
     val reading: Boolean = false,
 )
 
-/** How neglected a volume in the pile looks, from how long it has waited. */
 enum class DustStage {
-    /** Under two weeks: fresh. */
     CLEAN,
 
-    /** Two weeks: a film of dust on top. */
     LIGHT,
 
-    /** A month: thick dust, the colour going grey. */
     THICK,
 
-    /** Two months: cobwebs between it and the next one. */
     COBWEB,
 
-    /** Four months: bleached, sagging, and a spider has moved in. */
     SPIDER,
 }
 
@@ -36,11 +27,7 @@ internal const val THICK_DUST_FROM_DAYS = 30
 internal const val COBWEB_FROM_DAYS = 60
 internal const val SPIDER_FROM_DAYS = 120
 
-/**
- * How [this] volume looks on [today]. Worked out while drawing, not stored, so the dust keeps
- * settling while the app stays closed. One being read was just picked up: no dust. One with no
- * arrival date is left clean rather than guessed at.
- */
+// Worked out while drawing, not stored, so the dust keeps settling while the app stays closed.
 fun WidgetPileBook.dustOn(today: String): DustStage {
     if (reading) return DustStage.CLEAN
     val days = daysBetween(since, today) ?: return DustStage.CLEAN
@@ -53,20 +40,12 @@ fun WidgetPileBook.dustOn(today: String): DustStage {
     }
 }
 
-/**
- * What tells one volume from the next in the drawing, picked from its id so a book looks the same
- * every time the widget redraws. Fractions are of the pile's width or of a spine's thickness.
- */
+// Picked from the volume's id, so a book looks the same every time the widget redraws.
 data class PileBookLook(
-    /** Index into the drawing's spine colours. */
     val colour: Int,
-    /** How long the spine is, of the pile's width. */
     val length: Float,
-    /** How far its middle sits from the pile's middle, of the pile's width; negative is left. */
     val shift: Float,
-    /** Thicker or thinner than the average volume. */
     val thickness: Float,
-    /** Lies the other way round: its page edges face out instead of its spine. */
     val pagesOut: Boolean,
     /** Seed for the dust grains, so they don't move between redraws. */
     val seed: Long,

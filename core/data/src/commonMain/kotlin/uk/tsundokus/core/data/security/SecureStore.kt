@@ -5,20 +5,11 @@ import eu.anifantakis.lib.ksafe.invoke
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
 
-/**
- * Single entry point for encrypted, persisted values (Android Keystore / iOS Keychain backed,
- * via KSafe). Owns the vault wiring so storage classes (e.g. session, push token) don't each
- * reference `@Named("vault")`; they declare an encrypted property via [invoke]:
- *
- * ```
- * private var token: String? by secureStore(null, key = "pushToken")
- * ```
- */
+// Owns the vault wiring so storage classes don't each reference `@Named("vault")`.
 @Single
 class SecureStore(
     @Named("vault") @PublishedApi internal val vault: KSafe,
 ) {
-    /** An encrypted, persisted property delegate for [key], defaulting to [default]. */
     inline operator fun <reified T> invoke(
         default: T,
         key: String,

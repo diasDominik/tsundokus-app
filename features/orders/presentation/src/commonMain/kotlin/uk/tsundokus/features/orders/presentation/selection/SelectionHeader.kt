@@ -51,10 +51,6 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
 import uk.tsundokus.features.orders.presentation.components.fullLabelRes
 
-/**
- * Takes the place of a list's title row while orders are picked: leave, how many, pick everything
- * shown, then the list's own [actions].
- */
 @Composable
 internal fun SelectionHeader(
     count: Int,
@@ -83,7 +79,6 @@ internal fun SelectionHeader(
     }
 }
 
-/** A button that opens the three reading states and hands back the one picked. */
 @Composable
 internal fun ReadStateMenuButton(
     onSelect: (ReadState) -> Unit,
@@ -139,7 +134,6 @@ internal fun SelectionBackHandler(
     )
 }
 
-/** What the snackbar says once [count] orders took [this] change. */
 internal fun OrderChange.doneMessage(count: Int): UiText =
     when (this) {
         is OrderChange.Status -> {

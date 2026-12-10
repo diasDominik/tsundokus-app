@@ -23,7 +23,6 @@ open class FakeAuthService(
 ) : AuthService {
     val logoutCalls: MutableList<String> = mutableListOf()
 
-    /** The (ceremonyId, responseJson) pairs handed to [finishPasskeyLogin]. */
     val finishPasskeyLoginCalls: MutableList<Pair<String, String>> = mutableListOf()
 
     var beginPasskeyLoginCalls: Int = 0

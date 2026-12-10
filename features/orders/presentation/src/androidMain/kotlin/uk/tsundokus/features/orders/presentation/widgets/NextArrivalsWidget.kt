@@ -50,7 +50,6 @@ import tsundokuapp.features.orders.presentation.generated.resources.widget_sign_
 import uk.tsundokus.features.orders.domain.dates.todayIso
 import uk.tsundokus.features.orders.presentation.navigation.orderDeepLink
 
-/** One arrival as the widget shows it, with its words already resolved. */
 internal data class ArrivalLine(
     val id: String,
     val title: String,
@@ -59,28 +58,18 @@ internal data class ArrivalLine(
     val phrase: ArrivalPhrase,
 )
 
-/**
- * Everything the widget draws, words resolved. Which lines show depends on the widget's settings, so
- * that choice is made while drawing, and both messages are ready for it.
- */
+// Which lines show depends on the widget's settings, decided while drawing, so both messages are ready.
 internal data class NextArrivalsUi(
     val heading: String,
     val lines: List<ArrivalLine>,
-    /** Signed out: shown instead of any list. */
     val signedOutMessage: String?,
-    /** Shown when no line is left to show. */
     val nothingMessage: String,
 ) {
-    /** The lines a widget with [style] shows: releases only if it asks for them. */
     fun linesFor(style: WidgetStyle): List<ArrivalLine> =
         if (style.showReleases) lines else lines.filter { it.phrase != ArrivalPhrase.RELEASES }
 }
 
-/**
- * The orders arriving next, soonest first, in a list that scrolls under the heading. A tap on an
- * order opens it, anywhere else opens the app. The layout doesn't depend on the widget's size — the
- * list just shows more when it is taller — so one layout serves every size.
- */
+// The layout doesn't depend on the widget's size (the list just shows more), so one layout serves every size.
 class NextArrivalsWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Single
 
@@ -103,7 +92,6 @@ class NextArrivalsWidget : GlanceAppWidget() {
         }
     }
 
-    /** The widget picker's preview: made-up orders in the default look. */
     override suspend fun providePreview(
         context: Context,
         widgetCategory: Int,
@@ -169,7 +157,6 @@ internal suspend fun nextArrivalsUi(
     return NextArrivalsUi(heading, lines, signedOutMessage = null, nothingMessage = nothing)
 }
 
-/** [known] for a date the order carries, [estimated] for one worked out from past deliveries. */
 private fun WidgetArrival.wording(
     known: StringResource,
     estimated: StringResource,
@@ -237,7 +224,6 @@ private fun ArrivalLineView(
     }
 }
 
-/** The same colours the app gives these states: late in error red, on the way in the main colour. */
 @Composable
 private fun ArrivalPhrase.tint(): ColorProvider =
     when (this) {

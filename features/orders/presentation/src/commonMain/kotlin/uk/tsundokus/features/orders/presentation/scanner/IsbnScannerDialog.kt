@@ -38,11 +38,6 @@ import tsundokuapp.features.orders.presentation.generated.resources.scanner_text
 import tsundokuapp.features.orders.presentation.generated.resources.scanner_text_hint
 import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 
-/**
- * Reads one ISBN and hands it back — for filling in the order form. Off the barcode it goes to
- * [onIsbn]; where [onIsbnRead] is given and the platform reads text, the printed ISBN can be read
- * instead (on a copyright page, or on a screen showing the order) and goes there.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IsbnScannerDialog(

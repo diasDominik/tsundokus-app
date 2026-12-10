@@ -86,10 +86,8 @@ import tsundokuapp.features.orders.presentation.generated.resources.widget_setti
 import uk.tsundokus.core.designsystem.icon.TsundokuIcons
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 
-/** Which widget a settings screen is for, told apart by the receiver the launcher placed. */
 internal enum class WidgetKind(
     private val receiver: Class<out GlanceAppWidgetReceiver>,
-    /** The size to preview at when the launcher hasn't reported one yet. */
     val defaultSize: DpSize,
 ) {
     NEXT_ARRIVALS(NextArrivalsWidgetReceiver::class.java, DpSize(150.dp, 200.dp)),
@@ -113,11 +111,8 @@ internal enum class WidgetKind(
     }
 }
 
-/**
- * A placed widget's settings, opened by the launcher: when placing it on Android 11 and earlier,
- * and from its long press on Android 12 and later. Shown over the home screen's wallpaper with a
- * live preview, so a transparent widget can be judged where it will sit.
- */
+// Shown over the home screen's wallpaper with a live preview, so a transparent widget can be judged where it
+// will sit.
 class WidgetSettingsActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -165,7 +160,6 @@ private fun WidgetSettingsRoot(
         style = WidgetStyle.from(getAppWidgetState(context, PreferencesGlanceStateDefinition, glanceId))
     }
     val current = style ?: return
-    // The real widget, drawn with the style not yet saved.
     LaunchedEffect(current) {
         preview = kind.widget().compose(context, glanceId, size = previewSize, state = current.toPreferences())
     }
@@ -196,7 +190,6 @@ private suspend fun save(
     kind.widget().update(context, glanceId)
 }
 
-/** The widget's size in portrait, as the launcher reports it; null until it has. */
 private fun placedSize(
     context: Context,
     appWidgetId: Int,
@@ -218,7 +211,6 @@ private fun WidgetSettingsScreen(
     onDone: () -> Unit,
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
-        // The window shows the home screen's wallpaper here, behind the preview.
         Box(modifier = Modifier.weight(1f).fillMaxWidth().statusBarsPadding()) {
             IconButton(
                 onClick = onClose,
@@ -381,7 +373,7 @@ private fun SwitchRow(
     }
 }
 
-/** The widget as the launcher would draw it. Taps are swallowed: in a preview they shouldn't open the app. */
+// Taps are swallowed: in a preview they shouldn't open the app.
 @Composable
 private fun WidgetPreview(
     remoteViews: RemoteViews,

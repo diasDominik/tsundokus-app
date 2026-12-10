@@ -51,26 +51,17 @@ import uk.tsundokus.features.orders.domain.dates.todayIso
 import kotlin.math.min
 import kotlin.math.sqrt
 
-/** The pile as the widget shows it. [count] is null when [message] stands in for it. */
 internal data class PileUi(
     val heading: String,
     val count: Int?,
     val countLabel: String,
-    /** "2 being read · oldest 30 days", or null when neither applies. */
     val detail: String?,
     val message: String?,
-    /** The volumes to draw, bottom of the pile first. */
     val books: List<WidgetPileBook> = emptyList(),
-    /** The day the dust is worked out for. */
     val today: String = "",
 )
 
-/**
- * The tsundoku: how many arrived volumes wait to be read, and, where the height allows, a heading
- * and how many are being read and how long the oldest has waited. From about 2x2 the pile itself is
- * drawn too, gathering dust (see [PileArt]). Drawn for its exact size, since launchers give a 2x1
- * cell very different heights. A tap opens the app.
- */
+// Drawn for its exact size, since launchers give a 2x1 cell very different heights.
 class PileWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
 
@@ -93,7 +84,6 @@ class PileWidget : GlanceAppWidget() {
         }
     }
 
-    /** The widget picker's preview: a made-up pile in the default look. */
     override suspend fun providePreview(
         context: Context,
         widgetCategory: Int,
@@ -103,10 +93,8 @@ class PileWidget : GlanceAppWidget() {
     }
 
     internal companion object {
-        /** Tall enough for the heading above the count. */
         val HEADING_FROM = 84.dp
 
-        /** Tall enough for the heading, the count and the detail line under it. */
         val DETAIL_FROM = 104.dp
 
         /** Tall enough for a pile worth drawing next to the count: a 2x2 cell on most launchers. */
@@ -199,10 +187,6 @@ internal fun PileContent(
     }
 }
 
-/**
- * The pile drawn under the words: the picture fills the card, and [PileArt] keeps the pile below
- * the room the heading, count and detail line take at the top.
- */
 @Composable
 private fun PileWithArt(
     ui: PileUi,
@@ -211,7 +195,6 @@ private fun PileWithArt(
 ) {
     val context = LocalContext.current
     val size = LocalSize.current
-    // The card's own padding comes off the picture's room.
     val width = size.width - WIDGET_CARD_PADDING * 2
     val height = size.height - WIDGET_CARD_PADDING * 2
     val showHeading = style.showHeading
@@ -284,7 +267,6 @@ private val WORDS_GAP = 6.dp
  */
 private const val MAX_ART_PIXELS = 160_000f
 
-/** Pixels per dp to draw a [widthDp] by [heightDp] picture at: the screen's, or less to stay in budget. */
 internal fun artScale(
     widthDp: Float,
     heightDp: Float,

@@ -54,11 +54,9 @@ import uk.tsundokus.features.orders.presentation.navigation.SharedIsbnSource
 
 private const val TAG = "IsbnReading"
 
-/** Where reading an ISBN off an image, or out of shared text, has got to. */
 internal sealed interface IsbnReadingState {
     data object Reading : IsbnReadingState
 
-    /** More than one book, as on an order of several volumes. */
     data class Choosing(val isbns: List<String>) : IsbnReadingState
 
     data class NoneFound(val fromImage: Boolean) : IsbnReadingState
@@ -66,10 +64,6 @@ internal sealed interface IsbnReadingState {
     data object Failed : IsbnReadingState
 }
 
-/**
- * Finds the ISBN in a screenshot or photo (of a shop's order confirmation, say) or in shared text. One
- * ISBN goes straight to the form; several are offered to choose from, in [IsbnReadingDialog].
- */
 @Stable
 internal class IsbnReading(
     private val reader: ImageTextReader?,
@@ -82,7 +76,6 @@ internal class IsbnReading(
 
     private var job: Job? = null
 
-    /** Whether this platform can read text in images; shared text is read everywhere. */
     val canReadImages: Boolean get() = reader != null
 
     fun readImage(image: PlatformFile) {
@@ -107,7 +100,6 @@ internal class IsbnReading(
 
     fun readText(text: String) = settle(Isbn.findAll(text), fromImage = false)
 
-    /** An image that could not even be opened, such as a shared one whose access has lapsed. */
     fun fail() {
         logger.warning(TAG, "A shared image could not be opened")
         state = IsbnReadingState.Failed
@@ -144,7 +136,6 @@ internal fun rememberIsbnReading(onIsbn: (isbn: String) -> Unit): IsbnReading {
     return remember(reader, scope, logger) { IsbnReading(reader, scope, logger) { currentOnIsbn(it) } }
 }
 
-/** Opens the platform's image picker and reads the picked image; null where images cannot be read. */
 @Composable
 internal fun rememberIsbnImagePicker(reading: IsbnReading): (() -> Unit)? {
     val picker = rememberFilePickerLauncher(type = FileKitType.Image) { image -> image?.let(reading::readImage) }
@@ -168,7 +159,6 @@ internal fun ReadSharedIsbn(
     }
 }
 
-/** A file the platform handed over by URI, such as an image shared into the app. */
 internal expect fun platformFileOf(uri: String): PlatformFile?
 
 @Composable

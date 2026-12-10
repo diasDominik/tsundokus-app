@@ -72,8 +72,6 @@ class MainActivityDeepLinkTest {
         assertEquals("https://dev.tsundokus.uk/api/auth/reset-password?token=xyz789", received)
     }
 
-    // region — custom tsundokus:// scheme (matches second intent-filter in AndroidManifest)
-
     @Test
     fun onCreate_withTsundokuSchemeVerify_forwardsUriToHandler() {
         var received: String? = null
@@ -131,10 +129,6 @@ class MainActivityDeepLinkTest {
         assertEquals("tsundokus://dev.tsundokus.uk/api/auth/verify?token=abc123", received)
     }
 
-    // endregion
-
-    // region — non-hierarchical URIs from Android
-
     @Test
     fun onCreate_withNonHierarchicalMailtoUri_doesNotCrash() {
         var received: String? = null
@@ -163,6 +157,4 @@ class MainActivityDeepLinkTest {
 
         assertEquals("tel:+1234567890", received)
     }
-
-    // endregion
 }

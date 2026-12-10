@@ -1,9 +1,6 @@
 import SwiftUI
 import WidgetKit
 
-/// The tsundoku: how many arrived volumes wait to be read. On the home screen with how many are being
-/// read and how long the oldest has waited, and the pile itself drawn gathering dust (see `PileArt`);
-/// on the Lock Screen, the count. A tap opens the app.
 struct PileWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(
@@ -27,13 +24,11 @@ struct PileView: View {
     private var snapshot: WidgetSnapshot { entry.snapshot }
     private var palette: Palette { .of(entry.configuration.colours) }
 
-    /// What stands in for the count: signed out, or nothing left to read.
     private var message: String? {
         if !snapshot.signedIn { return String(localized: "Sign in to Tsundoku") }
         return snapshot.unread == 0 ? String(localized: "All caught up") : nil
     }
 
-    /// "2 being read · oldest 30 days", or nil when neither applies.
     private var detail: String? {
         let today = IsoDay.string(for: entry.date)
         let parts = [
@@ -79,8 +74,6 @@ struct PileView: View {
         }
     }
 
-    /// The count made smaller, with the pile drawn in the room under it (see `PileArt`); in the
-    /// medium size, beside it, where the pile gets the whole height.
     @ViewBuilder
     private var withPile: some View {
         if family == .systemMedium {
@@ -90,7 +83,6 @@ struct PileView: View {
                     Spacer(minLength: 0)
                 }
                 .frame(maxHeight: .infinity, alignment: .topLeading)
-                // The words take what they need; the pile gets the rest of the width.
                 .layoutPriority(1)
                 pileArt
             }
@@ -108,7 +100,6 @@ struct PileView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    /// The heading, the count and the detail line, as they sit by the pile.
     @ViewBuilder
     private func words(detailLines: Int) -> some View {
         if entry.configuration.showHeading {

@@ -41,10 +41,8 @@ private val ROW_HEIGHT = 72.dp
 private val ROW_SPACING = 8.dp
 
 /**
- * Placeholder rows shaped like the list's cards, shown until the local database has answered. A blank
- * body would leave the screen looking broken, and the empty state would claim there is nothing; rows in
- * the right place say "coming" and let the real list land without the layout jumping. As many rows as
- * fit the space, so the placeholder never ends halfway down the screen.
+ * A blank body would look broken and the empty state would claim there is nothing; rows in place let the
+ * real list land without the layout jumping.
  */
 @Composable
 fun ListSkeleton(

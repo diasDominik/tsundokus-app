@@ -18,7 +18,6 @@ import uk.tsundokus.features.orders.presentation.components.fmtMonth
 import uk.tsundokus.features.orders.presentation.navigation.orderDeepLink
 import uk.tsundokus.features.orders.presentation.navigation.seriesDeepLink
 
-/** Puts a planned reminder into words, in the device's language. */
 fun interface ReminderTexts {
     suspend fun reminderFor(planned: PlannedReminder): Reminder
 }

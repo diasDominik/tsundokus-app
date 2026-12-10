@@ -3,7 +3,6 @@ package uk.tsundokus.features.orders.domain.models
 import kotlin.math.abs
 import kotlin.math.round
 
-/** [value] with exactly [decimals] fraction digits, rounded; no grouping, "." as the separator. */
 fun formatAmount(
     value: Double,
     decimals: Int,

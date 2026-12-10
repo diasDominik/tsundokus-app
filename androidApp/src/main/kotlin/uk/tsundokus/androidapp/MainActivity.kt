@@ -38,7 +38,6 @@ class MainActivity : ComponentActivity() {
         DeepLinkHandler.onDeepLink(uri)
     }
 
-    /** A screenshot or text shared from another app, to start a new order with the ISBN in it. */
     private fun handleShare(intent: Intent) {
         if (intent.action != Intent.ACTION_SEND) return
         val type = intent.type ?: return

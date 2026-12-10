@@ -1,8 +1,7 @@
 package uk.tsundokus.features.orders.domain.models
 
 /**
- * ISBN parsing. Every ISBN is kept as the 13 digits of its ISBN-13 form, so the same book matches
- * whether it was typed with hyphens, typed as an old ISBN-10, or scanned from the EAN-13 barcode.
+ * Every ISBN is kept as its 13 ISBN-13 digits, so the same book matches however it was typed or scanned.
  * Mirrors the server's parser, which rejects anything this one would.
  */
 object Isbn {
@@ -24,16 +23,12 @@ object Isbn {
     // Parts joined by single hyphens; after a hyphen the X check digit may stand alone ("0-439-42089-X").
     private const val HYPHENATED = "$PART(?:$HYPHEN(?:$PART|[Xx]))*"
 
-    /** A number as printed: hyphenated stretches joined by single spaces. */
     private val NUMBER_RUN = Regex("$HYPHENATED(?:${SPACE.pattern}$HYPHENATED)*")
     private val FULL_WIDTH_DIGITS = '０'..'９'
 
     /**
-     * The ISBN-13 digits for [raw], or null when it is not a valid ISBN. Accepts ISBN-13 or ISBN-10,
-     * with or without hyphens and spaces; the check digit must be correct.
-     *
-     * The 978/979 prefix check is what tells a book's ISBN barcode apart from the second barcode a
-     * Japanese volume carries under it — a valid EAN-13 too, but a price and category code.
+     * The 978/979 prefix check tells a book's barcode from the second one a Japanese volume carries under it:
+     * a valid EAN-13 too, but a price and category code.
      */
     fun normalize(raw: String): String? {
         val compact = raw.filterNot { it == '-' || it == ' ' }.uppercase()
@@ -45,15 +40,10 @@ object Isbn {
     }
 
     /**
-     * Every ISBN in [text], as ISBN-13 digits, in the order they first appear and without repeats.
-     * Meant for text read off a picture: an order page lists several books, and a product page shows
-     * a book's ISBN-10 beside its ISBN-13.
-     *
-     * An ISBN's digits may be split by hyphens or single spaces, and a number may run straight into
-     * the next one ("9784088820453 1,320 yen"), so each space-separated stretch of a number is tried
-     * alone and with its neighbours. OCR's usual misreads inside a number are undone first (O for 0,
-     * I or l for 1, full-width digits), and the check digit must still be right, so a misread that
-     * gets past that is dropped rather than turned into some other book.
+     * For text read off a picture. A number may run straight into the next ("9784088820453 1,320 yen"), so each
+     * space-separated stretch is tried alone and with its neighbours. OCR misreads are undone first and the
+     * check digit must still be right, so a misread that gets past that is dropped rather than turned into
+     * another book.
      */
     fun findAll(text: String): List<String> =
         NUMBER_RUN
@@ -62,11 +52,7 @@ object Isbn {
             .distinct()
             .toList()
 
-    /**
-     * The ISBNs in one number's space-separated [parts]. From each part, the longest stretch that is
-     * a valid ISBN is taken (an ISBN-13 before an ISBN-10) and its parts skipped, so the tail of one
-     * ISBN is never read again as the start of another.
-     */
+    /** The longest valid stretch wins and its parts are skipped, so one ISBN's tail never starts another. */
     private fun isbnsIn(parts: List<String>): List<String> {
         val found = mutableListOf<String>()
         var start = 0
@@ -89,7 +75,6 @@ object Isbn {
         return found
     }
 
-    /** One part of a number as plain ASCII digits: hyphens dropped, look-alike letters undone. */
     private fun readOcrDigits(part: String): String =
         buildString {
             for (char in part) {
@@ -103,10 +88,6 @@ object Isbn {
             }
         }
 
-    /**
-     * Reduces raw input to what an ISBN can contain: digits, plus an X where an ISBN-10 check digit
-     * may be one. Hyphens and spaces are dropped rather than kept, since the stored form has none.
-     */
     fun sanitize(input: String): String =
         input
             .uppercase()
@@ -133,7 +114,6 @@ object Isbn {
         return body + ean13CheckDigit(body)
     }
 
-    /** The EAN-13 check digit over the first twelve digits: weights alternate 1 and 3. */
     private fun ean13CheckDigit(twelveDigits: String): Int {
         val sum =
             twelveDigits.withIndex().sumOf { (index, digit) ->

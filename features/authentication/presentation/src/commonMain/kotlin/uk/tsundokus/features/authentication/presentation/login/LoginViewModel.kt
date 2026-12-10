@@ -58,7 +58,6 @@ class LoginViewModel(
                 initialValue = _state.value,
             )
 
-    /** The ceremony the authenticator is answering; the server pairs the response back to it. */
     private var pendingCeremonyId: String? = null
 
     private val eventChannel = Channel<LoginEvent>()
@@ -116,7 +115,6 @@ class LoginViewModel(
         }
     }
 
-    /** What the authenticator signed, on its way to the server for verification. */
     fun onPasskeyResponse(responseJson: String) {
         val ceremonyId = pendingCeremonyId ?: return
 
@@ -138,10 +136,7 @@ class LoginViewModel(
         }
     }
 
-    /**
-     * The ceremony ended at the authenticator — cancelled, unsupported, or no passkey for this site.
-     * A cancellation is the user's own doing, so it passes without a message.
-     */
+    // A cancellation is the user's own doing, so it passes without a message.
     fun onPasskeyCeremonyFailed(message: UiText?) {
         viewModelScope.launch {
             if (message == null) {

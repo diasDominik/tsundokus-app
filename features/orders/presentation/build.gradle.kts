@@ -21,7 +21,6 @@ kotlin {
                 implementation(libs.jetbrains.navigationevent.compose)
                 implementation(libs.jetbrains.lifecycle.viewmodel.navigation3)
                 implementation(libs.coil.compose)
-                // The platform save dialog for exporting orders; on the web, a download.
                 implementation(libs.filekit.dialogs.compose)
             }
         }
@@ -45,11 +44,9 @@ kotlin {
                 // Reading the ISBN off a screenshot. The model comes with Google Play services rather
                 // than in the app, which would grow it by 11 MB per ABI.
                 implementation(libs.mlkit.text.recognition)
-                // Reading the printed ISBN live off the camera.
                 implementation(libs.androidx.camera.camera2)
                 implementation(libs.androidx.camera.lifecycle)
                 implementation(libs.androidx.camera.view)
-                // Home-screen widgets.
                 implementation(libs.glance.appwidget)
                 implementation(libs.glance.material3)
             }

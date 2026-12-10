@@ -1,15 +1,6 @@
 package uk.tsundokus.composeapp.deeplink
 
-/**
- * Platform-bridge singleton that receives deep-link URIs from each platform
- * (Android Intent, iOS onOpenURL, Desktop URI handler, Web location) and
- * forwards them to a registered [listener].
- *
- * If a URI arrives before a listener is set, it is cached and delivered
- * as soon as a listener is registered.
- *
- * Compose-side consumption is handled by [HandleDeepLinks].
- */
+/** A URI that arrives before a listener is set is cached and delivered once one registers. */
 object DeepLinkHandler {
     private var cached: String? = null
 
@@ -22,7 +13,6 @@ object DeepLinkHandler {
             }
         }
 
-    /** Called by platform entry points when a deep-link URI arrives. */
     fun onDeepLink(uri: String) {
         cached = uri
         listener?.let {

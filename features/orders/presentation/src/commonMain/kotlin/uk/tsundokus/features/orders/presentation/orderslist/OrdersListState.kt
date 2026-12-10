@@ -17,16 +17,12 @@ data class OrdersListState(
     val sort: OrderSort = OrderSort.RECENT,
     val sortDirection: SortDirection = OrderSort.RECENT.defaultDirection,
     val statusFilter: OrderStatus? = null,
-    /** By order id: when each shipped order with no ETA should arrive, judged from past deliveries. */
     val estimates: Map<String, ArrivalEstimate> = emptyMap(),
     val grouped: Map<OrderStatus, List<Order>> = emptyMap(),
     val selectedOrderId: String? = null,
     val counts: Map<OrderStatus?, Int> = emptyMap(),
-    // Sync status: number of local writes not yet on the server, and the last successful sync
-    // (epoch millis, null = never). Drives the header sync indicator.
     val pendingSyncCount: Int = 0,
     val lastSyncedAt: Long? = null,
-    /** The orders picked to act on together; null while not picking. Only ids still in [allOrders]. */
     val picked: Set<String>? = null,
 ) {
     val isPicking: Boolean get() = picked != null
@@ -34,11 +30,7 @@ data class OrdersListState(
     val selectedOrder: Order?
         get() = allOrders.firstOrNull { it.id == selectedOrderId }
 
-    /**
-     * Whether the list is currently narrowed by the user. An empty list means something different
-     * in each case — nothing logged yet, versus nothing matching — so the empty state reads this
-     * rather than assuming the first-run case.
-     */
+    // An empty list means something different when narrowed, so the empty state reads this.
     val isFiltered: Boolean
         get() = searchQuery.isNotBlank() || statusFilter != null
 }

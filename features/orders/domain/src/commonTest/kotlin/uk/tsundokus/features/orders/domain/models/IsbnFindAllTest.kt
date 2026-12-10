@@ -3,7 +3,6 @@ package uk.tsundokus.features.orders.domain.models
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** Pulling ISBNs out of text read off a screenshot or a photo of a page. */
 class IsbnFindAllTest {
     @Test
     fun `an ISBN among other text is found`() {

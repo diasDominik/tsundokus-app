@@ -13,7 +13,6 @@ import uk.tsundokus.features.orders.domain.stats.StatsPeriod
 data class StatsState(
     val isLoading: Boolean = true,
     val period: StatsPeriod = StatsPeriod.LAST_12_MONTHS,
-    /** Null until the orders have been read once. */
     val stats: CollectionStats? = null,
 )
 

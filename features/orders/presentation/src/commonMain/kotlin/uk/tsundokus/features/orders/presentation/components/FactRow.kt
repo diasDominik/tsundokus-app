@@ -12,7 +12,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import uk.tsundokus.core.designsystem.spacer.HorizontalSpacer
 
-/** A label/value row used by the order detail facts list. [caption] explains the value, under it. */
 @Composable
 fun FactRow(
     label: String,

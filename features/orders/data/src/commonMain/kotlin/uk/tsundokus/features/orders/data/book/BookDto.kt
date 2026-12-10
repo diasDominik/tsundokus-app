@@ -11,7 +11,6 @@ data class BookDto(
     val volume: String? = null,
     val releaseDate: String? = null,
     val hasCover: Boolean = false,
-    /** A decimal string, "7.50"; in [currency] (ISO 4217). Both or neither. */
     val price: String? = null,
     val currency: String? = null,
 )

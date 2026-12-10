@@ -12,11 +12,8 @@ import uk.tsundokus.core.domain.util.Result
 import uk.tsundokus.features.orders.domain.book.BookInfo
 import uk.tsundokus.features.orders.domain.book.BookRepository
 
-/**
- * Asks the server, which keeps one cache of the book databases for everyone. Answers — "unknown"
- * included — are also kept here for the session, so opening the same book again, or retyping an ISBN,
- * costs no request.
- */
+// Answers, "unknown" included, are kept for the session, so reopening a book or retyping an ISBN costs no
+// request.
 @Single(binds = [BookRepository::class])
 class KtorBookRepository(
     private val httpClient: HttpClient,

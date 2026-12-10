@@ -10,7 +10,6 @@ import uk.tsundokus.features.orders.domain.models.Order
 import uk.tsundokus.features.orders.domain.stats.ArrivalEstimate
 import uk.tsundokus.features.orders.presentation.components.TimelineNode
 
-/** The primary call-to-action shown on the detail screen, derived from the order's status. */
 enum class PrimaryAction {
     MARK_SHIPPED,
     MARK_RECEIVED,
@@ -23,7 +22,6 @@ data class OrderDetailState(
     val order: Order? = null,
     val timeline: List<TimelineNode> = emptyList(),
     val primaryAction: PrimaryAction? = null,
-    /** When the order should arrive, judged from past deliveries; only while shipped with no ETA. */
     val estimate: ArrivalEstimate? = null,
 )
 

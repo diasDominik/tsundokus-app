@@ -69,7 +69,6 @@ class WorkManagerReminderScheduler(
         }
     }
 
-    /** Schedules the last set again, against the current time zone and clock. */
     suspend fun rescheduleRemembered() {
         val scheduled = remembered() ?: return
         replaceAll(scheduled.reminders.map { it.toReminder() }, scheduled.hour, scheduled.minute)

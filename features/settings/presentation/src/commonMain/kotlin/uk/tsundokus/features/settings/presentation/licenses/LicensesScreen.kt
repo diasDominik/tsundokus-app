@@ -8,12 +8,7 @@ import com.mikepenz.aboutlibraries.ui.compose.m3.LibrariesContainer
 import com.mikepenz.aboutlibraries.ui.compose.produceLibraries
 import com.mikepenz.aboutlibraries.ui.compose.variant.LibraryDetailMode
 
-/**
- * Renders third-party OSS libraries + their licenses. [loadLibraries] reads the AboutLibraries JSON,
- * which the app module generates at build time: it depends on every module, so it is the one that
- * sees every library the app ships. [LibraryDetailMode.Sheet] is the library's built-in mode that
- * opens a tapped library's license in a modal bottom sheet.
- */
+// The app module generates the AboutLibraries JSON: it depends on every module, so it sees every library.
 @Composable
 fun LicensesRoot(
     loadLibraries: suspend () -> String,

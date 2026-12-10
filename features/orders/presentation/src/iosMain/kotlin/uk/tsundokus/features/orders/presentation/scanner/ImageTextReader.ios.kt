@@ -22,7 +22,6 @@ import platform.Vision.VNRequestTextRecognitionLevelAccurate
 @Composable
 internal actual fun rememberImageTextReader(): ImageTextReader? = VisionImageTextReader
 
-/** Apple's Vision text recognition, on the device. */
 private object VisionImageTextReader : ImageTextReader {
     @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
     override suspend fun read(image: PlatformFile): String =

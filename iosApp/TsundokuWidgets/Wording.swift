@@ -1,15 +1,10 @@
 import Foundation
 
-/// Which sentence an arrival gets. The same rules as `ArrivalWording.kt`, which the Android widgets
-/// use; the iOS widget runs without Kotlin, so they are repeated here.
+/// The same rules as `ArrivalWording.kt`; the iOS widget runs without Kotlin, so they are repeated here.
 enum ArrivalPhrase {
-    /// Ordered, waiting for its release.
     case releases
-    /// On the way and not due yet.
     case arrives
-    /// Reported late, to a date still ahead.
     case delayedTo
-    /// Its date has passed and it still hasn't arrived.
     case overdue
 }
 
@@ -20,8 +15,6 @@ extension WidgetArrival {
         return status == "DELAYED" ? .delayedTo : .arrives
     }
 
-    /// "Arrives today", "Releases tomorrow", "Delayed to Fri, 9 Oct", "Was due Thu, 1 Oct"; an
-    /// estimated date reads "Arrives around Fri, 9 Oct".
     func detail(on today: String) -> String {
         let day = dayName(date, today: today)
         switch phrase(on: today) {
@@ -35,7 +28,6 @@ extension WidgetArrival {
     }
 }
 
-/// "today", "tomorrow", or the day the way the device's language writes a short date.
 func dayName(_ iso: String, today: String) -> String {
     if iso == today { return String(localized: "today") }
     if iso == IsoDay.adding(1, to: today) { return String(localized: "tomorrow") }

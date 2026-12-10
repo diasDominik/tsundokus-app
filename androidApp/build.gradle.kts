@@ -8,7 +8,6 @@ plugins {
 android {
     namespace = "uk.tsundokus.androidapp"
 
-    // From the git tag only (see appVersion in build-logic).
     val appVersion = appVersion()
 
     // Release builds in CI are signed with the keystore they name: the upload keystore for Play, the
@@ -80,7 +79,6 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.test.runner)
-    // Store screenshots (fastlane screengrab): a fake server and the screenshot writer.
     androidTestImplementation(libs.okhttp.mockwebserver)
     androidTestImplementation(libs.screengrab)
 }

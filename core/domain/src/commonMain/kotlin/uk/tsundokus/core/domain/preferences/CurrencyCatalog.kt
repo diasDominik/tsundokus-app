@@ -3,17 +3,8 @@ package uk.tsundokus.core.domain.preferences
 import kotlin.concurrent.Volatile
 
 /**
- * The currencies the app offers. The server owns the list (/api/currencies), so a new currency
- * reaches every install without a release; [update] swaps it in once fetched, and the app caches it.
- * Until then — a first launch offline — the list built in below stands in: every currency in use
- * when this app was built (ISO 4217, from the JDK's ISO and CLDR data), made the same way the server
- * makes its list.
- *
- * Symbols are only used where no other currency shares them ("$" goes to the US dollar, "£" to the
- * pound); the rest show their code, since orders in several currencies sit side by side and "$ 12"
- * must not be ambiguous. `after` marks the currencies written after the amount ("12.99 €"), by how
- * most of the locales using them write it. Regions (ISO 3166 country codes) are for guessing a
- * default from the device.
+ * The server owns the list, so a new currency needs no release; the built-in list stands in until the first
+ * fetch. Symbols are only used where no other currency shares them, so "$ 12" is never ambiguous.
  */
 object CurrencyCatalog {
     private class Snapshot(
@@ -28,11 +19,7 @@ object CurrencyCatalog {
 
     internal val byRegion: Map<String, AppCurrency> get() = snapshot.byRegion
 
-    /**
-     * Makes [currencies] the offered list, with [regions] (currency code to ISO 3166 countries) for
-     * guessing a default. Codes and regions the new list does not mention still resolve as before, so
-     * an order in a dropped currency keeps its symbol. An empty list changes nothing.
-     */
+    /** Codes the new list drops still resolve, so an order in a dropped currency keeps its symbol. */
     fun update(
         currencies: List<AppCurrency>,
         regions: Map<String, List<String>>,

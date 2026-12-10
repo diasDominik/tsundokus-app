@@ -5,39 +5,18 @@ import androidx.compose.ui.tooling.preview.Preview
 private const val UI_MODE_NIGHT_NO = 0x10
 private const val UI_MODE_NIGHT_YES = 0x20
 
-/**
- * Multi-preview annotation that generates **Light** and **Dark** theme previews.
- *
- * Usage:
- * ```
- * @PreviewThemes
- * @Composable
- * fun MyScreenPreview() { TsundokuTheme { MyScreen() } }
- * ```
- */
 @Preview(name = "Light Mode", uiMode = UI_MODE_NIGHT_NO, showBackground = true)
 @Preview(name = "Dark Mode", uiMode = UI_MODE_NIGHT_YES, showBackground = true)
 @Retention(AnnotationRetention.BINARY)
 @Target(AnnotationTarget.ANNOTATION_CLASS, AnnotationTarget.FUNCTION)
 annotation class PreviewThemes
 
-/**
- * Multi-preview annotation for **phone** form factors (portrait & landscape).
- */
 @Preview(name = "Phone Portrait", widthDp = 360, heightDp = 640, showBackground = true)
 @Preview(name = "Phone Landscape", widthDp = 640, heightDp = 360, showBackground = true)
 @Retention(AnnotationRetention.BINARY)
 @Target(AnnotationTarget.ANNOTATION_CLASS, AnnotationTarget.FUNCTION)
 annotation class PreviewPhones
 
-/**
- * Multi-preview annotation covering all major screen-size categories:
- * - Phone (portrait & landscape)
- * - Foldable (unfolded, portrait)
- * - Tablet (portrait & landscape)
- * - Desktop
- * - Web (common 1 366 × 768 viewport)
- */
 @Preview(name = "Phone Portrait", widthDp = 360, heightDp = 640, showBackground = true)
 @Preview(name = "Phone Landscape", widthDp = 640, heightDp = 360, showBackground = true)
 @Preview(name = "Foldable", widthDp = 673, heightDp = 841, showBackground = true)
@@ -49,12 +28,7 @@ annotation class PreviewPhones
 @Target(AnnotationTarget.ANNOTATION_CLASS, AnnotationTarget.FUNCTION)
 annotation class PreviewScreenSizes
 
-/**
- * Comprehensive multi-preview that generates a preview for **every combination**
- * of theme (Light / Dark) and screen-size category.
- *
- * This produces **14 previews** — use it sparingly on heavyweight screens.
- */
+/** 14 previews: use sparingly. */
 @Preview(
     name = "Phone Portrait – Light",
     widthDp = 360,

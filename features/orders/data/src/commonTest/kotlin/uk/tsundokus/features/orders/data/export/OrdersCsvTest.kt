@@ -10,7 +10,6 @@ import kotlin.test.assertTrue
 
 private val YEN = AppCurrency(code = "JPY", symbol = "¥", decimals = 0, displayName = "Japanese Yen")
 
-/** The rows after the byte order mark, split on the CRLF line ends. */
 private fun rowsOf(csv: String): List<String> = csv.removePrefix("\uFEFF").removeSuffix("\r\n").split("\r\n")
 
 class OrdersCsvTest {

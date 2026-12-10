@@ -47,7 +47,6 @@ class OrderRealtimeSync(
 ) {
     private var job: Job? = null
 
-    /** Idempotent: starts the connect-while-signed-in loop once. */
     fun start() {
         if (job != null) return
         job =
@@ -74,7 +73,6 @@ class OrderRealtimeSync(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                // Connection dropped or refused; fall through to the backoff and retry.
             }
             delay(RECONNECT_DELAY_MS)
         }

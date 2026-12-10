@@ -16,25 +16,16 @@ import uk.tsundokus.features.orders.presentation.navigation.OrderDetail
 private const val VERIFY_PATH = "/api/auth/verify"
 private const val RESET_PATH = "/api/auth/reset-password"
 
-/**
- * Builds the official Navigation3 [UriDeepLinkMatcher]s for the verify / reset-password links.
- *
- * [UriDeepLinkMatcher] matches scheme + authority exactly, so a matcher is registered for every
- * origin the link can arrive from: the production App Link host (`https`) and custom scheme
- * (`tsundoku`) declared in the Android manifest, plus the dev origin from [devBaseUrl]
- * (BuildKonfig.BASE_URL_HTTP) used by local/device email testing. `?token={token}` extracts the
- * token, which the matcher's serializer deserializes straight into the [NavKey].
- */
+// [UriDeepLinkMatcher] matches scheme and authority exactly, so one is registered per origin the link can
+// arrive from, the dev origin included.
 fun buildDeepLinkMatchers(devBaseUrl: String): List<UriDeepLinkMatcher<NavKey>> {
     val dev = DeepLinkUri(devBaseUrl)
     val origins =
         buildSet {
-            // Prod (apex) + dev hosts, App Link (https) and custom scheme each.
             add("https" to "tsundokus.uk")
             add("tsundokus" to "tsundokus.uk")
             add("https" to "dev.tsundokus.uk")
             add("tsundokus" to "dev.tsundokus.uk")
-            // Plus the dev origin from BuildKonfig.BASE_URL_HTTP (local/device email testing).
             val devScheme = dev.getScheme()
             val devAuthority = dev.getAuthority()
             if (devScheme != null && devAuthority != null) add(devScheme to devAuthority)
@@ -50,7 +41,6 @@ fun buildDeepLinkMatchers(devBaseUrl: String): List<UriDeepLinkMatcher<NavKey>> 
                 uriPattern = DeepLinkUri("$scheme://$authority$RESET_PATH?token={token}"),
                 serializer = serializer<ResetPassword>(),
             ),
-            // An order — what a tapped reminder opens.
             UriDeepLinkMatcher(
                 uriPattern = DeepLinkUri("$scheme://$authority$ORDER_LINK_PATH/{orderId}"),
                 serializer = serializer<OrderDetail>(),
@@ -63,7 +53,6 @@ fun buildDeepLinkMatchers(devBaseUrl: String): List<UriDeepLinkMatcher<NavKey>> 
     }
 }
 
-/** Resolves a raw deep-link URI to its [NavKey] using the registered matchers, or null if none match. */
 fun List<UriDeepLinkMatcher<NavKey>>.matchOrNull(uri: String): NavKey? {
     val request = DeepLinkRequest(uri)
     return firstNotNullOfOrNull { it.match(request)?.key }

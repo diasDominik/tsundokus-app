@@ -22,7 +22,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.koin.core.annotation.KoinViewModel
 
-/** Whether the persisted session has been resolved yet, and its outcome. */
 enum class SessionState { Loading, Authenticated, Unauthenticated }
 
 @KoinViewModel
@@ -38,15 +37,10 @@ class MainViewModel(
     currencySync: CurrencySync,
 ) : ViewModel() {
     init {
-        // The currency list is the server's; load the cached copy and refresh it on sign-in.
         currencySync.start()
-        // Hold the realtime order socket for the whole app lifetime; it connects while signed in and
-        // reconnects on drops. Idempotent, so a second start() is a no-op.
         orderRealtimeSync.start()
-        // Keeps the scheduled reminders in step with the orders and the reminder settings.
         reminderSync.start()
         announcementSync.start()
-        // Keeps the home-screen widgets in step with the orders, and clears them on sign-out.
         widgetSync.start()
     }
 

@@ -1,10 +1,8 @@
 import SwiftUI
 import WidgetKit
 
-/// The orders arriving next, soonest first. WidgetKit widgets don't scroll, so each size shows what
-/// fits: two small or medium, seven large (one more each without the heading); on the Lock Screen,
-/// the next one or two. A tap on an order opens it in medium and large; a small widget has a single
-/// tap target, so it opens the app, and the Lock Screen ones open the next arrival.
+/// WidgetKit widgets don't scroll, so each size shows what fits. A small widget has a single tap target, so it
+/// opens the app.
 struct NextArrivalsWidget: Widget {
     var body: some WidgetConfiguration {
         AppIntentConfiguration(
@@ -33,7 +31,6 @@ struct NextArrivalsView: View {
         return entry.configuration.showReleases ? ahead : ahead.filter { !$0.isRelease }
     }
 
-    /// What stands in for the list when there is nothing to list.
     private var message: String? {
         if !entry.snapshot.signedIn { return String(localized: "Sign in to Tsundoku") }
         return arrivals.isEmpty ? String(localized: "Nothing on the way") : nil

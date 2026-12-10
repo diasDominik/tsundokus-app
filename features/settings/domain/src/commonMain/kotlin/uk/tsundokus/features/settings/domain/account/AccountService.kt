@@ -5,7 +5,6 @@ import uk.tsundokus.core.domain.util.DataError
 import uk.tsundokus.core.domain.util.EmptyResult
 import uk.tsundokus.core.domain.util.Result
 
-/** Remote API for the signed-in account. Implemented in :features:settings:data by KtorAccountService. */
 interface AccountService {
     suspend fun getMe(): Result<User, DataError.Remote>
 

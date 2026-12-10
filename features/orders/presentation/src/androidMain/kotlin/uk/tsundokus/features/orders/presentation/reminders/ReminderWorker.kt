@@ -19,7 +19,6 @@ import tsundokuapp.features.orders.presentation.generated.resources.reminder_cha
 import tsundokuapp.features.orders.presentation.generated.resources.reminder_channel_name
 import uk.tsundokus.features.orders.presentation.R
 
-/** Shows one reminder when its moment comes. Tapping it opens the app on the order it is about. */
 class ReminderWorker(
     context: Context,
     params: WorkerParameters,
@@ -59,7 +58,6 @@ class ReminderWorker(
         applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
-    /** The app's own launch activity, handed the order's link — it routes it like any deep link. */
     private fun openOrder(
         id: String,
         deepLink: String?,

@@ -66,7 +66,6 @@ fun EditProfileRoot(
     }
 }
 
-/** Shared layout for the single-purpose account edit screens (centered, max-width column). */
 @Composable
 internal fun AccountFieldColumn(
     modifier: Modifier = Modifier,

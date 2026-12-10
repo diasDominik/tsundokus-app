@@ -12,7 +12,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import uk.tsundokus.core.designsystem.spacer.VerticalSpacer
 
-/** A centred title and caption for a list with nothing to show, with an optional action under them. */
 @Composable
 internal fun EmptyState(
     title: String,

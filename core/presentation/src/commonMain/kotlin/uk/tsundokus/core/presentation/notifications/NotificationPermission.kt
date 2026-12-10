@@ -8,12 +8,9 @@ import androidx.compose.runtime.Composable
  */
 expect fun areRemindersSupported(): Boolean
 
-/** Asks the system for permission to show notifications. */
 interface NotificationPermissionRequester {
-    /** Asks — or answers at once where no prompt is needed — and reports whether it was granted. */
     fun request(onResult: (granted: Boolean) -> Unit)
 
-    /** For after a refusal: only the system settings can grant it then. */
     fun openSystemSettings()
 }
 

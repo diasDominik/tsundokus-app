@@ -33,16 +33,9 @@ import tools.fastlane.screengrab.UiAutomatorScreenshotStrategy
 import uk.tsundokus.androidapp.MainActivity
 
 /**
- * The Play Store screenshots. fastlane runs this once per store language and screen size
- * (`fastlane screenshots`), passing the language as the `testLocale` argument; screengrab saves
- * each capture under it. The optional `shots` argument (names separated by `+`) limits the run to
- * those captures; the lane uses it where one screen size only needs some of them.
- *
- * On a window of at least 840dp the app shows list and detail side by side, so the order and the
- * series are opened in the detail pane instead of on their own screen.
- *
- * The app talks to [FakeTsundokuServer] and shows [DemoLibrary], so it needs a debug build that
- * points at http://localhost:8080 and nothing else running on that port.
+ * fastlane runs this once per store language and screen size, passing the language as `testLocale`.
+ * The optional `shots` argument (names separated by `+`) limits the run, for screen sizes that only need
+ * some captures. Needs a debug build pointing at http://localhost:8080 with nothing else on that port.
  */
 @RunWith(AndroidJUnit4::class)
 @OptIn(ExperimentalTestApi::class)
@@ -145,7 +138,6 @@ class StoreScreenshots {
         Screengrab.screenshot(name)
     }
 
-    /** Switches the app to the language fastlane passes as `testLocale`, e.g. de-DE. */
     private class AppLocaleRule : ExternalResource() {
         override fun before() {
             val locale = InstrumentationRegistry.getArguments().getString("testLocale") ?: return

@@ -7,7 +7,6 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 sealed interface OrdersListAction {
     data class OnSearchQueryChange(val query: String) : OrdersListAction
 
-    /** Picking the sort already in use flips its direction; picking a new one adopts its default. */
     data class OnSortSelected(val sort: OrderSort) : OrdersListAction
 
     data object OnRefresh : OrdersListAction
@@ -16,10 +15,7 @@ sealed interface OrdersListAction {
 
     data class OnOrderSelected(val orderId: String) : OrdersListAction
 
-    /**
-     * Picks or unpicks an order to act on together; a long press starts picking with it. "Selected"
-     * above is the order shown in the detail pane; these are the ones picked, which is why they say so.
-     */
+    /** "Selected" is the order in the detail pane; these are the picked ones, which is why they say so. */
     data class OnTogglePicked(val orderId: String) : OrdersListAction
 
     data object OnPickAllShown : OrdersListAction

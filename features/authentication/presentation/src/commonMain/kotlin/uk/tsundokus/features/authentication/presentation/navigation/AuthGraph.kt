@@ -43,7 +43,6 @@ fun EntryProviderScope<NavKey>.authGraph(
         RegisterRoot(
             backStack = backStack,
             snackbarHostState = snackbarHostState,
-            // Registration does not log the user in — route to the "verify your email" screen.
             onRegisterSuccess = { email ->
                 backStack.add(RegisterSuccess(email))
                 backStack.remove(SignUp)
@@ -73,8 +72,7 @@ fun EntryProviderScope<NavKey>.authGraph(
         EmailVerificationScreenRoot(
             token = it.token,
             onContinue = {
-                // Verified — send the user to sign in (mirrors the reference flow). A logged-in
-                // session, if any, stays valid; signing in is a no-op refresh from there.
+                // A logged-in session, if any, stays valid; signing in again just refreshes it.
                 backStack.clear()
                 backStack.add(SignIn)
             },

@@ -24,22 +24,12 @@ import androidx.compose.ui.unit.dp
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 
-/**
- * Resolved visual configuration for a [TsundokuButton].
- * Produced by [TsundokuButtonStyle.resolve].
- */
 @Immutable
 data class TsundokuButtonConfig(
     val colors: ButtonColors,
     val border: BorderStroke?,
 )
 
-/**
- * Available visual styles for [TsundokuButton].
- *
- * Each entry knows how to [resolve] itself into concrete [ButtonColors] and
- * an optional [BorderStroke] so the composable stays free of branching logic.
- */
 enum class TsundokuButtonStyle {
     Primary {
         @Composable
@@ -135,7 +125,6 @@ enum class TsundokuButtonStyle {
     },
     ;
 
-    /** Returns the [TsundokuButtonConfig] for this style given the current theme. */
     @Composable
     abstract fun resolve(enabled: Boolean): TsundokuButtonConfig
 }
@@ -148,16 +137,6 @@ private fun disabledBorder() =
         color = MaterialTheme.colorScheme.outlineVariant,
     )
 
-/**
- * A unified Tsundoku button whose appearance is driven by [style].
- *
- * @param text         Label shown inside the button.
- * @param onClick      Called when the button is clicked.
- * @param style        Visual style — see [TsundokuButtonStyle].
- * @param enabled      Whether the button is interactive.
- * @param isLoading    When `true` a spinner replaces the label (button stays same size).
- * @param leadingIcon  Optional composable rendered before the label.
- */
 @Composable
 fun TsundokuButton(
     text: String,

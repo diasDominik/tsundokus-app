@@ -11,10 +11,6 @@ import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
 import uk.tsundokus.features.orders.domain.order.OrderRepository
 
-/**
- * Keeps orders in memory and records every batch written or deleted, so tests can check what one
- * action sent. [failWith] makes every batch fail with that error instead.
- */
 internal class RecordingOrderRepository(
     orders: List<Order>,
     var failWith: DataError.Remote? = null,

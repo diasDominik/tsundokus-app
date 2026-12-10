@@ -21,7 +21,6 @@ import uk.tsundokus.features.orders.domain.stats.StatsPeriod
 import uk.tsundokus.features.orders.domain.stats.toCollectionStats
 import kotlin.time.Duration.Companion.seconds
 
-/** The collection in numbers, worked out from the cached orders — offline, no request of its own. */
 @KoinViewModel
 class StatsViewModel(
     private val orderRepository: OrderRepository,

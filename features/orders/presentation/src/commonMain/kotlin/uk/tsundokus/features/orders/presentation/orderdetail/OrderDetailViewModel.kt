@@ -57,7 +57,6 @@ class OrderDetailViewModel(
     val state: StateFlow<OrderDetailState> =
         combine(
             orderRepository.getOrderById(orderId),
-            // Every order, for the deliveries an estimate is judged from.
             orderRepository.getOrders().map { it.shippingTimes() },
         ) { order, shippingTimes ->
             if (order == null) {

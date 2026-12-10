@@ -44,11 +44,8 @@ import platform.darwin.dispatch_get_global_queue
 import platform.darwin.dispatch_get_main_queue
 import platform.darwin.dispatch_queue_create
 
-/**
- * The camera preview, reading printed text frame by frame with Vision until one ISBN holds steady
- * (see [IsbnTextSightings]). Late frames are dropped while one is being read, so reading never falls
- * behind the picture. (VisionKit's ready-made live text scanner is Swift-only, out of Kotlin's reach.)
- */
+// Late frames are dropped while one is being read, so reading never falls behind the picture. VisionKit's
+// ready-made live text scanner is Swift-only, out of Kotlin's reach.
 @Composable
 internal fun TextIsbnCameraView(
     accept: (isbn: String) -> Boolean,
@@ -140,10 +137,7 @@ private class TextCameraViewController(
         updateOrientation()
     }
 
-    /**
-     * Turns both the preview and the frames handed to Vision to the way the screen faces, so the text
-     * in a frame is always upright.
-     */
+    // Preview and frames both follow the way the screen faces, so the text in a frame is always upright.
     private fun updateOrientation() {
         val orientation: AVCaptureVideoOrientation =
             when (UIApplication.sharedApplication.statusBarOrientation) {

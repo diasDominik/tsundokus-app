@@ -19,7 +19,6 @@ import uk.tsundokus.core.designsystem.spacer.HorizontalSpacer
 import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.ReadState
 
-/** Leading icon tile of a row: the status icon inside a rounded square filled with its color. */
 @Composable
 fun StatusTile(
     status: OrderStatus,
@@ -42,7 +41,6 @@ fun StatusTile(
     }
 }
 
-/** A labelled status pill (icon + label) used in the detail header. */
 @Composable
 fun StatusChip(
     status: OrderStatus,
@@ -70,7 +68,6 @@ fun StatusChip(
     }
 }
 
-/** Small read-state badge shown on rows. */
 @Composable
 fun ReadStateBadge(
     readState: ReadState,

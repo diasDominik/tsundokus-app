@@ -127,7 +127,6 @@ class KtorAuthService(
                 route = "/api/auth/verify",
                 queryParams = mapOf("token" to token),
             ).onSuccess {
-                // Refresh the cached session user's verification flag if we have an active session.
                 val current = sessionStorage.get()
                 if (current != null) {
                     httpClient

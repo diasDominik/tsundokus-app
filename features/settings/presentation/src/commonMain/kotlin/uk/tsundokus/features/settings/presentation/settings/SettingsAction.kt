@@ -11,7 +11,6 @@ sealed interface SettingsAction {
     /** Switching on only arrives once notification permission is granted. */
     data class SetRemindersEnabled(val enabled: Boolean) : SettingsAction
 
-    /** Permission was refused, so reminders stay off. */
     data object NotificationsBlocked : SettingsAction
 
     data class SetOverdueReminders(val enabled: Boolean) : SettingsAction

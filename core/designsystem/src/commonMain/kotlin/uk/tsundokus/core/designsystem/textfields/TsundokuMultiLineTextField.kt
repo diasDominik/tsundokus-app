@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
@@ -29,26 +28,6 @@ import androidx.compose.ui.unit.dp
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
 
-/**
- * Tsundoku styled multi-line text field built on top of [BasicTextField].
- *
- * Provides a rounded, bordered container that expands vertically up to
- * [maxHeightInLines] as the user types. An optional [bottomContent] slot
- * allows placing action icons or auxiliary controls beneath the text input.
- *
- * Tapping anywhere inside the container (including the bottom-content area)
- * moves focus to the underlying text field.
- *
- * @param state The [TextFieldState] that holds the current text and selection.
- * @param modifier [Modifier] applied to the outer layout container.
- * @param placeholder Optional hint text displayed when the field is empty.
- * @param enabled When `false`, the field is non-editable and visually dimmed.
- * @param keyboardOptions Software-keyboard configuration such as capitalization and IME action.
- * @param onKeyboardAction Callback invoked when the IME action button is pressed.
- * @param maxHeightInLines Maximum number of visible lines before the field scrolls (default **3**).
- * @param bottomContent Optional composable row rendered below the text input, useful for
- *   action buttons or character counters.
- */
 @Composable
 fun TsundokuMultiLineTextField(
     state: TextFieldState,

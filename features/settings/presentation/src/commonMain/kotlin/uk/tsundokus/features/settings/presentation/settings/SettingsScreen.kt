@@ -282,7 +282,6 @@ internal fun SettingsScreen(
     }
 }
 
-/** One icon size for every row, chevron and button on this screen. */
 private val SETTINGS_ICON_SIZE = 20.dp
 
 /**
@@ -300,7 +299,6 @@ private fun SettingsSection(
     Column(verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
 }
 
-/** Rows of one section share a single surface, split by hairlines, instead of a card each. */
 @Composable
 private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
     Surface(
@@ -312,7 +310,6 @@ private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
     }
 }
 
-/** Hairline between rows, inset so it starts under the row titles rather than the icons. */
 @Composable
 private fun SettingsRowDivider() {
     HorizontalDivider(

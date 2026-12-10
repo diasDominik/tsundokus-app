@@ -20,7 +20,6 @@ import androidx.glance.material3.ColorProviders
 import uk.tsundokus.core.designsystem.theme.TsundokuDarkColorScheme
 import uk.tsundokus.core.designsystem.theme.TsundokuLightColorScheme
 
-/** How much of the card the wallpaper shows through when it is translucent. */
 private const val TRANSLUCENT_ALPHA = 0.7f
 
 /**
@@ -60,7 +59,6 @@ internal fun WidgetTheme(
     }
 }
 
-/** The widget's card as [style] has it: solid, see-through, or none. */
 @Composable
 internal fun GlanceModifier.widgetCard(style: WidgetStyle): GlanceModifier {
     val card = fillMaxSize().appWidgetBackground().cornerRadius(20.dp)
@@ -90,10 +88,8 @@ internal fun GlanceModifier.widgetCard(style: WidgetStyle): GlanceModifier {
     return withBackground.padding(WIDGET_CARD_PADDING)
 }
 
-/** Inside the card, around what the widget shows. */
 internal val WIDGET_CARD_PADDING = 12.dp
 
-/** The light and dark schemes behind [style]'s palette. */
 private fun schemesFor(
     style: WidgetStyle,
     context: Context,

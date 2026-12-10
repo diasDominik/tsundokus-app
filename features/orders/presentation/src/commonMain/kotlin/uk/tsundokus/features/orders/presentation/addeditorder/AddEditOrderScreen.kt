@@ -142,7 +142,6 @@ fun AddEditOrderRoot(
         ),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    // An ISBN read off a screenshot or out of shared text; a choice is offered when there are several.
     val isbnReading = rememberIsbnReading { isbn -> viewModel.onAction(AddEditOrderAction.OnIsbnRead(isbn)) }
     val pickImage = rememberIsbnImagePicker(isbnReading)
     ReadSharedIsbn(shared = shared, reading = isbnReading)
@@ -443,7 +442,6 @@ private fun ColumnScope.AddEditOrderForm(
     }
 }
 
-/** The message for a field, or null when it currently has no error. */
 @Composable
 private fun AddEditOrderState.errorFor(field: OrderFormField): String? =
     if (field !in errors) {
@@ -532,11 +530,8 @@ private fun FormField(
     )
 }
 
-/**
- * A [FormField] that offers what the user has typed into this field before, drawn from their own
- * orders. The list is opened by the ViewModel as they type rather than by focus, so it never
- * reappears over a field they have already answered.
- */
+// The list is opened by the ViewModel as they type rather than by focus, so it never reappears over a field
+// already answered.
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SuggestingFormField(

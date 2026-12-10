@@ -16,7 +16,6 @@ sealed interface UiText {
         val args: Array<Any> = arrayOf(),
     ) : UiText
 
-    /** A plural string picked by [quantity]; [args] fill its placeholders, the count usually first. */
     class PluralResource(
         val id: PluralStringResource,
         val quantity: Int,

@@ -9,30 +9,19 @@ import uk.tsundokus.features.orders.domain.models.ReadState
 import uk.tsundokus.features.orders.domain.stats.shippingTimes
 import uk.tsundokus.features.orders.presentation.components.arrivalDate
 
-/**
- * What the home-screen widgets show. Widgets run without the app — no DI, no database — so the app
- * works this out and hands it over; the widgets only read it. Dates are ISO `yyyy-MM-dd` so a widget
- * can tell "today" from "tomorrow" whenever it draws, without the app running.
- */
+// Widgets run without the app (no DI, no database), so the app works this out and hands it over.
 @Serializable
 data class WidgetSnapshot(
     val signedIn: Boolean = false,
-    /** The next orders to arrive, soonest first. */
     val arrivals: List<WidgetArrival> = emptyList(),
-    /** Arrived and not read: the pile. */
     val unread: Int = 0,
-    /** Of [unread], the volumes being read. */
     val reading: Int = 0,
-    /** When the longest-waiting unread volume (not one being read) arrived; null if none says. */
     val oldestUnreadSince: String? = null,
-    /** Every volume of [unread], bottom of the pile first: the longest-waiting at the bottom. */
     val pile: List<WidgetPileBook> = emptyList(),
 ) {
-    /** The arrivals still ahead on [today]: an order whose release date has passed drops off. */
     fun arrivalsOn(today: String): List<WidgetArrival> =
         arrivals.filter { it.status != OrderStatus.ORDERED.name || it.date >= today }
 
-    /** How long the oldest unread volume has waited by [today]. */
     fun oldestWaitingDays(today: String): Int? =
         oldestUnreadSince?.let { daysBetween(it, today) }?.coerceAtLeast(0)
 
@@ -41,7 +30,6 @@ data class WidgetSnapshot(
     companion object {
         val SignedOut = WidgetSnapshot()
 
-        /** A snapshot from [text], or the signed-out one when there is none or it can't be read. */
         fun decodeOrSignedOut(text: String?): WidgetSnapshot =
             text?.let { runCatching { snapshotJson.decodeFromString<WidgetSnapshot>(it) }.getOrNull() }
                 ?: SignedOut
@@ -53,11 +41,8 @@ data class WidgetArrival(
     val id: String,
     val title: String,
     val volume: String,
-    /** The date it is expected, released or delayed to. */
     val date: String,
-    /** [OrderStatus] name: ORDERED (a release), SHIPPED or DELAYED. */
     val status: String,
-    /** [date] was estimated from past deliveries: the order shipped without an ETA. */
     val estimated: Boolean = false,
 )
 
@@ -79,7 +64,6 @@ private val snapshotJson =
         encodeDefaults = true
     }
 
-/** The widgets' view of [this] cached list of orders on [today], for a signed-in user. */
 fun List<Order>.toWidgetSnapshot(today: String): WidgetSnapshot {
     val active = filter { it.status != OrderStatus.CANCELLED }
     val pile = active.filter { it.status == OrderStatus.RECEIVED && it.readState != ReadState.READ }

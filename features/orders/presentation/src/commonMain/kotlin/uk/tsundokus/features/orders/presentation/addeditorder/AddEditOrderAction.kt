@@ -13,16 +13,11 @@ sealed interface AddEditOrderAction {
 
     data class OnVolumeChange(val value: String) : AddEditOrderAction
 
-    /** Typed into the ISBN field. */
     data class OnIsbnChange(val value: String) : AddEditOrderAction
 
-    /** Read from a scanned barcode: complete at once, so it is looked up without waiting. */
     data class OnIsbnScanned(val isbn: String) : AddEditOrderAction
 
-    /**
-     * Read off a screenshot or out of shared text: complete, so looked up at once like a scan, but it
-     * comes from an order page rather than the book itself, so the book is not taken to be in hand.
-     */
+    /** Complete like a scan, but from an order page rather than the book, so the book is not taken to be in hand. */
     data class OnIsbnRead(val isbn: String) : AddEditOrderAction
 
     data class OnStoreChange(val value: String) : AddEditOrderAction
@@ -47,7 +42,6 @@ sealed interface AddEditOrderAction {
 
     data class OnReadStateSelected(val readState: ReadState) : AddEditOrderAction
 
-    /** The user picked one of the offered values for the field being edited. */
     data class OnSuggestionSelected(val value: String) : AddEditOrderAction
 
     data object OnSuggestionsDismissed : AddEditOrderAction

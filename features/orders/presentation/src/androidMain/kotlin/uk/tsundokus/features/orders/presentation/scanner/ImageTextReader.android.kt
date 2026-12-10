@@ -29,10 +29,7 @@ internal actual fun rememberImageTextReader(): ImageTextReader? {
 private fun Context.hasPlayServices(): Boolean =
     GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(this) == ConnectionResult.SUCCESS
 
-/**
- * ML Kit's Latin text recognition, run on the device by Google Play services. The Latin model reads
- * the digits on Japanese pages too, which is all an ISBN needs.
- */
+// The Latin model reads the digits on Japanese pages too, which is all an ISBN needs.
 private class MlKitImageTextReader(
     private val context: Context,
 ) : ImageTextReader {
