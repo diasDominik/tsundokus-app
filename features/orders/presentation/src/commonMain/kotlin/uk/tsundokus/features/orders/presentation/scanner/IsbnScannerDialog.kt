@@ -69,7 +69,7 @@ fun IsbnScannerDialog(
                     Text(
                         text = stringResource(title),
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = FontWeight.Medium,
                         modifier = Modifier.weight(1f),
                     )
                     IconButton(onClick = onDismiss) {

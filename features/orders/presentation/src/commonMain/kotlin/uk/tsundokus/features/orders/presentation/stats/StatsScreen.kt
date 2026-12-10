@@ -219,7 +219,7 @@ private fun StatCard(
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             VerticalSpacer(12.dp)
@@ -248,7 +248,7 @@ private fun PileCard(
             Text(
                 text = stringResource(Res.string.stats_pile_title),
                 style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = FontWeight.Medium,
             )
             VerticalSpacer(8.dp)
             if (pile.unread == 0) {
@@ -519,7 +519,7 @@ private fun RankedCard(
     val most = names.maxOf(RankedName::count)
     StatCard(title = title) {
         names.forEach { ranked ->
-            Column(modifier = Modifier.padding(bottom = 10.dp)) {
+            Column(modifier = Modifier.padding(bottom = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = ranked.name,

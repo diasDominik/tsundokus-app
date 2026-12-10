@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="error_disk_full">Oih, salvestusruum on täis!</string>
+    <string name="error_disk_full">Salvestusruum on täis</string>
     <string name="error_not_found">Otsitavat ei leitud</string>
     <string name="error_unknown">Tekkis tundmatu viga</string>
     <string name="error_bad_request">Vigane päring</string>
@@ -11,7 +11,7 @@
     <string name="error_too_many_requests">Liiga palju päringuid. Oota veidi ja proovi uuesti.</string>
     <string name="error_no_internet">Ühendus puudub. Kontrolli internetiühendust.</string>
     <string name="error_payload_too_large">Manustatud fail on liiga suur</string>
-    <string name="error_server">Oih, serveris läks midagi valesti</string>
+    <string name="error_server">Serveris läks midagi valesti</string>
     <string name="error_service_unavailable">Teenus pole saadaval, proovi hiljem uuesti</string>
     <string name="error_serialization">Andmeid ei õnnestunud lugeda</string>
     <string name="error_message_send_failed">Sõnumi saatmine ebaõnnestus</string>

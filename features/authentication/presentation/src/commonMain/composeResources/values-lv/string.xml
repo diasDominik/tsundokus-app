@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Laipni lūdzam atpakaļ</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Turpiniet, kur palikāt – katrs pasūtījums, katrs sējums.</string>
     <string name="login">Pieteikties</string>
     <string name="login_forgot_password">Aizmirsāt?</string>

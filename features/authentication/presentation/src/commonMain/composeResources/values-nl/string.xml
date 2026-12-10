@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Welkom terug</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Ga verder waar je gebleven was: elke bestelling, elk deel.</string>
     <string name="login">Inloggen</string>
     <string name="login_forgot_password">Vergeten?</string>

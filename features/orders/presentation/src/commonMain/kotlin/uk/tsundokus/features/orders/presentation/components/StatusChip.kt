@@ -52,16 +52,16 @@ fun StatusChip(
         modifier =
             modifier
                 .background(status.containerColor(), RoundedCornerShape(50))
-                .padding(horizontal = 10.dp, vertical = 5.dp),
+                .padding(horizontal = 12.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = status.icon(),
             contentDescription = null,
             tint = status.onContainerColor(),
-            modifier = Modifier.size(14.dp),
+            modifier = Modifier.size(16.dp),
         )
-        HorizontalSpacer(6.dp)
+        HorizontalSpacer(8.dp)
         Text(
             text = stringResource(status.labelRes),
             style = MaterialTheme.typography.labelMedium,

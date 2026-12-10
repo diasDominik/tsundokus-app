@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Sveiki sugrįžę</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Tęskite nuo ten, kur baigėte – kiekvienas užsakymas, kiekvienas tomas.</string>
     <string name="login">Prisijungti</string>
     <string name="login_forgot_password">Pamiršote?</string>

@@ -7,7 +7,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,7 +51,7 @@ fun ChangePasswordRoot(
 
     TopBarActions(navKey) {
         TextButton(onClick = viewModel::onSave, enabled = !state.isSubmitting) {
-            Text(text = stringResource(Res.string.change_password_save), fontWeight = FontWeight.SemiBold)
+            Text(text = stringResource(Res.string.change_password_save))
         }
     }
 

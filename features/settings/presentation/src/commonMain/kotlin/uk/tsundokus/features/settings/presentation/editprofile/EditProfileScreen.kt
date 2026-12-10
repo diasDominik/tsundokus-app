@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
@@ -53,7 +52,7 @@ fun EditProfileRoot(
 
     TopBarActions(navKey) {
         TextButton(onClick = viewModel::onSave, enabled = !state.isSubmitting) {
-            Text(text = stringResource(Res.string.edit_profile_save), fontWeight = FontWeight.SemiBold)
+            Text(text = stringResource(Res.string.edit_profile_save))
         }
     }
 

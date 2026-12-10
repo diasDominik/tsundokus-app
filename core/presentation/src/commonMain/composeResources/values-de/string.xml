@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="error_disk_full">Hoppla, dein Speicher ist voll!</string>
+    <string name="error_disk_full">Dein Speicher ist voll</string>
     <string name="error_not_found">Das Gesuchte wurde nicht gefunden</string>
     <string name="error_unknown">Ein unbekannter Fehler ist aufgetreten</string>
     <string name="error_bad_request">Ungültige Anfrage</string>
@@ -11,7 +11,7 @@
     <string name="error_too_many_requests">Zu viele Anfragen. Warte kurz und versuch es dann noch mal.</string>
     <string name="error_no_internet">Keine Verbindung. Prüfe deine Internetverbindung.</string>
     <string name="error_payload_too_large">Die angehängte Datei ist zu groß</string>
-    <string name="error_server">Hoppla, auf dem Server ist ein Fehler aufgetreten</string>
+    <string name="error_server">Auf dem Server ist ein Fehler aufgetreten</string>
     <string name="error_service_unavailable">Dienst nicht erreichbar. Bitte versuch es später noch mal.</string>
     <string name="error_serialization">Die Daten konnten nicht verarbeitet werden</string>
     <string name="error_message_send_failed">Nachricht konnte nicht gesendet werden</string>

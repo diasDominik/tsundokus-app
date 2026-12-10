@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Välkommen tillbaka</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Fortsätt där du slutade – varje beställning, varje volym.</string>
     <string name="login">Logga in</string>
     <string name="login_forgot_password">Glömt?</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="login_title">Rieccoti</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Riprendi da dove avevi lasciato: ogni ordine, ogni volume.</string>
     <string name="login">Accedi</string>
     <string name="login_forgot_password">Dimenticata?</string>

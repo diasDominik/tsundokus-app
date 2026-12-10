@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
     <!-- Sign in -->
-    <string name="login_title">Welcome back</string>
+    <string name="login_title">Tsundoku</string>
     <string name="login_title_desc">Pick up where you left off — every order, every volume.</string>
     <string name="login">Log in</string>
     <string name="login_forgot_password">Forgot?</string>

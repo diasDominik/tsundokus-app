@@ -49,7 +49,7 @@ import uk.tsundokus.core.designsystem.text.TsundokuInlineLinkText
 import uk.tsundokus.core.designsystem.textfields.TsundokuPasswordTextField
 import uk.tsundokus.core.designsystem.textfields.TsundokuTextField
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
-import uk.tsundokus.core.designsystem.theme.headlineLargeBold
+import uk.tsundokus.core.designsystem.theme.headlineMediumSemiBold
 import uk.tsundokus.core.domain.legal.LegalUrls
 import uk.tsundokus.core.presentation.util.ObserveAsEvents
 import uk.tsundokus.features.authentication.presentation.di.AuthPresentationModule
@@ -117,12 +117,13 @@ private fun RegisterScreen(
     ) {
         Text(
             text = stringResource(Res.string.register_title),
-            style = MaterialTheme.typography.headlineLargeBold,
+            style = MaterialTheme.typography.headlineMediumSemiBold,
         )
         VerticalSpacer(8.dp)
         Text(
             text = stringResource(Res.string.register_title_desc),
-            style = MaterialTheme.typography.bodySmall,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             modifier = Modifier.widthIn(max = 300.dp),
         )

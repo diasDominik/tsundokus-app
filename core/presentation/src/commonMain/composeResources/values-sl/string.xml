@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
-    <string name="error_disk_full">Ojoj, shramba je polna!</string>
+    <string name="error_disk_full">Shramba je polna</string>
     <string name="error_not_found">Zahtevanega elementa ni bilo mogoče najti</string>
     <string name="error_unknown">Prišlo je do neznane napake</string>
     <string name="error_bad_request">Neveljavna zahteva</string>
@@ -11,7 +11,7 @@
     <string name="error_too_many_requests">Preveč zahtev. Počakajte trenutek in poskusite znova.</string>
     <string name="error_no_internet">Povezava ni mogoča. Preverite internetno povezavo.</string>
     <string name="error_payload_too_large">Priložena datoteka je prevelika</string>
-    <string name="error_server">Ojoj, na strežniku je prišlo do napake</string>
+    <string name="error_server">Na strežniku je prišlo do napake</string>
     <string name="error_service_unavailable">Storitev ni na voljo, poskusite pozneje</string>
     <string name="error_serialization">Podatkov ni bilo mogoče prebrati</string>
     <string name="error_message_send_failed">Sporočila ni bilo mogoče poslati</string>

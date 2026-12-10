@@ -87,7 +87,7 @@ fun StatusTimeline(
                             if (node.state ==
                                 TimelineNodeState.CURRENT
                             ) {
-                                FontWeight.SemiBold
+                                FontWeight.Medium
                             } else {
                                 FontWeight.Normal
                             },
