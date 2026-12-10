@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Διαγραφή λογαριασμού</string>
     <string name="nav_about">Σχετικά με το Tsundoku</string>
     <string name="nav_licenses">Άδειες ανοιχτού κώδικα</string>
-    <string name="settings_section_account">ΛΟΓΑΡΙΑΣΜΟΣ</string>
     <string name="settings_section_preferences">ΠΡΟΤΙΜΗΣΕΙΣ</string>
     <string name="settings_section_your_data">ΤΑ ΔΕΔΟΜΕΝΑ ΣΑΣ</string>
     <string name="settings_export">Εξαγωγή παραγγελιών</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Διαγραφή λογαριασμού</string>
     <string name="settings_delete_account_caption">Οριστική κατάργηση του λογαριασμού σας</string>
     <string name="settings_account_fallback">Ο λογαριασμός σας</string>
-    <string name="settings_edit">Επεξεργασία</string>
     <string name="settings_appearance">Εμφάνιση</string>
     <string name="settings_theme_system">Σύστημα</string>
     <string name="settings_theme_light">Ανοιχτό</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Αυτή η συσκευή ή η διαχείριση κωδικών έχει ήδη κλειδί πρόσβασης για τον λογαριασμό σας.</string>
     <string name="error_passkey_unsupported">Αυτή η συσκευή δεν μπορεί να δημιουργήσει κλειδιά πρόσβασης.</string>
     <string name="settings_reminders">Υπενθυμίσεις</string>
-    <string name="settings_reminders_enabled">Υπενθύμιση για παραγγελίες</string>
-    <string name="settings_reminders_overdue">Καθυστερημένες παραγγελίες</string>
-    <string name="settings_reminders_overdue_caption">3 ημέρες μετά την αναμενόμενη ημερομηνία, αν δεν έχει φτάσει</string>
-    <string name="settings_reminders_delayed">Νέα ημερομηνία παράδοσης</string>
-    <string name="settings_reminders_delayed_caption">Το πρωί της ημέρας που αναμένεται μια καθυστερημένη παραγγελία</string>
+    <string name="settings_reminders_enabled">Αποστολή υπενθυμίσεων</string>
     <string name="settings_reminders_time">Ώρα</string>
     <string name="settings_reminders_time_confirm">Ορισμός</string>
     <string name="settings_reminders_time_cancel">Ακύρωση</string>
     <string name="settings_reminders_blocked">Οι ειδοποιήσεις για το Tsundoku είναι απενεργοποιημένες.</string>
     <string name="settings_reminders_open_settings">Άνοιγμα ρυθμίσεων</string>
-    <string name="settings_reminders_new_volumes">Νέοι τόμοι ανακοινώθηκαν</string>
-    <string name="settings_reminders_new_volumes_caption">Το πρωί αφού ένας εκδότης ανακοινώσει τόμο των σειρών σου</string>
-    <string name="settings_reminders_out_this_month">Κυκλοφορεί αυτόν τον μήνα</string>
-    <string name="settings_reminders_out_this_month_caption">Την 1η του μήνα, για ανακοινωμένους τόμους που δεν έχεις παραγγείλει</string>
+    <string name="nav_account">Λογαριασμός</string>
+    <string name="account_section_profile">ΠΡΟΦΙΛ</string>
+    <string name="account_section_sign_in">ΣΥΝΔΕΣΗ</string>
+    <string name="settings_reminders_off">Ανενεργές</string>
+    <string name="settings_reminders_on_at">Ενεργές · %1$s</string>
+    <string name="settings_reminders_section_categories">ΕΙΔΟΠΟΙΗΣΕ ΜΕ ΓΙΑ</string>
+    <string name="settings_reminders_sound_cd">Ήχος και αναδυόμενα: %1$s</string>
 </resources>

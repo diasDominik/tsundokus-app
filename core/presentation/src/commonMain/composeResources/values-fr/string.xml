@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Aucune devise ne correspond à « %1$s »</string>
     <string name="currency_picker_close">Fermer</string>
     <string name="currency_field_cd">Devise : %1$s. Modifier</string>
+    <string name="reminder_category_overdue">Commandes en retard</string>
+    <string name="reminder_category_overdue_caption">3 jours après la date prévue, si elle n'est pas arrivée</string>
+    <string name="reminder_category_delayed">Nouvelle date de livraison atteinte</string>
+    <string name="reminder_category_delayed_caption">Le matin où une commande retardée doit arriver</string>
+    <string name="reminder_category_new_volume">Nouveaux tomes annoncés</string>
+    <string name="reminder_category_new_volume_caption">Le lendemain matin de l'annonce d'un tome de vos séries</string>
+    <string name="reminder_category_out_this_month">Sort ce mois-ci</string>
+    <string name="reminder_category_out_this_month_caption">Le 1er du mois, pour les tomes annoncés que vous n'avez pas commandés</string>
 </resources>

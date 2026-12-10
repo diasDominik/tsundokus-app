@@ -3,12 +3,10 @@ package uk.tsundokus.features.settings.presentation.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.WhileSubscribed
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -19,7 +17,6 @@ import uk.tsundokus.core.domain.auth.SessionStorage
 import uk.tsundokus.core.domain.preferences.AppCurrency
 import uk.tsundokus.core.domain.preferences.DeviceCurrencyProvider
 import uk.tsundokus.core.domain.preferences.ReminderPreferences
-import uk.tsundokus.core.domain.preferences.ReminderSettings
 import uk.tsundokus.core.domain.util.onFailure
 import uk.tsundokus.core.domain.util.onSuccess
 import uk.tsundokus.core.presentation.util.UiText
@@ -33,7 +30,7 @@ class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     private val accountService: AccountService,
     private val sessionStorage: SessionStorage,
-    private val reminderPreferences: ReminderPreferences,
+    reminderPreferences: ReminderPreferences,
     deviceCurrencyProvider: DeviceCurrencyProvider,
 ) : ViewModel() {
     private val suggestedCurrencies =
@@ -43,15 +40,12 @@ class SettingsViewModel(
     private val eventChannel = Channel<SettingsEvent>()
     val events = eventChannel.receiveAsFlow()
 
-    private val notificationsBlocked = MutableStateFlow(false)
-
     val state: StateFlow<SettingsState> =
         combine(
             sessionStorage.authState,
             settingsRepository.observe(),
             reminderPreferences.settings(),
-            notificationsBlocked,
-        ) { auth, settings, reminders, blocked ->
+        ) { auth, settings, reminders ->
             val user = auth?.user
             SettingsState(
                 accountName = user?.username.orEmpty(),
@@ -60,7 +54,6 @@ class SettingsViewModel(
                 currency = settings.currency,
                 suggestedCurrencies = suggestedCurrencies,
                 reminders = reminders,
-                notificationsBlocked = blocked,
             )
         }.stateIn(
             scope = viewModelScope,
@@ -84,43 +77,6 @@ class SettingsViewModel(
                 onCurrencyChange(action.currency)
             }
 
-            is SettingsAction.SetRemindersEnabled -> {
-                updateReminders { it.copy(enabled = action.enabled) }
-            }
-
-            SettingsAction.NotificationsBlocked -> {
-                notificationsBlocked.value = true
-            }
-
-            is SettingsAction.SetOverdueReminders -> {
-                updateReminders { it.copy(overdue = action.enabled) }
-            }
-
-            is SettingsAction.SetDelayedDateReminders -> {
-                updateReminders {
-                    it.copy(
-                        delayedDateReached = action.enabled,
-                    )
-                }
-            }
-
-            is SettingsAction.SetNewVolumeReminders -> {
-                updateReminders { it.copy(newVolumes = action.enabled) }
-            }
-
-            is SettingsAction.SetOutThisMonthReminders -> {
-                updateReminders { it.copy(outThisMonth = action.enabled) }
-            }
-
-            is SettingsAction.SetReminderTime -> {
-                updateReminders {
-                    it.copy(
-                        hour = action.hour,
-                        minute = action.minute,
-                    )
-                }
-            }
-
             SettingsAction.SignOut -> {
                 onSignOut()
             }
@@ -140,15 +96,6 @@ class SettingsViewModel(
                 }.onFailure { error ->
                     eventChannel.send(SettingsEvent.ShowMessage(error.toUiText()))
                 }
-        }
-    }
-
-    private fun updateReminders(change: (ReminderSettings) -> ReminderSettings) {
-        viewModelScope.launch {
-            val updated = change(reminderPreferences.settings().first())
-            // Reminders on means permission was just granted, so any earlier refusal is over.
-            if (updated.enabled) notificationsBlocked.value = false
-            reminderPreferences.update(updated)
         }
     }
 

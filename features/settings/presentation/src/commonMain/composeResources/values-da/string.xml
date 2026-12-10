@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Slet konto</string>
     <string name="nav_about">Om Tsundoku</string>
     <string name="nav_licenses">Open source-licenser</string>
-    <string name="settings_section_account">KONTO</string>
     <string name="settings_section_preferences">PRÆFERENCER</string>
     <string name="settings_section_your_data">DINE DATA</string>
     <string name="settings_export">Eksportér bestillinger</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Slet konto</string>
     <string name="settings_delete_account_caption">Fjern din konto permanent</string>
     <string name="settings_account_fallback">Din konto</string>
-    <string name="settings_edit">Rediger</string>
     <string name="settings_appearance">Udseende</string>
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Lyst</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Denne enhed eller adgangskodeadministrator har allerede en adgangsnøgle til din konto.</string>
     <string name="error_passkey_unsupported">Denne enhed kan ikke oprette adgangsnøgler.</string>
     <string name="settings_reminders">Påmindelser</string>
-    <string name="settings_reminders_enabled">Mind mig om bestillinger</string>
-    <string name="settings_reminders_overdue">Forsinkede bestillinger</string>
-    <string name="settings_reminders_overdue_caption">3 dage efter den forventede dato, hvis den ikke er kommet</string>
-    <string name="settings_reminders_delayed">Ny leveringsdato nået</string>
-    <string name="settings_reminders_delayed_caption">Om morgenen den dag, en udskudt bestilling skal komme</string>
+    <string name="settings_reminders_enabled">Send påmindelser</string>
     <string name="settings_reminders_time">Tidspunkt</string>
     <string name="settings_reminders_time_confirm">Indstil</string>
     <string name="settings_reminders_time_cancel">Annuller</string>
     <string name="settings_reminders_blocked">Notifikationer for Tsundoku er slået fra.</string>
     <string name="settings_reminders_open_settings">Åbn indstillinger</string>
-    <string name="settings_reminders_new_volumes">Nye bind annonceret</string>
-    <string name="settings_reminders_new_volumes_caption">Morgenen efter et forlag annoncerer et bind i dine serier</string>
-    <string name="settings_reminders_out_this_month">Udkommer denne måned</string>
-    <string name="settings_reminders_out_this_month_caption">Den 1., for annoncerede bind, du ikke har bestilt</string>
+    <string name="nav_account">Konto</string>
+    <string name="account_section_profile">PROFIL</string>
+    <string name="account_section_sign_in">LOG IND</string>
+    <string name="settings_reminders_off">Fra</string>
+    <string name="settings_reminders_on_at">Til · %1$s</string>
+    <string name="settings_reminders_section_categories">GIV MIG BESKED OM</string>
+    <string name="settings_reminders_sound_cd">Lyd og pop op-vinduer: %1$s</string>
 </resources>

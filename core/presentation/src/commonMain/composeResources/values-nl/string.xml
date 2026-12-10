@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Geen valuta komt overeen met ‘%1$s’</string>
     <string name="currency_picker_close">Sluiten</string>
     <string name="currency_field_cd">Valuta: %1$s. Wijzigen</string>
+    <string name="reminder_category_overdue">Te late bestellingen</string>
+    <string name="reminder_category_overdue_caption">3 dagen na de verwachte datum, als hij nog niet binnen is</string>
+    <string name="reminder_category_delayed">Nieuwe leverdatum bereikt</string>
+    <string name="reminder_category_delayed_caption">De ochtend dat een vertraagde bestelling moet komen</string>
+    <string name="reminder_category_new_volume">Nieuwe delen aangekondigd</string>
+    <string name="reminder_category_new_volume_caption">De ochtend nadat een uitgever er een van je series aankondigt</string>
+    <string name="reminder_category_out_this_month">Verschijnt deze maand</string>
+    <string name="reminder_category_out_this_month_caption">Op de 1e, voor aangekondigde delen die je niet hebt besteld</string>
 </resources>

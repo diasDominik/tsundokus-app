@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Nincs találat erre: „%1$s”</string>
     <string name="currency_picker_close">Bezárás</string>
     <string name="currency_field_cd">Pénznem: %1$s. Módosítás</string>
+    <string name="reminder_category_overdue">Késő rendelések</string>
+    <string name="reminder_category_overdue_caption">3 nappal a várható dátum után, ha még nem érkezett meg</string>
+    <string name="reminder_category_delayed">Elérkezett az új kézbesítési dátum</string>
+    <string name="reminder_category_delayed_caption">Annak a napnak a reggelén, amikorra egy késő rendelés várható</string>
+    <string name="reminder_category_new_volume">Új kötetek bejelentve</string>
+    <string name="reminder_category_new_volume_caption">A bejelentést követő reggelen, ha egy kiadó új kötetet jelent be a sorozataidból</string>
+    <string name="reminder_category_out_this_month">Ebben a hónapban jelenik meg</string>
+    <string name="reminder_category_out_this_month_caption">1-jén a bejelentett, de még meg nem rendelt kötetekről</string>
 </resources>

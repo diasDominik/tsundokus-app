@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Keine Währung passt zu „%1$s“</string>
     <string name="currency_picker_close">Schließen</string>
     <string name="currency_field_cd">Währung: %1$s. Ändern</string>
+    <string name="reminder_category_overdue">Überfällige Bestellungen</string>
+    <string name="reminder_category_overdue_caption">3 Tage nach dem erwarteten Datum, falls sie noch nicht da ist</string>
+    <string name="reminder_category_delayed">Neues Lieferdatum erreicht</string>
+    <string name="reminder_category_delayed_caption">Am Morgen, an dem eine verspätete Bestellung fällig ist</string>
+    <string name="reminder_category_new_volume">Neue Bände angekündigt</string>
+    <string name="reminder_category_new_volume_caption">Am Morgen nach der Ankündigung eines Bands deiner Reihen</string>
+    <string name="reminder_category_out_this_month">Erscheint diesen Monat</string>
+    <string name="reminder_category_out_this_month_caption">Am 1., für angekündigte Bände, die du noch nicht bestellt hast</string>
 </resources>

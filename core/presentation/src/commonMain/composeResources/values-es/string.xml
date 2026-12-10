@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Ninguna moneda coincide con «%1$s»</string>
     <string name="currency_picker_close">Cerrar</string>
     <string name="currency_field_cd">Moneda: %1$s. Cambiar</string>
+    <string name="reminder_category_overdue">Pedidos con retraso</string>
+    <string name="reminder_category_overdue_caption">3 días después de la fecha prevista, si no ha llegado</string>
+    <string name="reminder_category_delayed">Llega la nueva fecha de entrega</string>
+    <string name="reminder_category_delayed_caption">La mañana en que debe llegar un pedido retrasado</string>
+    <string name="reminder_category_new_volume">Nuevos tomos anunciados</string>
+    <string name="reminder_category_new_volume_caption">La mañana después de que una editorial anuncie uno de tus series</string>
+    <string name="reminder_category_out_this_month">Sale este mes</string>
+    <string name="reminder_category_out_this_month_caption">El día 1, para tomos anunciados que no has pedido</string>
 </resources>

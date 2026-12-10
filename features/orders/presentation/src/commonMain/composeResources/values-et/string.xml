@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Sinu varasemate tarnete põhjal oli eeldatav saabumine umbes %1$s. Puuduta, et teatada hilinemisest või märkida kättesaaduks.</string>
     <string name="reminder_delayed_title">Täna pidi saabuma: %1$s</string>
     <string name="reminder_delayed_body">Tarne lükati tänasele päevale. Puuduta, et kontrollida.</string>
-    <string name="reminder_channel_name">Meeldetuletused</string>
-    <string name="reminder_channel_description">Hilinevad tellimused ja need, mille uus tarnekuupäev on käes</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d köide</item>
         <item quantity="other">%1$d köidet</item>

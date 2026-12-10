@@ -1,5 +1,6 @@
 package uk.tsundokus.features.orders.presentation.reminders
 
+import uk.tsundokus.core.domain.preferences.ReminderCategory
 import uk.tsundokus.core.domain.preferences.ReminderSettings
 import uk.tsundokus.features.orders.domain.announcements.AnnouncedVolume
 import uk.tsundokus.features.orders.domain.models.Order
@@ -28,7 +29,7 @@ class PlannedRemindersTest {
                 PlannedReminder(
                     "overdue-107",
                     "107",
-                    ReminderKind.OVERDUE,
+                    ReminderCategory.OVERDUE,
                     "2026-10-05",
                     "One Piece Vol. 107",
                     "2026-10-02",
@@ -245,8 +246,8 @@ class PlannedRemindersTest {
 
         assertEquals(
             listOf(
-                Triple("announced-onepiece-114", ReminderKind.NEW_VOLUME_ANNOUNCED, "2026-10-02"),
-                Triple("out-onepiece-114", ReminderKind.OUT_THIS_MONTH, "2027-02-01"),
+                Triple("announced-onepiece-114", ReminderCategory.NEW_VOLUME_ANNOUNCED, "2026-10-02"),
+                Triple("out-onepiece-114", ReminderCategory.OUT_THIS_MONTH, "2027-02-01"),
             ),
             planned.map { Triple(it.id, it.kind, it.date) },
         )
@@ -295,6 +296,6 @@ class PlannedRemindersTest {
 
         val planned = plannedReminders(listOf(order("113", OrderStatus.RECEIVED)), ON, TODAY, announced)
 
-        assertEquals(listOf(ReminderKind.OUT_THIS_MONTH), planned.map { it.kind })
+        assertEquals(listOf(ReminderCategory.OUT_THIS_MONTH), planned.map { it.kind })
     }
 }

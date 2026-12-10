@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Nessuna valuta corrisponde a “%1$s”</string>
     <string name="currency_picker_close">Chiudi</string>
     <string name="currency_field_cd">Valuta: %1$s. Cambia</string>
+    <string name="reminder_category_overdue">Ordini in ritardo</string>
+    <string name="reminder_category_overdue_caption">3 giorni dopo la data prevista, se non è arrivato</string>
+    <string name="reminder_category_delayed">Raggiunta la nuova data di consegna</string>
+    <string name="reminder_category_delayed_caption">La mattina in cui un ordine in ritardo deve arrivare</string>
+    <string name="reminder_category_new_volume">Nuovi volumi annunciati</string>
+    <string name="reminder_category_new_volume_caption">La mattina dopo l'annuncio di un volume delle tue serie</string>
+    <string name="reminder_category_out_this_month">Esce questo mese</string>
+    <string name="reminder_category_out_this_month_caption">Il giorno 1, per i volumi annunciati che non hai ordinato</string>
 </resources>

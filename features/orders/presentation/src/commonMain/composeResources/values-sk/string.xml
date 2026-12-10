@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Podľa vašich predošlých doručení sa čakalo okolo %1$s. Ťuknutím nahlásite oneskorenie alebo objednávku označíte ako doručenú.</string>
     <string name="reminder_delayed_title">%1$s – doručenie bolo naplánované na dnes</string>
     <string name="reminder_delayed_body">Doručenie bolo odložené na dnes. Ťuknutím ho skontrolujete.</string>
-    <string name="reminder_channel_name">Pripomenutia</string>
-    <string name="reminder_channel_description">Objednávky, ktoré meškajú alebo dosiahli nový dátum doručenia</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d zväzok</item>
         <item quantity="few">%1$d zväzky</item>

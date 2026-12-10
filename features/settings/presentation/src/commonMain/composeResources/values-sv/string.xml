@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Radera konto</string>
     <string name="nav_about">Om Tsundoku</string>
     <string name="nav_licenses">Licenser för öppen källkod</string>
-    <string name="settings_section_account">KONTO</string>
     <string name="settings_section_preferences">INSTÄLLNINGAR</string>
     <string name="settings_section_your_data">DINA DATA</string>
     <string name="settings_export">Exportera beställningar</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Radera konto</string>
     <string name="settings_delete_account_caption">Ta bort ditt konto permanent</string>
     <string name="settings_account_fallback">Ditt konto</string>
-    <string name="settings_edit">Redigera</string>
     <string name="settings_appearance">Utseende</string>
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Ljust</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Den här enheten eller lösenordshanteraren har redan en nyckel för ditt konto.</string>
     <string name="error_passkey_unsupported">Den här enheten kan inte skapa nycklar.</string>
     <string name="settings_reminders">Påminnelser</string>
-    <string name="settings_reminders_enabled">Påminn mig om beställningar</string>
-    <string name="settings_reminders_overdue">Sena beställningar</string>
-    <string name="settings_reminders_overdue_caption">3 dagar efter väntat datum, om den inte har kommit</string>
-    <string name="settings_reminders_delayed">Nytt leveransdatum nått</string>
-    <string name="settings_reminders_delayed_caption">På morgonen den dag en försenad beställning ska komma</string>
+    <string name="settings_reminders_enabled">Skicka påminnelser</string>
     <string name="settings_reminders_time">Tid</string>
     <string name="settings_reminders_time_confirm">Ange</string>
     <string name="settings_reminders_time_cancel">Avbryt</string>
     <string name="settings_reminders_blocked">Aviseringar för Tsundoku är avstängda.</string>
     <string name="settings_reminders_open_settings">Öppna inställningar</string>
-    <string name="settings_reminders_new_volumes">Nya volymer aviserade</string>
-    <string name="settings_reminders_new_volumes_caption">Morgonen efter att ett förlag aviserat en i dina serier</string>
-    <string name="settings_reminders_out_this_month">Kommer ut den här månaden</string>
-    <string name="settings_reminders_out_this_month_caption">Den 1:a, för aviserade volymer du inte har beställt</string>
+    <string name="nav_account">Konto</string>
+    <string name="account_section_profile">PROFIL</string>
+    <string name="account_section_sign_in">INLOGGNING</string>
+    <string name="settings_reminders_off">Av</string>
+    <string name="settings_reminders_on_at">På · %1$s</string>
+    <string name="settings_reminders_section_categories">MEDDELA MIG OM</string>
+    <string name="settings_reminders_sound_cd">Ljud och popupper: %1$s</string>
 </resources>

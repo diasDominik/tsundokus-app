@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Nobena valuta se ne ujema z »%1$s«</string>
     <string name="currency_picker_close">Zapri</string>
     <string name="currency_field_cd">Valuta: %1$s. Spremeni</string>
+    <string name="reminder_category_overdue">Zamujena naročila</string>
+    <string name="reminder_category_overdue_caption">3 dni po pričakovanem datumu, če še ni prispelo</string>
+    <string name="reminder_category_delayed">Dosežen nov datum dostave</string>
+    <string name="reminder_category_delayed_caption">Zjutraj na dan, ko mora priti zamujeno naročilo</string>
+    <string name="reminder_category_new_volume">Napovedani novi zvezki</string>
+    <string name="reminder_category_new_volume_caption">Zjutraj po tem, ko založnik napove zvezek tvoje serije</string>
+    <string name="reminder_category_out_this_month">Izide ta mesec</string>
+    <string name="reminder_category_out_this_month_caption">1. v mesecu, za napovedane zvezke, ki jih nisi naročil(a)</string>
 </resources>

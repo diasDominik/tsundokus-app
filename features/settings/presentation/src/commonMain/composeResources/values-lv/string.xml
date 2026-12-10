@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Dzēst kontu</string>
     <string name="nav_about">Par Tsundoku</string>
     <string name="nav_licenses">Atvērtā koda licences</string>
-    <string name="settings_section_account">KONTS</string>
     <string name="settings_section_preferences">PREFERENCES</string>
     <string name="settings_section_your_data">JŪSU DATI</string>
     <string name="settings_export">Eksportēt pasūtījumus</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Dzēst kontu</string>
     <string name="settings_delete_account_caption">Neatgriezeniski noņemt savu kontu</string>
     <string name="settings_account_fallback">Jūsu konts</string>
-    <string name="settings_edit">Rediģēt</string>
     <string name="settings_appearance">Izskats</string>
     <string name="settings_theme_system">Sistēmas</string>
     <string name="settings_theme_light">Gaišs</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Šajā ierīcē vai paroļu pārvaldniekā jau ir piekļuves atslēga jūsu kontam.</string>
     <string name="error_passkey_unsupported">Šī ierīce nevar izveidot piekļuves atslēgas.</string>
     <string name="settings_reminders">Atgādinājumi</string>
-    <string name="settings_reminders_enabled">Atgādināt par pasūtījumiem</string>
-    <string name="settings_reminders_overdue">Kavēti pasūtījumi</string>
-    <string name="settings_reminders_overdue_caption">3 dienas pēc paredzamā datuma, ja nav pienācis</string>
-    <string name="settings_reminders_delayed">Pienācis jaunais piegādes datums</string>
-    <string name="settings_reminders_delayed_caption">Tās dienas rītā, kad jāpienāk atliktam pasūtījumam</string>
+    <string name="settings_reminders_enabled">Sūtīt atgādinājumus</string>
     <string name="settings_reminders_time">Laiks</string>
     <string name="settings_reminders_time_confirm">Iestatīt</string>
     <string name="settings_reminders_time_cancel">Atcelt</string>
     <string name="settings_reminders_blocked">Tsundoku paziņojumi ir izslēgti.</string>
     <string name="settings_reminders_open_settings">Atvērt iestatījumus</string>
-    <string name="settings_reminders_new_volumes">Paziņoti jauni sējumi</string>
-    <string name="settings_reminders_new_volumes_caption">Rītā pēc tam, kad izdevējs paziņo tavas sērijas sējumu</string>
-    <string name="settings_reminders_out_this_month">Iznāk šomēnes</string>
-    <string name="settings_reminders_out_this_month_caption">1. datumā par paziņotajiem sējumiem, ko neesi pasūtījis</string>
+    <string name="nav_account">Konts</string>
+    <string name="account_section_profile">PROFILS</string>
+    <string name="account_section_sign_in">PIERAKSTĪŠANĀS</string>
+    <string name="settings_reminders_off">Izslēgti</string>
+    <string name="settings_reminders_on_at">Ieslēgti · %1$s</string>
+    <string name="settings_reminders_section_categories">PAZIŅOT MAN PAR</string>
+    <string name="settings_reminders_sound_cd">Skaņa un uznirstošie paziņojumi: %1$s</string>
 </resources>

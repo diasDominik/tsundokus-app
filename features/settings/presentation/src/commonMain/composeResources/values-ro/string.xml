@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Șterge contul</string>
     <string name="nav_about">Despre Tsundoku</string>
     <string name="nav_licenses">Licențe open source</string>
-    <string name="settings_section_account">CONT</string>
     <string name="settings_section_preferences">PREFERINȚE</string>
     <string name="settings_section_your_data">DATELE TALE</string>
     <string name="settings_export">Exportă comenzile</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Șterge contul</string>
     <string name="settings_delete_account_caption">Elimină-ți definitiv contul</string>
     <string name="settings_account_fallback">Contul tău</string>
-    <string name="settings_edit">Editează</string>
     <string name="settings_appearance">Aspect</string>
     <string name="settings_theme_system">Sistem</string>
     <string name="settings_theme_light">Luminos</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Acest dispozitiv sau manager de parole are deja o cheie de acces pentru contul tău.</string>
     <string name="error_passkey_unsupported">Acest dispozitiv nu poate crea chei de acces.</string>
     <string name="settings_reminders">Mementouri</string>
-    <string name="settings_reminders_enabled">Amintește-mi de comenzi</string>
-    <string name="settings_reminders_overdue">Comenzi întârziate</string>
-    <string name="settings_reminders_overdue_caption">La 3 zile după data estimată, dacă nu a sosit</string>
-    <string name="settings_reminders_delayed">A venit noua dată de livrare</string>
-    <string name="settings_reminders_delayed_caption">În dimineața în care trebuie să sosească o comandă amânată</string>
+    <string name="settings_reminders_enabled">Trimite mementouri</string>
     <string name="settings_reminders_time">Ora</string>
     <string name="settings_reminders_time_confirm">Setează</string>
     <string name="settings_reminders_time_cancel">Anulează</string>
     <string name="settings_reminders_blocked">Notificările Tsundoku sunt dezactivate.</string>
     <string name="settings_reminders_open_settings">Deschide setările</string>
-    <string name="settings_reminders_new_volumes">Volume noi anunțate</string>
-    <string name="settings_reminders_new_volumes_caption">Dimineața după ce o editură anunță unul din seriile tale</string>
-    <string name="settings_reminders_out_this_month">Apare luna aceasta</string>
-    <string name="settings_reminders_out_this_month_caption">Pe 1, pentru volumele anunțate pe care nu le-ai comandat</string>
+    <string name="nav_account">Cont</string>
+    <string name="account_section_profile">PROFIL</string>
+    <string name="account_section_sign_in">CONECTARE</string>
+    <string name="settings_reminders_off">Dezactivate</string>
+    <string name="settings_reminders_on_at">Activate · %1$s</string>
+    <string name="settings_reminders_section_categories">ANUNȚĂ-MĂ DESPRE</string>
+    <string name="settings_reminders_sound_cd">Sunet și ferestre pop-up: %1$s</string>
 </resources>

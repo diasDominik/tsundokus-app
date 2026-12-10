@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Nenhuma moeda corresponde a “%1$s”</string>
     <string name="currency_picker_close">Fechar</string>
     <string name="currency_field_cd">Moeda: %1$s. Alterar</string>
+    <string name="reminder_category_overdue">Encomendas atrasadas</string>
+    <string name="reminder_category_overdue_caption">3 dias após a data prevista, se ainda não tiver chegado</string>
+    <string name="reminder_category_delayed">Nova data de entrega atingida</string>
+    <string name="reminder_category_delayed_caption">Na manhã em que uma encomenda atrasada deve chegar</string>
+    <string name="reminder_category_new_volume">Novos volumes anunciados</string>
+    <string name="reminder_category_new_volume_caption">Na manhã seguinte ao anúncio de um volume das tuas séries</string>
+    <string name="reminder_category_out_this_month">Sai este mês</string>
+    <string name="reminder_category_out_this_month_caption">No dia 1, para volumes anunciados que não encomendaste</string>
 </resources>

@@ -9,9 +9,12 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.NotificationManagerCompat
+import kotlinx.coroutines.launch
+import uk.tsundokus.core.domain.preferences.ReminderCategory
 
 actual fun areRemindersSupported(): Boolean = true
 
@@ -26,6 +29,7 @@ actual fun rememberNotificationPermissionRequester(): NotificationPermissionRequ
             pendingResult.value = null
         }
     val currentLauncher = rememberUpdatedState(launcher)
+    val scope = rememberCoroutineScope()
     return remember(context) {
         object : NotificationPermissionRequester {
             override fun request(onResult: (granted: Boolean) -> Unit) {
@@ -45,6 +49,21 @@ actual fun rememberNotificationPermissionRequester(): NotificationPermissionRequ
                         .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 )
+            }
+
+            override val canOpenCategorySettings: Boolean = true
+
+            override fun openCategorySettings(category: ReminderCategory) {
+                scope.launch {
+                    // The page of a channel that doesn't exist yet would be empty.
+                    ensureReminderChannels(context)
+                    context.startActivity(
+                        Intent(Settings.ACTION_CHANNEL_NOTIFICATION_SETTINGS)
+                            .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                            .putExtra(Settings.EXTRA_CHANNEL_ID, category.channelId)
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                    )
+                }
             }
         }
     }

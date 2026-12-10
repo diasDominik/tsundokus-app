@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Според предишните ви доставки се очакваше около %1$s. Докоснете, за да отчетете закъснение или да маркирате като получено.</string>
     <string name="reminder_delayed_title">%1$s – доставката беше насрочена за днес</string>
     <string name="reminder_delayed_body">Доставката беше отложена за днес. Докоснете, за да проверите.</string>
-    <string name="reminder_channel_name">Напомняния</string>
-    <string name="reminder_channel_description">Поръчки, които закъсняват или са стигнали новата си дата на доставка</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d том</item>
         <item quantity="other">%1$d тома</item>

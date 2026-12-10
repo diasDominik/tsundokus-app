@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Smazat účet</string>
     <string name="nav_about">O aplikaci Tsundoku</string>
     <string name="nav_licenses">Licence open source</string>
-    <string name="settings_section_account">ÚČET</string>
     <string name="settings_section_preferences">PŘEDVOLBY</string>
     <string name="settings_section_your_data">VAŠE DATA</string>
     <string name="settings_export">Exportovat objednávky</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Smazat účet</string>
     <string name="settings_delete_account_caption">Trvale odstranit váš účet</string>
     <string name="settings_account_fallback">Váš účet</string>
-    <string name="settings_edit">Upravit</string>
     <string name="settings_appearance">Vzhled</string>
     <string name="settings_theme_system">Podle systému</string>
     <string name="settings_theme_light">Světlý</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Toto zařízení nebo správce hesel už má přístupový klíč pro váš účet.</string>
     <string name="error_passkey_unsupported">Toto zařízení neumí vytvářet přístupové klíče.</string>
     <string name="settings_reminders">Připomenutí</string>
-    <string name="settings_reminders_enabled">Připomínat objednávky</string>
-    <string name="settings_reminders_overdue">Opožděné objednávky</string>
-    <string name="settings_reminders_overdue_caption">3 dny po očekávaném datu, pokud nedorazila</string>
-    <string name="settings_reminders_delayed">Nastalo nové datum doručení</string>
-    <string name="settings_reminders_delayed_caption">Ráno v den, kdy má zpožděná objednávka dorazit</string>
+    <string name="settings_reminders_enabled">Posílat připomenutí</string>
     <string name="settings_reminders_time">Čas</string>
     <string name="settings_reminders_time_confirm">Nastavit</string>
     <string name="settings_reminders_time_cancel">Zrušit</string>
     <string name="settings_reminders_blocked">Oznámení pro Tsundoku jsou vypnutá.</string>
     <string name="settings_reminders_open_settings">Otevřít nastavení</string>
-    <string name="settings_reminders_new_volumes">Ohlášené nové svazky</string>
-    <string name="settings_reminders_new_volumes_caption">Ráno poté, co nakladatel ohlásí svazek tvé série</string>
-    <string name="settings_reminders_out_this_month">Vychází tento měsíc</string>
-    <string name="settings_reminders_out_this_month_caption">1. dne v měsíci, pro ohlášené svazky, které nemáš objednané</string>
+    <string name="nav_account">Účet</string>
+    <string name="account_section_profile">PROFIL</string>
+    <string name="account_section_sign_in">PŘIHLÁŠENÍ</string>
+    <string name="settings_reminders_off">Vypnuto</string>
+    <string name="settings_reminders_on_at">Zapnuto · %1$s</string>
+    <string name="settings_reminders_section_categories">UPOZORNIT MĚ NA</string>
+    <string name="settings_reminders_sound_cd">Zvuk a vyskakovací okna: %1$s</string>
 </resources>

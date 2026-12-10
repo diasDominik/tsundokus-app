@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Ingen valuta matcher “%1$s”</string>
     <string name="currency_picker_close">Luk</string>
     <string name="currency_field_cd">Valuta: %1$s. Skift</string>
+    <string name="reminder_category_overdue">Forsinkede bestillinger</string>
+    <string name="reminder_category_overdue_caption">3 dage efter den forventede dato, hvis den ikke er kommet</string>
+    <string name="reminder_category_delayed">Ny leveringsdato nået</string>
+    <string name="reminder_category_delayed_caption">Om morgenen den dag, en udskudt bestilling skal komme</string>
+    <string name="reminder_category_new_volume">Nye bind annonceret</string>
+    <string name="reminder_category_new_volume_caption">Morgenen efter et forlag annoncerer et bind i dine serier</string>
+    <string name="reminder_category_out_this_month">Udkommer denne måned</string>
+    <string name="reminder_category_out_this_month_caption">Den 1., for annoncerede bind, du ikke har bestilt</string>
 </resources>

@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Según tus entregas anteriores, debía llegar hacia el %1$s. Toca para avisar de un retraso o marcarlo como recibido.</string>
     <string name="reminder_delayed_title">%1$s debía llegar hoy</string>
     <string name="reminder_delayed_body">Su entrega se aplazó a hoy. Toca para comprobarlo.</string>
-    <string name="reminder_channel_name">Recordatorios</string>
-    <string name="reminder_channel_description">Pedidos que se retrasan o llegan a su nueva fecha de entrega</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d tomo</item>
         <item quantity="many">%1$d tomos</item>

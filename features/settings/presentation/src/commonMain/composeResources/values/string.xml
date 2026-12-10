@@ -10,7 +10,6 @@
     <string name="nav_licenses">Open-source licenses</string>
 
     <!-- Settings screen -->
-    <string name="settings_section_account">ACCOUNT</string>
     <string name="settings_section_preferences">PREFERENCES</string>
     <string name="settings_section_your_data">YOUR DATA</string>
     <string name="settings_export">Export orders</string>
@@ -29,7 +28,6 @@
     <string name="settings_delete_account">Delete account</string>
     <string name="settings_delete_account_caption">Permanently remove your account</string>
     <string name="settings_account_fallback">Your account</string>
-    <string name="settings_edit">Edit</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Light</string>
@@ -103,18 +101,17 @@
     <string name="error_passkey_unsupported">This device cannot create passkeys.</string>
 
     <string name="settings_reminders">Reminders</string>
-    <string name="settings_reminders_enabled">Remind me about orders</string>
-    <string name="settings_reminders_overdue">Overdue orders</string>
-    <string name="settings_reminders_overdue_caption">3 days after the expected date, if it hasn't arrived</string>
-    <string name="settings_reminders_delayed">New delivery date reached</string>
-    <string name="settings_reminders_delayed_caption">The morning a delayed order is due</string>
+    <string name="settings_reminders_enabled">Send reminders</string>
     <string name="settings_reminders_time">Time</string>
     <string name="settings_reminders_time_confirm">Set</string>
     <string name="settings_reminders_time_cancel">Cancel</string>
     <string name="settings_reminders_blocked">Notifications are turned off for Tsundoku.</string>
     <string name="settings_reminders_open_settings">Open settings</string>
-    <string name="settings_reminders_new_volumes">New volumes announced</string>
-    <string name="settings_reminders_new_volumes_caption">The morning after a publisher announces one for your series</string>
-    <string name="settings_reminders_out_this_month">Out this month</string>
-    <string name="settings_reminders_out_this_month_caption">On the 1st, for announced volumes you haven't ordered</string>
+    <string name="nav_account">Account</string>
+    <string name="account_section_profile">PROFILE</string>
+    <string name="account_section_sign_in">SIGN-IN</string>
+    <string name="settings_reminders_off">Off</string>
+    <string name="settings_reminders_on_at">On · %1$s</string>
+    <string name="settings_reminders_section_categories">NOTIFY ME ABOUT</string>
+    <string name="settings_reminders_sound_cd">Sound and pop-ups: %1$s</string>
 </resources>

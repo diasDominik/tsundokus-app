@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Account verwijderen</string>
     <string name="nav_about">Over Tsundoku</string>
     <string name="nav_licenses">Opensourcelicenties</string>
-    <string name="settings_section_account">ACCOUNT</string>
     <string name="settings_section_preferences">VOORKEUREN</string>
     <string name="settings_section_your_data">JE GEGEVENS</string>
     <string name="settings_export">Bestellingen exporteren</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Account verwijderen</string>
     <string name="settings_delete_account_caption">Verwijder je account definitief</string>
     <string name="settings_account_fallback">Je account</string>
-    <string name="settings_edit">Bewerken</string>
     <string name="settings_appearance">Weergave</string>
     <string name="settings_theme_system">Systeem</string>
     <string name="settings_theme_light">Licht</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Dit apparaat of je wachtwoordmanager heeft al een passkey voor je account.</string>
     <string name="error_passkey_unsupported">Dit apparaat kan geen passkeys maken.</string>
     <string name="settings_reminders">Herinneringen</string>
-    <string name="settings_reminders_enabled">Herinner me aan bestellingen</string>
-    <string name="settings_reminders_overdue">Te late bestellingen</string>
-    <string name="settings_reminders_overdue_caption">3 dagen na de verwachte datum, als hij nog niet binnen is</string>
-    <string name="settings_reminders_delayed">Nieuwe leverdatum bereikt</string>
-    <string name="settings_reminders_delayed_caption">De ochtend dat een vertraagde bestelling moet komen</string>
+    <string name="settings_reminders_enabled">Herinneringen sturen</string>
     <string name="settings_reminders_time">Tijd</string>
     <string name="settings_reminders_time_confirm">OK</string>
     <string name="settings_reminders_time_cancel">Annuleren</string>
     <string name="settings_reminders_blocked">Meldingen voor Tsundoku staan uit.</string>
     <string name="settings_reminders_open_settings">Instellingen openen</string>
-    <string name="settings_reminders_new_volumes">Nieuwe delen aangekondigd</string>
-    <string name="settings_reminders_new_volumes_caption">De ochtend nadat een uitgever er een van je series aankondigt</string>
-    <string name="settings_reminders_out_this_month">Verschijnt deze maand</string>
-    <string name="settings_reminders_out_this_month_caption">Op de 1e, voor aangekondigde delen die je niet hebt besteld</string>
+    <string name="nav_account">Account</string>
+    <string name="account_section_profile">PROFIEL</string>
+    <string name="account_section_sign_in">INLOGGEN</string>
+    <string name="settings_reminders_off">Uit</string>
+    <string name="settings_reminders_on_at">Aan · %1$s</string>
+    <string name="settings_reminders_section_categories">MELD ME BIJ</string>
+    <string name="settings_reminders_sound_cd">Geluid en pop-ups: %1$s</string>
 </resources>

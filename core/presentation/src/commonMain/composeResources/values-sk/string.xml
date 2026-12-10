@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Výrazu „%1$s“ nezodpovedá žiadna mena</string>
     <string name="currency_picker_close">Zavrieť</string>
     <string name="currency_field_cd">Mena: %1$s. Zmeniť</string>
+    <string name="reminder_category_overdue">Meškajúce objednávky</string>
+    <string name="reminder_category_overdue_caption">3 dni po očakávanom dátume, ak neprišla</string>
+    <string name="reminder_category_delayed">Nastal nový dátum doručenia</string>
+    <string name="reminder_category_delayed_caption">Ráno v deň, keď má oneskorená objednávka prísť</string>
+    <string name="reminder_category_new_volume">Ohlásené nové zväzky</string>
+    <string name="reminder_category_new_volume_caption">Ráno po tom, čo vydavateľ ohlási zväzok tvojej série</string>
+    <string name="reminder_category_out_this_month">Vychádza tento mesiac</string>
+    <string name="reminder_category_out_this_month_caption">1. dňa v mesiaci, pre ohlásené zväzky, ktoré nemáš objednané</string>
 </resources>

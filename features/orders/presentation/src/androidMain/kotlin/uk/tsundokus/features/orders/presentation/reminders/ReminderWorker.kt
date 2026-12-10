@@ -1,8 +1,6 @@
 package uk.tsundokus.features.orders.presentation.reminders
 
 import android.Manifest
-import android.app.NotificationChannel
-import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.pm.PackageManager
@@ -13,10 +11,9 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import org.jetbrains.compose.resources.getString
-import tsundokuapp.features.orders.presentation.generated.resources.Res
-import tsundokuapp.features.orders.presentation.generated.resources.reminder_channel_description
-import tsundokuapp.features.orders.presentation.generated.resources.reminder_channel_name
+import uk.tsundokus.core.domain.preferences.ReminderCategory
+import uk.tsundokus.core.presentation.notifications.channelId
+import uk.tsundokus.core.presentation.notifications.ensureReminderChannels
 import uk.tsundokus.features.orders.presentation.R
 
 class ReminderWorker(
@@ -27,10 +24,16 @@ class ReminderWorker(
         // Permission can be taken back in the system settings after the reminder was scheduled.
         if (!canNotify()) return Result.success()
         val id = inputData.getString(KEY_ID) ?: return Result.success()
-        ensureChannel()
+        ensureReminderChannels(applicationContext)
+        // Work queued before reminders had categories carries none.
+        val category =
+            inputData.getString(KEY_CATEGORY)?.let { name ->
+                ReminderCategory.entries.firstOrNull { it.name == name }
+            }
+                ?: ReminderCategory.OVERDUE
         val notification =
             NotificationCompat
-                .Builder(applicationContext, CHANNEL_ID)
+                .Builder(applicationContext, category.channelId)
                 .setSmallIcon(R.drawable.ic_reminder)
                 .setContentTitle(inputData.getString(KEY_TITLE))
                 .setContentText(inputData.getString(KEY_BODY))
@@ -46,17 +49,6 @@ class ReminderWorker(
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.POST_NOTIFICATIONS) ==
             PackageManager.PERMISSION_GRANTED
-
-    /** Idempotent: creating an existing channel only updates its name and description. */
-    private suspend fun ensureChannel() {
-        val channel =
-            NotificationChannel(
-                CHANNEL_ID,
-                getString(Res.string.reminder_channel_name),
-                NotificationManager.IMPORTANCE_DEFAULT,
-            ).apply { description = getString(Res.string.reminder_channel_description) }
-        applicationContext.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
-    }
 
     private fun openOrder(
         id: String,
@@ -79,6 +71,6 @@ class ReminderWorker(
         const val KEY_TITLE = "title"
         const val KEY_BODY = "body"
         const val KEY_DEEP_LINK = "deepLink"
-        private const val CHANNEL_ID = "reminders"
+        const val KEY_CATEGORY = "category"
     }
 }

@@ -131,7 +131,14 @@ private object NoAnnouncements : AnnouncementRepository {
 /** Plain words, so the test doesn't wait on string resources loading from disk. */
 private val plainTexts =
     ReminderTexts { planned ->
-        Reminder(planned.id, planned.date, planned.orderLabel, planned.kind.name, orderDeepLink(planned.orderId))
+        Reminder(
+            planned.id,
+            planned.date,
+            planned.orderLabel,
+            planned.kind.name,
+            orderDeepLink(planned.orderId),
+            planned.kind,
+        )
     }
 
 // Far enough ahead that "today" never catches up with it while the suite exists.

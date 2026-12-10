@@ -7,7 +7,6 @@
     <string name="nav_delete_account">Izbriši račun</string>
     <string name="nav_about">O aplikaciji Tsundoku</string>
     <string name="nav_licenses">Odprtokodne licence</string>
-    <string name="settings_section_account">RAČUN</string>
     <string name="settings_section_preferences">NASTAVITVE</string>
     <string name="settings_section_your_data">VAŠI PODATKI</string>
     <string name="settings_export">Izvozi naročila</string>
@@ -26,7 +25,6 @@
     <string name="settings_delete_account">Izbriši račun</string>
     <string name="settings_delete_account_caption">Trajno odstranite svoj račun</string>
     <string name="settings_account_fallback">Vaš račun</string>
-    <string name="settings_edit">Uredi</string>
     <string name="settings_appearance">Videz</string>
     <string name="settings_theme_system">Sistemska</string>
     <string name="settings_theme_light">Svetla</string>
@@ -79,18 +77,17 @@
     <string name="error_passkey_already_saved">Ta naprava ali upravitelj gesel že ima ključ za dostop do vašega računa.</string>
     <string name="error_passkey_unsupported">Ta naprava ne more ustvarjati ključev za dostop.</string>
     <string name="settings_reminders">Opomniki</string>
-    <string name="settings_reminders_enabled">Opominjaj me na naročila</string>
-    <string name="settings_reminders_overdue">Zamujena naročila</string>
-    <string name="settings_reminders_overdue_caption">3 dni po pričakovanem datumu, če še ni prispelo</string>
-    <string name="settings_reminders_delayed">Dosežen nov datum dostave</string>
-    <string name="settings_reminders_delayed_caption">Zjutraj na dan, ko mora priti zamujeno naročilo</string>
+    <string name="settings_reminders_enabled">Pošiljaj opomnike</string>
     <string name="settings_reminders_time">Ura</string>
     <string name="settings_reminders_time_confirm">Nastavi</string>
     <string name="settings_reminders_time_cancel">Prekliči</string>
     <string name="settings_reminders_blocked">Obvestila za Tsundoku so izklopljena.</string>
     <string name="settings_reminders_open_settings">Odpri nastavitve</string>
-    <string name="settings_reminders_new_volumes">Napovedani novi zvezki</string>
-    <string name="settings_reminders_new_volumes_caption">Zjutraj po tem, ko založnik napove zvezek tvoje serije</string>
-    <string name="settings_reminders_out_this_month">Izide ta mesec</string>
-    <string name="settings_reminders_out_this_month_caption">1. v mesecu, za napovedane zvezke, ki jih nisi naročil(a)</string>
+    <string name="nav_account">Račun</string>
+    <string name="account_section_profile">PROFIL</string>
+    <string name="account_section_sign_in">PRIJAVA</string>
+    <string name="settings_reminders_off">Izklopljeno</string>
+    <string name="settings_reminders_on_at">Vklopljeno · %1$s</string>
+    <string name="settings_reminders_section_categories">OBVESTI ME O</string>
+    <string name="settings_reminders_sound_cd">Zvok in pojavna okna: %1$s</string>
 </resources>

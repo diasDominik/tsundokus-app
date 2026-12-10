@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Με βάση τις προηγούμενες παραδόσεις σας, αναμενόταν γύρω στις %1$s. Πατήστε για να αναφέρετε καθυστέρηση ή να το σημειώσετε ως παραληφθέν.</string>
     <string name="reminder_delayed_title">Το %1$s αναμενόταν σήμερα</string>
     <string name="reminder_delayed_body">Η παράδοση μετατέθηκε για σήμερα. Πατήστε για να το ελέγξετε.</string>
-    <string name="reminder_channel_name">Υπενθυμίσεις</string>
-    <string name="reminder_channel_description">Παραγγελίες που καθυστερούν ή έφτασαν στη νέα ημερομηνία παράδοσης</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d τόμος</item>
         <item quantity="other">%1$d τόμοι</item>

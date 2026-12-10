@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Op basis van je eerdere leveringen werd het rond %1$s verwacht. Tik om een vertraging te melden of het als ontvangen te markeren.</string>
     <string name="reminder_delayed_title">%1$s zou vandaag komen</string>
     <string name="reminder_delayed_body">De levering was uitgesteld tot vandaag. Tik om te kijken.</string>
-    <string name="reminder_channel_name">Herinneringen</string>
-    <string name="reminder_channel_description">Bestellingen die te laat zijn of hun nieuwe leverdatum bereiken</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d deel</item>
         <item quantity="other">%1$d delen</item>

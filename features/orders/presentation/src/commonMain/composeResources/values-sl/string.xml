@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Glede na vaše pretekle dostave je bilo pričakovano okoli %1$s. Tapnite, da prijavite zamudo ali naročilo označite kot prejeto.</string>
     <string name="reminder_delayed_title">%1$s – dostava je bila predvidena za danes</string>
     <string name="reminder_delayed_body">Dostava je bila preložena na danes. Tapnite, da preverite.</string>
-    <string name="reminder_channel_name">Opomniki</string>
-    <string name="reminder_channel_description">Naročila, ki zamujajo ali so dosegla nov datum dostave</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d zvezek</item>
         <item quantity="two">%1$d zvezka</item>

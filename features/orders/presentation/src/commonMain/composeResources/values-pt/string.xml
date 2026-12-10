@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Pelas suas entregas anteriores, era esperado por volta de %1$s. Toque para comunicar um atraso ou marcar como recebido.</string>
     <string name="reminder_delayed_title">%1$s devia chegar hoje</string>
     <string name="reminder_delayed_body">A entrega foi adiada para hoje. Toque para verificar.</string>
-    <string name="reminder_channel_name">Lembretes</string>
-    <string name="reminder_channel_description">Encomendas atrasadas ou que chegaram à nova data de entrega</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d volume</item>
         <item quantity="many">%1$d volumes</item>

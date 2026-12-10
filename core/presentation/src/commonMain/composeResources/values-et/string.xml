@@ -22,4 +22,12 @@
     <string name="currency_picker_no_match">Päringule „%1$s” ei vasta ükski valuuta</string>
     <string name="currency_picker_close">Sulge</string>
     <string name="currency_field_cd">Valuuta: %1$s. Muuda</string>
+    <string name="reminder_category_overdue">Hilinevad tellimused</string>
+    <string name="reminder_category_overdue_caption">3 päeva pärast eeldatavat kuupäeva, kui pole saabunud</string>
+    <string name="reminder_category_delayed">Uus tarnekuupäev on käes</string>
+    <string name="reminder_category_delayed_caption">Selle päeva hommikul, kui edasi lükatud tellimus peaks saabuma</string>
+    <string name="reminder_category_new_volume">Uued köited välja kuulutatud</string>
+    <string name="reminder_category_new_volume_caption">Hommikul pärast seda, kui kirjastus sinu sarja köite välja kuulutab</string>
+    <string name="reminder_category_out_this_month">Ilmub sel kuul</string>
+    <string name="reminder_category_out_this_month_caption">Kuu 1. päeval väljakuulutatud köidetest, mida sa pole tellinud</string>
 </resources>

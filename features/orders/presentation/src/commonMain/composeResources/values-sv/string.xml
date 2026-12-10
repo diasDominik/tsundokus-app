@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">Utifrån dina tidigare leveranser väntades den runt %1$s. Tryck för att rapportera en försening eller markera den som mottagen.</string>
     <string name="reminder_delayed_title">%1$s skulle komma i dag</string>
     <string name="reminder_delayed_body">Leveransen flyttades till i dag. Tryck för att kolla.</string>
-    <string name="reminder_channel_name">Påminnelser</string>
-    <string name="reminder_channel_description">Beställningar som är sena eller har nått sitt nya leveransdatum</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d volym</item>
         <item quantity="other">%1$d volymer</item>

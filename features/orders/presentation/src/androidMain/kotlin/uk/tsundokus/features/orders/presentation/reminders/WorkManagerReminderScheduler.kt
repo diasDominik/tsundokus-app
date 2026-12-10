@@ -9,6 +9,7 @@ import androidx.work.workDataOf
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import uk.tsundokus.core.domain.preferences.ReminderCategory
 import java.time.Clock
 import java.util.concurrent.TimeUnit
 
@@ -27,6 +28,8 @@ internal data class StoredReminder(
     val title: String,
     val body: String,
     val deepLink: String,
+    // Absent from sets stored before reminders had categories.
+    val category: ReminderCategory = ReminderCategory.OVERDUE,
 )
 
 /**
@@ -62,6 +65,7 @@ class WorkManagerReminderScheduler(
                             ReminderWorker.KEY_TITLE to reminder.title,
                             ReminderWorker.KEY_BODY to reminder.body,
                             ReminderWorker.KEY_DEEP_LINK to reminder.deepLink,
+                            ReminderWorker.KEY_CATEGORY to reminder.category.name,
                         ),
                     ).addTag(TAG)
                     .build()
@@ -97,6 +101,6 @@ class WorkManagerReminderScheduler(
     }
 }
 
-private fun Reminder.toStored() = StoredReminder(id, date, title, body, deepLink)
+private fun Reminder.toStored() = StoredReminder(id, date, title, body, deepLink, category)
 
-private fun StoredReminder.toReminder() = Reminder(id, date, title, body, deepLink)
+private fun StoredReminder.toReminder() = Reminder(id, date, title, body, deepLink, category)

@@ -211,8 +211,6 @@
     <string name="reminder_overdue_body_estimated">După livrările tale anterioare, era așteptată în jurul datei de %1$s. Atinge ca să raportezi o întârziere sau s-o marchezi ca primită.</string>
     <string name="reminder_delayed_title">%1$s trebuia să sosească azi</string>
     <string name="reminder_delayed_body">Livrarea a fost mutată pe azi. Atinge ca să verifici.</string>
-    <string name="reminder_channel_name">Mementouri</string>
-    <string name="reminder_channel_description">Comenzi întârziate sau care au ajuns la noua dată de livrare</string>
     <plurals name="series_volumes">
         <item quantity="one">%1$d volum</item>
         <item quantity="few">%1$d volume</item>
