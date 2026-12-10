@@ -113,4 +113,8 @@
     <string name="settings_reminders_time_cancel">Cancel</string>
     <string name="settings_reminders_blocked">Notifications are turned off for Tsundoku.</string>
     <string name="settings_reminders_open_settings">Open settings</string>
+    <string name="settings_reminders_new_volumes">New volumes announced</string>
+    <string name="settings_reminders_new_volumes_caption">The morning after a publisher announces one for your series</string>
+    <string name="settings_reminders_out_this_month">Out this month</string>
+    <string name="settings_reminders_out_this_month_caption">On the 1st, for announced volumes you haven't ordered</string>
 </resources>

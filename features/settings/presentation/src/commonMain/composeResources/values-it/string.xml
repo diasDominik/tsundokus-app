@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Annulla</string>
     <string name="settings_reminders_blocked">Le notifiche di Tsundoku sono disattivate.</string>
     <string name="settings_reminders_open_settings">Apri impostazioni</string>
+    <string name="settings_reminders_new_volumes">Nuovi volumi annunciati</string>
+    <string name="settings_reminders_new_volumes_caption">La mattina dopo l'annuncio di un volume delle tue serie</string>
+    <string name="settings_reminders_out_this_month">Esce questo mese</string>
+    <string name="settings_reminders_out_this_month_caption">Il giorno 1, per i volumi annunciati che non hai ordinato</string>
 </resources>

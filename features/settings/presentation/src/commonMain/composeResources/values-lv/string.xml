@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Atcelt</string>
     <string name="settings_reminders_blocked">Tsundoku paziņojumi ir izslēgti.</string>
     <string name="settings_reminders_open_settings">Atvērt iestatījumus</string>
+    <string name="settings_reminders_new_volumes">Paziņoti jauni sējumi</string>
+    <string name="settings_reminders_new_volumes_caption">Rītā pēc tam, kad izdevējs paziņo tavas sērijas sējumu</string>
+    <string name="settings_reminders_out_this_month">Iznāk šomēnes</string>
+    <string name="settings_reminders_out_this_month_caption">1. datumā par paziņotajiem sējumiem, ko neesi pasūtījis</string>
 </resources>

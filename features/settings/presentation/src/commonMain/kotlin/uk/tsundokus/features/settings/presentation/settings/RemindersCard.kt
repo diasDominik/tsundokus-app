@@ -29,7 +29,11 @@ import tsundokuapp.features.settings.presentation.generated.resources.settings_r
 import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_delayed
 import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_delayed_caption
 import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_enabled
+import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_new_volumes
+import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_new_volumes_caption
 import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_open_settings
+import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_out_this_month
+import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_out_this_month_caption
 import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_overdue
 import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_overdue_caption
 import tsundokuapp.features.settings.presentation.generated.resources.settings_reminders_time
@@ -94,6 +98,18 @@ internal fun RemindersCard(
                     caption = stringResource(Res.string.settings_reminders_delayed_caption),
                     checked = reminders.delayedDateReached,
                     onCheckedChange = { onAction(SettingsAction.SetDelayedDateReminders(it)) },
+                )
+                SwitchRow(
+                    title = stringResource(Res.string.settings_reminders_new_volumes),
+                    caption = stringResource(Res.string.settings_reminders_new_volumes_caption),
+                    checked = reminders.newVolumes,
+                    onCheckedChange = { onAction(SettingsAction.SetNewVolumeReminders(it)) },
+                )
+                SwitchRow(
+                    title = stringResource(Res.string.settings_reminders_out_this_month),
+                    caption = stringResource(Res.string.settings_reminders_out_this_month_caption),
+                    checked = reminders.outThisMonth,
+                    onCheckedChange = { onAction(SettingsAction.SetOutThisMonthReminders(it)) },
                 )
                 ReminderTimeRow(
                     hour = reminders.hour,

@@ -19,8 +19,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -43,6 +45,10 @@ import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.parameter.parametersOf
 import tsundokuapp.features.orders.presentation.generated.resources.Res
+import tsundokuapp.features.orders.presentation.generated.resources.series_detail_announced
+import tsundokuapp.features.orders.presentation.generated.resources.series_detail_announced_order
+import tsundokuapp.features.orders.presentation.generated.resources.series_detail_announced_out
+import tsundokuapp.features.orders.presentation.generated.resources.series_detail_announced_volume
 import tsundokuapp.features.orders.presentation.generated.resources.series_detail_extras
 import tsundokuapp.features.orders.presentation.generated.resources.series_detail_gone
 import tsundokuapp.features.orders.presentation.generated.resources.series_detail_order_next
@@ -55,6 +61,8 @@ import tsundokuapp.features.orders.presentation.generated.resources.series_volum
 import uk.tsundokus.core.designsystem.buttons.TsundokuButton
 import uk.tsundokus.core.designsystem.preview.PreviewThemes
 import uk.tsundokus.core.designsystem.theme.TsundokuTheme
+import uk.tsundokus.core.domain.preferences.AppCurrency
+import uk.tsundokus.features.orders.domain.announcements.AnnouncedVolume
 import uk.tsundokus.features.orders.domain.dates.todayIso
 import uk.tsundokus.features.orders.domain.models.Order
 import uk.tsundokus.features.orders.domain.models.OrderStatus
@@ -69,7 +77,9 @@ import uk.tsundokus.features.orders.presentation.components.BookCover
 import uk.tsundokus.features.orders.presentation.components.EmptyState
 import uk.tsundokus.features.orders.presentation.components.OrderRow
 import uk.tsundokus.features.orders.presentation.components.accentColor
+import uk.tsundokus.features.orders.presentation.components.amountLabel
 import uk.tsundokus.features.orders.presentation.components.containerColor
+import uk.tsundokus.features.orders.presentation.components.fmtMonth
 import uk.tsundokus.features.orders.presentation.components.fullLabelRes
 import uk.tsundokus.features.orders.presentation.components.labelRes
 import uk.tsundokus.features.orders.presentation.components.onContainerColor
@@ -101,8 +111,10 @@ fun SeriesDetailRoot(
         else -> {
             SeriesDetailScreen(
                 series = series,
+                announced = state.announced,
                 onOpenOrder = onOpenOrder,
                 onOrderVolume = { onOrderVolume(series.nextOrderPrefill()) },
+                onOrderAnnounced = { volume -> onOrderVolume(series.announcedOrderPrefill(volume)) },
                 modifier = modifier,
             )
         }
@@ -123,12 +135,37 @@ internal fun Series.nextOrderPrefill(): OrderPrefill {
     )
 }
 
+// The user's spelling of the publisher stays; the DNB's only fills a series without one.
+internal fun Series.announcedOrderPrefill(volume: AnnouncedVolume): OrderPrefill {
+    val details = this.details
+    val listPrice = volume.price
+    val listCurrency = volume.currency
+    val priced = listPrice != null && listCurrency != null
+    return OrderPrefill(
+        title = title,
+        author = details.author,
+        publisher = details.publisher.ifBlank { volume.publisher.orEmpty() },
+        store = details.store,
+        volume = volumeLabel(volume.number),
+        isbn = volume.isbn.orEmpty(),
+        currencyCode = if (priced) listCurrency.code else details.currency.code,
+        price =
+            if (priced) {
+                formatAmount(listPrice, listCurrency.decimals)
+            } else {
+                details.price?.let { formatAmount(it, details.currency.decimals) }.orEmpty()
+            },
+    )
+}
+
 @Composable
 private fun SeriesDetailScreen(
     series: Series,
     onOpenOrder: (String) -> Unit,
     onOrderVolume: () -> Unit,
     modifier: Modifier = Modifier,
+    announced: List<AnnouncedVolume> = emptyList(),
+    onOrderAnnounced: (AnnouncedVolume) -> Unit = {},
 ) {
     Box(
         modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()),
@@ -146,13 +183,17 @@ private fun SeriesDetailScreen(
             } else {
                 SectionTitle(stringResource(Res.string.series_detail_volumes))
                 VolumeStrip(series = series, onOpenOrder = onOpenOrder)
+                if (announced.isNotEmpty()) {
+                    AnnouncedVolumes(volumes = announced, onOrder = onOrderAnnounced)
+                }
                 if (series.extras.isNotEmpty()) {
                     SectionTitle(stringResource(Res.string.series_detail_extras))
                     series.extras.forEach { order ->
                         OrderRow(order = order, today = todayIso(), onClick = { onOpenOrder(order.id) })
                     }
                 }
-                series.nextVolume?.let { next ->
+                // An announced next volume has its own Order on its card.
+                series.nextVolume?.takeIf { next -> announced.none { it.number == next } }?.let { next ->
                     TsundokuButton(
                         text = stringResource(Res.string.series_detail_order_next, next),
                         onClick = onOrderVolume,
@@ -189,6 +230,57 @@ private fun SeriesHeader(series: Series) {
             SeriesSummary(series)
         }
     }
+}
+
+@Composable
+private fun AnnouncedVolumes(
+    volumes: List<AnnouncedVolume>,
+    onOrder: (AnnouncedVolume) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionTitle(stringResource(Res.string.series_detail_announced))
+        volumes.forEach { volume -> AnnouncedVolumeCard(volume = volume, onOrder = { onOrder(volume) }) }
+    }
+}
+
+@Composable
+private fun AnnouncedVolumeCard(
+    volume: AnnouncedVolume,
+    onOrder: () -> Unit,
+) {
+    OutlinedCard(
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        // The button carries 12 dp of its own padding: 4 more makes the right edge match the left.
+        Row(
+            modifier = Modifier.padding(start = 16.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(Res.string.series_detail_announced_volume, volume.number),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    text = announcedMeta(volume),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            TextButton(onClick = onOrder) {
+                Text(stringResource(Res.string.series_detail_announced_order))
+            }
+        }
+    }
+}
+
+@Composable
+internal fun announcedMeta(volume: AnnouncedVolume): String {
+    val month = volume.releaseMonth?.let(::fmtMonth) ?: stringResource(Res.string.series_detail_announced_out)
+    val price = volume.price?.let { amount -> volume.currency?.let { amountLabel(amount, it) } }
+    return listOfNotNull(month, price).joinToString(" · ")
 }
 
 @Composable
@@ -394,7 +486,22 @@ private fun SeriesDetailScreenPreview() {
         }
     TsundokuTheme {
         Surface {
-            SeriesDetailScreen(series = orders.toSeries().single(), onOpenOrder = {}, onOrderVolume = {})
+            SeriesDetailScreen(
+                series = orders.toSeries().single(),
+                onOpenOrder = {},
+                onOrderVolume = {},
+                announced =
+                    listOf(
+                        AnnouncedVolume(
+                            seriesKey = "onepiece",
+                            number = 9,
+                            title = "One Piece 9",
+                            releaseMonth = "2027-02",
+                            price = 7.5,
+                            currency = AppCurrency.EUR,
+                        ),
+                    ),
+            )
         }
     }
 }

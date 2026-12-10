@@ -380,4 +380,17 @@
         <item quantity="one">ältester seit %1$d Tag</item>
         <item quantity="other">ältester seit %1$d Tagen</item>
     </plurals>
+    <string name="nav_coming_up">Demnächst</string>
+    <string name="series_detail_announced">Angekündigt</string>
+    <string name="series_detail_announced_volume">Bd. %1$d</string>
+    <string name="series_detail_announced_out">Erschienen</string>
+    <string name="series_detail_announced_order">Bestellen</string>
+    <string name="coming_up_out">Schon erschienen</string>
+    <string name="coming_up_empty_title">Noch nichts angekündigt</string>
+    <string name="coming_up_empty_caption">Neue Bände deiner Reihen erscheinen hier, sobald ein Verlag sie ankündigt. Nur deutsche Ausgaben.</string>
+    <string name="reminder_announced_title">%1$s Bd. %2$d angekündigt</string>
+    <string name="reminder_announced_body">Geplant für %1$s. Tippe, um die Reihe zu sehen.</string>
+    <string name="reminder_announced_body_out">Schon erschienen. Tippe, um die Reihe zu sehen.</string>
+    <string name="reminder_out_title">%1$s Bd. %2$d erscheint diesen Monat</string>
+    <string name="reminder_out_body">Du hast ihn noch nicht bestellt. Tippe, um die Reihe zu sehen.</string>
 </resources>

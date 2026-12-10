@@ -402,4 +402,17 @@
         <item quantity="one">vecākais %1$d d.</item>
         <item quantity="other">vecākais %1$d d.</item>
     </plurals>
+    <string name="nav_coming_up">Drīzumā</string>
+    <string name="series_detail_announced">Paziņoti</string>
+    <string name="series_detail_announced_volume">%1$d. sējums</string>
+    <string name="series_detail_announced_out">Iznācis</string>
+    <string name="series_detail_announced_order">Pasūtīt</string>
+    <string name="coming_up_out">Jau iznākuši</string>
+    <string name="coming_up_empty_title">Vēl nekas nav paziņots</string>
+    <string name="coming_up_empty_caption">Tavu sēriju jaunie sējumi parādīsies šeit, tiklīdz izdevējs tos paziņos. Tikai vācu izdevumi.</string>
+    <string name="reminder_announced_title">%1$s %2$d. sējums paziņots</string>
+    <string name="reminder_announced_body">Plānots: %1$s. Pieskaries, lai skatītu sēriju.</string>
+    <string name="reminder_announced_body_out">Jau iznācis. Pieskaries, lai skatītu sēriju.</string>
+    <string name="reminder_out_title">%1$s %2$d. sējums iznāk šomēnes</string>
+    <string name="reminder_out_body">Tu to vēl neesi pasūtījis. Pieskaries, lai skatītu sēriju.</string>
 </resources>

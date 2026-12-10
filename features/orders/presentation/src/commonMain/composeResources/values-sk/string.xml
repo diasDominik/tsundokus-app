@@ -424,4 +424,17 @@
         <item quantity="many">najstarší %1$d dňa</item>
         <item quantity="other">najstarší %1$d dní</item>
     </plurals>
+    <string name="nav_coming_up">Pripravujeme</string>
+    <string name="series_detail_announced">Ohlásené</string>
+    <string name="series_detail_announced_volume">Zv. %1$d</string>
+    <string name="series_detail_announced_out">Vyšlo</string>
+    <string name="series_detail_announced_order">Objednať</string>
+    <string name="coming_up_out">Už vyšlo</string>
+    <string name="coming_up_empty_title">Zatiaľ nič ohlásené</string>
+    <string name="coming_up_empty_caption">Nové zväzky tvojich sérií sa tu zobrazia, keď ich vydavateľ ohlási. Iba nemecké vydania.</string>
+    <string name="reminder_announced_title">%1$s zv. %2$d ohlásený</string>
+    <string name="reminder_announced_body">Plánovaný na %1$s. Ťukni pre zobrazenie série.</string>
+    <string name="reminder_announced_body_out">Už vyšiel. Ťukni pre zobrazenie série.</string>
+    <string name="reminder_out_title">%1$s zv. %2$d vychádza tento mesiac</string>
+    <string name="reminder_out_body">Ešte si ho neobjednal(a). Ťukni pre zobrazenie série.</string>
 </resources>

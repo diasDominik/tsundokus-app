@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Annuleren</string>
     <string name="settings_reminders_blocked">Meldingen voor Tsundoku staan uit.</string>
     <string name="settings_reminders_open_settings">Instellingen openen</string>
+    <string name="settings_reminders_new_volumes">Nieuwe delen aangekondigd</string>
+    <string name="settings_reminders_new_volumes_caption">De ochtend nadat een uitgever er een van je series aankondigt</string>
+    <string name="settings_reminders_out_this_month">Verschijnt deze maand</string>
+    <string name="settings_reminders_out_this_month_caption">Op de 1e, voor aangekondigde delen die je niet hebt besteld</string>
 </resources>

@@ -2,11 +2,7 @@ package uk.tsundokus.features.orders.presentation.addeditorder
 
 import kotlinx.serialization.Serializable
 
-/**
- * What a new order starts filled in with — the next volume of a series, say. Part of the `AddOrder`
- * route, so it survives process death; [currencyCode] is an ISO 4217 code and [price] is as the form
- * shows it, in that currency.
- */
+// Part of the `AddOrder` route, so it survives process death.
 @Serializable
 data class OrderPrefill(
     val title: String = "",
@@ -16,4 +12,5 @@ data class OrderPrefill(
     val volume: String = "",
     val currencyCode: String = "",
     val price: String = "",
+    val isbn: String = "",
 )

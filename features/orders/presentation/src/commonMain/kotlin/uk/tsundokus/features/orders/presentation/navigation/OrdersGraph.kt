@@ -9,6 +9,7 @@ import kotlinx.serialization.modules.subclass
 import uk.tsundokus.core.presentation.util.SnackbarController
 import uk.tsundokus.features.orders.presentation.addeditorder.AddEditOrderArgs
 import uk.tsundokus.features.orders.presentation.addeditorder.AddEditOrderRoot
+import uk.tsundokus.features.orders.presentation.comingup.ComingUpRoot
 import uk.tsundokus.features.orders.presentation.export.ExportRoot
 import uk.tsundokus.features.orders.presentation.orderdetail.OrderDetailRoot
 import uk.tsundokus.features.orders.presentation.orderslist.OrdersListRoot
@@ -26,6 +27,7 @@ val ordersSerializersModule =
             subclass(ReadingList::class)
             subclass(SeriesList::class)
             subclass(SeriesDetail::class)
+            subclass(ComingUp::class)
             subclass(Stats::class)
             subclass(ExportOrders::class)
             subclass(OrderDetail::class)
@@ -74,8 +76,13 @@ fun EntryProviderScope<NavKey>.ordersGraph(
             onOpenSeries = onOpenSeries,
             onOpenOrder = onOpenOrder,
             onOrderVolume = { prefill -> onAddOrder(AddOrder(prefill = prefill)) },
+            onOpenComingUp = { backStack.add(ComingUp) },
             snackbar = snackbar,
         )
+    }
+
+    entry<ComingUp> {
+        ComingUpRoot(onOpenSeries = onOpenSeries)
     }
 
     entry<Stats> {

@@ -106,6 +106,14 @@ class SettingsViewModel(
                 }
             }
 
+            is SettingsAction.SetNewVolumeReminders -> {
+                updateReminders { it.copy(newVolumes = action.enabled) }
+            }
+
+            is SettingsAction.SetOutThisMonthReminders -> {
+                updateReminders { it.copy(outThisMonth = action.enabled) }
+            }
+
             is SettingsAction.SetReminderTime -> {
                 updateReminders {
                     it.copy(

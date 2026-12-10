@@ -424,4 +424,17 @@
         <item quantity="few">najstarejši %1$d dni</item>
         <item quantity="other">najstarejši %1$d dni</item>
     </plurals>
+    <string name="nav_coming_up">Kmalu</string>
+    <string name="series_detail_announced">Napovedano</string>
+    <string name="series_detail_announced_volume">Zv. %1$d</string>
+    <string name="series_detail_announced_out">Izšlo</string>
+    <string name="series_detail_announced_order">Naroči</string>
+    <string name="coming_up_out">Že izšlo</string>
+    <string name="coming_up_empty_title">Še nič napovedanega</string>
+    <string name="coming_up_empty_caption">Novi zvezki tvojih serij se prikažejo tukaj, ko jih založnik napove. Samo nemške izdaje.</string>
+    <string name="reminder_announced_title">%1$s zv. %2$d napovedan</string>
+    <string name="reminder_announced_body">Načrtovano za %1$s. Tapni za ogled serije.</string>
+    <string name="reminder_announced_body_out">Že izšel. Tapni za ogled serije.</string>
+    <string name="reminder_out_title">%1$s zv. %2$d izide ta mesec</string>
+    <string name="reminder_out_body">Še ga nisi naročil(a). Tapni za ogled serije.</string>
 </resources>

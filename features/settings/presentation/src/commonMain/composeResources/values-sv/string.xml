@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Avbryt</string>
     <string name="settings_reminders_blocked">Aviseringar för Tsundoku är avstängda.</string>
     <string name="settings_reminders_open_settings">Öppna inställningar</string>
+    <string name="settings_reminders_new_volumes">Nya volymer aviserade</string>
+    <string name="settings_reminders_new_volumes_caption">Morgonen efter att ett förlag aviserat en i dina serier</string>
+    <string name="settings_reminders_out_this_month">Kommer ut den här månaden</string>
+    <string name="settings_reminders_out_this_month_caption">Den 1:a, för aviserade volymer du inte har beställt</string>
 </resources>

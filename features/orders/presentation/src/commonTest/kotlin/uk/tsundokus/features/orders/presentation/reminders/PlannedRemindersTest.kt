@@ -1,6 +1,7 @@
 package uk.tsundokus.features.orders.presentation.reminders
 
 import uk.tsundokus.core.domain.preferences.ReminderSettings
+import uk.tsundokus.features.orders.domain.announcements.AnnouncedVolume
 import uk.tsundokus.features.orders.domain.models.Order
 import uk.tsundokus.features.orders.domain.models.OrderStatus
 import kotlin.test.Test
@@ -224,5 +225,76 @@ class PlannedRemindersTest {
 
         assertEquals(MAX_REMINDERS, planned.size)
         assertEquals(planned.sortedBy { it.date }, planned)
+    }
+
+    @Test
+    fun `an announced volume is news on its date and a nudge on the 1st of its month`() {
+        val orders = listOf(order("113", OrderStatus.RECEIVED))
+        val announced =
+            listOf(
+                AnnouncedVolume(
+                    "onepiece",
+                    114,
+                    "One Piece 114",
+                    releaseMonth = "2027-02",
+                    notifyOn = "2026-10-02",
+                ),
+            )
+
+        val planned = plannedReminders(orders, ON, TODAY, announced)
+
+        assertEquals(
+            listOf(
+                Triple("announced-onepiece-114", ReminderKind.NEW_VOLUME_ANNOUNCED, "2026-10-02"),
+                Triple("out-onepiece-114", ReminderKind.OUT_THIS_MONTH, "2027-02-01"),
+            ),
+            planned.map { Triple(it.id, it.kind, it.date) },
+        )
+        assertEquals("onepiece", planned.first().seriesKey)
+    }
+
+    @Test
+    fun `an ordered volume and switched off kinds get no announcement reminders`() {
+        val announced =
+            listOf(
+                AnnouncedVolume(
+                    "onepiece",
+                    114,
+                    "One Piece 114",
+                    releaseMonth = "2027-02",
+                    notifyOn = "2026-10-02",
+                ),
+            )
+
+        val ordered =
+            plannedReminders(listOf(order("114", OrderStatus.SHIPPED)), ON.copy(overdue = false), TODAY, announced)
+        val off =
+            plannedReminders(
+                listOf(order("113", OrderStatus.RECEIVED)),
+                ON.copy(newVolumes = false, outThisMonth = false),
+                TODAY,
+                announced,
+            )
+
+        assertEquals(emptyList(), ordered)
+        assertEquals(emptyList(), off)
+    }
+
+    @Test
+    fun `news that would come in the month it is out leaves only the nudge`() {
+        val announced =
+            listOf(
+                AnnouncedVolume(
+                    "onepiece",
+                    114,
+                    "One Piece 114",
+                    releaseMonth = "2026-11",
+                    notifyOn = "2026-11-01",
+                ),
+            )
+
+        val planned = plannedReminders(listOf(order("113", OrderStatus.RECEIVED)), ON, TODAY, announced)
+
+        assertEquals(listOf(ReminderKind.OUT_THIS_MONTH), planned.map { it.kind })
     }
 }

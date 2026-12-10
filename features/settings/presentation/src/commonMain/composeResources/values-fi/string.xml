@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Peruuta</string>
     <string name="settings_reminders_blocked">Tsundokun ilmoitukset on poistettu käytöstä.</string>
     <string name="settings_reminders_open_settings">Avaa asetukset</string>
+    <string name="settings_reminders_new_volumes">Uusia osia ilmoitettu</string>
+    <string name="settings_reminders_new_volumes_caption">Aamulla sen jälkeen, kun kustantaja ilmoittaa sarjasi uudesta osasta</string>
+    <string name="settings_reminders_out_this_month">Ilmestyy tässä kuussa</string>
+    <string name="settings_reminders_out_this_month_caption">Kuun 1. päivänä ilmoitetuista osista, joita et ole tilannut</string>
 </resources>

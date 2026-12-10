@@ -380,4 +380,17 @@
         <item quantity="one">äldsta %1$d dag</item>
         <item quantity="other">äldsta %1$d dagar</item>
     </plurals>
+    <string name="nav_coming_up">Kommande</string>
+    <string name="series_detail_announced">Aviserade</string>
+    <string name="series_detail_announced_volume">Vol. %1$d</string>
+    <string name="series_detail_announced_out">Utkommen</string>
+    <string name="series_detail_announced_order">Beställ</string>
+    <string name="coming_up_out">Redan utkomna</string>
+    <string name="coming_up_empty_title">Inget aviserat än</string>
+    <string name="coming_up_empty_caption">Nya volymer i dina serier visas här så snart ett förlag aviserar dem. Endast tyska utgåvor.</string>
+    <string name="reminder_announced_title">%1$s vol. %2$d aviserad</string>
+    <string name="reminder_announced_body">Planerad till %1$s. Tryck för att se serien.</string>
+    <string name="reminder_announced_body_out">Redan utkommen. Tryck för att se serien.</string>
+    <string name="reminder_out_title">%1$s vol. %2$d kommer ut den här månaden</string>
+    <string name="reminder_out_body">Du har inte beställt den än. Tryck för att se serien.</string>
 </resources>

@@ -380,4 +380,17 @@
         <item quantity="one">vanim %1$d p</item>
         <item quantity="other">vanim %1$d p</item>
     </plurals>
+    <string name="nav_coming_up">Tulekul</string>
+    <string name="series_detail_announced">Välja kuulutatud</string>
+    <string name="series_detail_announced_volume">Köide %1$d</string>
+    <string name="series_detail_announced_out">Ilmunud</string>
+    <string name="series_detail_announced_order">Telli</string>
+    <string name="coming_up_out">Juba ilmunud</string>
+    <string name="coming_up_empty_title">Veel pole midagi välja kuulutatud</string>
+    <string name="coming_up_empty_caption">Sinu sarjade uued köited ilmuvad siia, kui kirjastus need välja kuulutab. Ainult saksakeelsed väljaanded.</string>
+    <string name="reminder_announced_title">%1$s köide %2$d välja kuulutatud</string>
+    <string name="reminder_announced_body">Plaanitud: %1$s. Puuduta sarja nägemiseks.</string>
+    <string name="reminder_announced_body_out">Juba ilmunud. Puuduta sarja nägemiseks.</string>
+    <string name="reminder_out_title">%1$s köide %2$d ilmub sel kuul</string>
+    <string name="reminder_out_body">Sa pole seda veel tellinud. Puuduta sarja nägemiseks.</string>
 </resources>

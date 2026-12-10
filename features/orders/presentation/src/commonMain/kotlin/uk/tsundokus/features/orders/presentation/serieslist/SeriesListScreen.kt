@@ -49,6 +49,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 import tsundokuapp.features.orders.presentation.generated.resources.Res
+import tsundokuapp.features.orders.presentation.generated.resources.nav_coming_up
 import tsundokuapp.features.orders.presentation.generated.resources.orders_list_clear_search_cd
 import tsundokuapp.features.orders.presentation.generated.resources.series_detail_placeholder_caption
 import tsundokuapp.features.orders.presentation.generated.resources.series_detail_placeholder_title
@@ -88,6 +89,7 @@ fun SeriesListRoot(
     onOpenSeries: (String) -> Unit,
     onOpenOrder: (String) -> Unit,
     onOrderVolume: (OrderPrefill) -> Unit,
+    onOpenComingUp: () -> Unit,
     snackbar: SnackbarController,
     viewModel: SeriesListViewModel = koinViewModel(),
 ) {
@@ -105,6 +107,7 @@ fun SeriesListRoot(
         onOpenSeries = onOpenSeries,
         onOpenOrder = onOpenOrder,
         onOrderVolume = onOrderVolume,
+        onOpenComingUp = onOpenComingUp,
     )
 }
 
@@ -119,6 +122,7 @@ private fun SeriesListScreen(
     onOpenSeries: (String) -> Unit,
     onOpenOrder: (String) -> Unit,
     onOrderVolume: (OrderPrefill) -> Unit,
+    onOpenComingUp: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val isExpanded =
@@ -130,6 +134,7 @@ private fun SeriesListScreen(
                     state = state,
                     onAction = onAction,
                     onSeriesClick = { key -> onAction(SeriesListAction.OnSeriesSelected(key)) },
+                    onOpenComingUp = onOpenComingUp,
                     showSelection = true,
                 )
             }
@@ -157,7 +162,12 @@ private fun SeriesListScreen(
     } else {
         Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             Column(modifier = Modifier.widthIn(max = LIST_MAX_WIDTH).fillMaxSize()) {
-                SeriesListContent(state = state, onAction = onAction, onSeriesClick = onOpenSeries)
+                SeriesListContent(
+                    state = state,
+                    onAction = onAction,
+                    onSeriesClick = onOpenSeries,
+                    onOpenComingUp = onOpenComingUp,
+                )
             }
         }
     }
@@ -171,6 +181,7 @@ private fun SeriesListContent(
     state: SeriesListState,
     onAction: (SeriesListAction) -> Unit,
     onSeriesClick: (String) -> Unit,
+    onOpenComingUp: () -> Unit,
     // Only beside a detail pane does a highlighted row mean anything: it is the one shown there.
     showSelection: Boolean = false,
 ) {
@@ -182,6 +193,13 @@ private fun SeriesListContent(
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
             )
+            IconButton(onClick = onOpenComingUp) {
+                Icon(
+                    TsundokuIcons.CalendarToday,
+                    contentDescription = stringResource(Res.string.nav_coming_up),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             SortMenu(state = state, onAction = onAction)
         }
         OutlinedTextField(
@@ -439,6 +457,7 @@ private fun SeriesListScreenPreview() {
                 onOpenSeries = {},
                 onOpenOrder = {},
                 onOrderVolume = {},
+                onOpenComingUp = {},
             )
         }
     }

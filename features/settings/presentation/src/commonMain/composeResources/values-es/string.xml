@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Cancelar</string>
     <string name="settings_reminders_blocked">Las notificaciones de Tsundoku están desactivadas.</string>
     <string name="settings_reminders_open_settings">Abrir ajustes</string>
+    <string name="settings_reminders_new_volumes">Nuevos tomos anunciados</string>
+    <string name="settings_reminders_new_volumes_caption">La mañana después de que una editorial anuncie uno de tus series</string>
+    <string name="settings_reminders_out_this_month">Sale este mes</string>
+    <string name="settings_reminders_out_this_month_caption">El día 1, para tomos anunciados que no has pedido</string>
 </resources>

@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Atšaukti</string>
     <string name="settings_reminders_blocked">„Tsundoku“ pranešimai išjungti.</string>
     <string name="settings_reminders_open_settings">Atidaryti nustatymus</string>
+    <string name="settings_reminders_new_volumes">Paskelbti nauji tomai</string>
+    <string name="settings_reminders_new_volumes_caption">Rytą po to, kai leidėjas paskelbia jūsų serijos tomą</string>
+    <string name="settings_reminders_out_this_month">Išeina šį mėnesį</string>
+    <string name="settings_reminders_out_this_month_caption">1-ąją dieną apie paskelbtus tomus, kurių neužsakėte</string>
 </resources>

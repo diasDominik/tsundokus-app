@@ -16,6 +16,7 @@ import tsundokuapp.features.orders.presentation.generated.resources.order_row_re
 import tsundokuapp.features.orders.presentation.generated.resources.order_row_releases
 import uk.tsundokus.core.domain.preferences.AppCurrency
 import uk.tsundokus.core.presentation.date.formatMediumDate
+import uk.tsundokus.core.presentation.date.formatShortMonthYear
 import uk.tsundokus.features.orders.domain.models.Order
 import uk.tsundokus.features.orders.domain.models.OrderStatus
 import uk.tsundokus.features.orders.domain.models.formatAmount
@@ -37,6 +38,14 @@ fun fmtDate(iso: String): String {
     val day = parts[2].toIntOrNull() ?: return iso
     if (month !in 1..12 || day !in 1..31) return iso
     return formatMediumDate(year, month, day)
+}
+
+fun fmtMonth(yearMonth: String): String? {
+    val parts = yearMonth.split('-')
+    if (parts.size != 2) return null
+    val year = parts[0].toIntOrNull() ?: return null
+    val month = parts[1].toIntOrNull()?.takeIf { it in 1..12 } ?: return null
+    return formatShortMonthYear(year, month)
 }
 
 /** Put before a date that is estimated rather than known: a symbol, not translated copy. */

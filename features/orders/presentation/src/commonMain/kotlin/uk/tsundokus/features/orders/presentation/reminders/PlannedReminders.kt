@@ -1,10 +1,14 @@
 package uk.tsundokus.features.orders.presentation.reminders
 
 import uk.tsundokus.core.domain.preferences.ReminderSettings
+import uk.tsundokus.features.orders.domain.announcements.AnnouncedVolume
+import uk.tsundokus.features.orders.domain.announcements.UpcomingVolume
+import uk.tsundokus.features.orders.domain.announcements.upcomingVolumes
 import uk.tsundokus.features.orders.domain.dates.isoPlusDays
 import uk.tsundokus.features.orders.domain.dates.parseIsoDate
 import uk.tsundokus.features.orders.domain.models.Order
 import uk.tsundokus.features.orders.domain.models.OrderStatus
+import uk.tsundokus.features.orders.domain.series.toSeries
 import uk.tsundokus.features.orders.domain.stats.ShippingTimes
 import uk.tsundokus.features.orders.domain.stats.shippingTimes
 
@@ -14,6 +18,10 @@ enum class ReminderKind {
 
     /** A delayed order's new date has come round. */
     DELAYED_DATE_REACHED,
+
+    NEW_VOLUME_ANNOUNCED,
+
+    OUT_THIS_MONTH,
 }
 
 /** A reminder to show on [date] (ISO `yyyy-MM-dd`), before its words are filled in. */
@@ -29,6 +37,9 @@ data class PlannedReminder(
     val expectedDate: String,
     /** [expectedDate] was estimated from past deliveries, the order having no ETA of its own. */
     val isEstimate: Boolean = false,
+    val seriesKey: String = "",
+    val volumeNumber: Int = 0,
+    val releaseMonth: String = "",
 )
 
 /** How long after the expected date an order counts as overdue: a day or two late is normal post. */
@@ -51,13 +62,17 @@ fun plannedReminders(
     orders: List<Order>,
     settings: ReminderSettings,
     todayUtc: String,
+    announced: List<AnnouncedVolume> = emptyList(),
 ): List<PlannedReminder> {
     if (!settings.enabled) return emptyList()
     val earliest = isoPlusDays(todayUtc, -1) ?: todayUtc
     val shippingTimes = orders.shippingTimes()
-    return orders
-        .filter { it.status in STILL_COMING }
-        .flatMap { order -> remindersFor(order, settings, shippingTimes) }
+    val forOrders =
+        orders
+            .filter { it.status in STILL_COMING }
+            .flatMap { order -> remindersFor(order, settings, shippingTimes) }
+    val forAnnounced = upcomingVolumes(orders.toSeries(), announced).flatMap { remindersFor(it, settings) }
+    return (forOrders + forAnnounced)
         .filter { it.date >= earliest }
         .sortedWith(compareBy(PlannedReminder::date, PlannedReminder::id))
         .take(MAX_REMINDERS)
@@ -108,5 +123,38 @@ private fun remindersFor(
                     date,
                 )
             },
+    )
+}
+
+// When the news would come on or after the 1st, the reminder on the 1st says it all.
+private fun remindersFor(
+    upcoming: UpcomingVolume,
+    settings: ReminderSettings,
+): List<PlannedReminder> {
+    val (series, volume) = upcoming
+    val monthStart = volume.releaseMonthStart?.takeIf { parseIsoDate(it) != null }
+
+    fun reminder(
+        kind: ReminderKind,
+        prefix: String,
+        date: String,
+    ) = PlannedReminder(
+        id = "$prefix-${series.key}-${volume.number}",
+        orderId = "",
+        kind = kind,
+        date = date,
+        orderLabel = series.title,
+        expectedDate = monthStart.orEmpty(),
+        seriesKey = series.key,
+        volumeNumber = volume.number,
+        releaseMonth = volume.releaseMonth.orEmpty(),
+    )
+    return listOfNotNull(
+        volume.notifyOn
+            ?.takeIf { settings.newVolumes && (monthStart == null || it < monthStart) }
+            ?.let { reminder(ReminderKind.NEW_VOLUME_ANNOUNCED, "announced", it) },
+        monthStart
+            ?.takeIf { settings.outThisMonth }
+            ?.let { reminder(ReminderKind.OUT_THIS_MONTH, "out", it) },
     )
 }

@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import kotlinx.serialization.Serializable
 import tsundokuapp.features.orders.presentation.generated.resources.Res
 import tsundokuapp.features.orders.presentation.generated.resources.nav_add_order
+import tsundokuapp.features.orders.presentation.generated.resources.nav_coming_up
 import tsundokuapp.features.orders.presentation.generated.resources.nav_edit_order
 import tsundokuapp.features.orders.presentation.generated.resources.nav_export_orders
 import tsundokuapp.features.orders.presentation.generated.resources.nav_orders
@@ -73,6 +74,12 @@ data object Stats : LoggableNavKey(), TopLevelTab {
 @Serializable
 data class SeriesDetail(val seriesKey: String) : LoggableNavKey(), LoggedIn, ScreenWithTopBar {
     override val topBarTitle: UiText get() = UiText.DynamicString("")
+    override val topBarAction: TopBarAction get() = TopBarAction.Back
+}
+
+@Serializable
+data object ComingUp : LoggableNavKey(), LoggedIn, ScreenWithTopBar {
+    override val topBarTitle: UiText get() = UiText.Resource(Res.string.nav_coming_up)
     override val topBarAction: TopBarAction get() = TopBarAction.Back
 }
 

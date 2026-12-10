@@ -402,4 +402,17 @@
         <item quantity="many">le plus ancien : %1$d jours</item>
         <item quantity="other">le plus ancien : %1$d jours</item>
     </plurals>
+    <string name="nav_coming_up">À venir</string>
+    <string name="series_detail_announced">Annoncés</string>
+    <string name="series_detail_announced_volume">Tome %1$d</string>
+    <string name="series_detail_announced_out">Paru</string>
+    <string name="series_detail_announced_order">Commander</string>
+    <string name="coming_up_out">Déjà parus</string>
+    <string name="coming_up_empty_title">Rien d'annoncé pour l'instant</string>
+    <string name="coming_up_empty_caption">Les nouveaux tomes de vos séries s'affichent ici dès qu'un éditeur les annonce. Éditions allemandes uniquement.</string>
+    <string name="reminder_announced_title">%1$s tome %2$d annoncé</string>
+    <string name="reminder_announced_body">Prévu pour %1$s. Touchez pour voir la série.</string>
+    <string name="reminder_announced_body_out">Déjà paru. Touchez pour voir la série.</string>
+    <string name="reminder_out_title">%1$s tome %2$d sort ce mois-ci</string>
+    <string name="reminder_out_body">Vous ne l'avez pas encore commandé. Touchez pour voir la série.</string>
 </resources>

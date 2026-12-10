@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Zrušit</string>
     <string name="settings_reminders_blocked">Oznámení pro Tsundoku jsou vypnutá.</string>
     <string name="settings_reminders_open_settings">Otevřít nastavení</string>
+    <string name="settings_reminders_new_volumes">Ohlášené nové svazky</string>
+    <string name="settings_reminders_new_volumes_caption">Ráno poté, co nakladatel ohlásí svazek tvé série</string>
+    <string name="settings_reminders_out_this_month">Vychází tento měsíc</string>
+    <string name="settings_reminders_out_this_month_caption">1. dne v měsíci, pro ohlášené svazky, které nemáš objednané</string>
 </resources>

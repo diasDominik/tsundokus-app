@@ -18,6 +18,10 @@ sealed interface SettingsAction {
 
     data class SetDelayedDateReminders(val enabled: Boolean) : SettingsAction
 
+    data class SetNewVolumeReminders(val enabled: Boolean) : SettingsAction
+
+    data class SetOutThisMonthReminders(val enabled: Boolean) : SettingsAction
+
     data class SetReminderTime(
         val hour: Int,
         val minute: Int,

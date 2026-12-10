@@ -89,4 +89,8 @@
     <string name="settings_reminders_time_cancel">Mégse</string>
     <string name="settings_reminders_blocked">A Tsundoku értesítései ki vannak kapcsolva.</string>
     <string name="settings_reminders_open_settings">Beállítások megnyitása</string>
+    <string name="settings_reminders_new_volumes">Új kötetek bejelentve</string>
+    <string name="settings_reminders_new_volumes_caption">A bejelentést követő reggelen, ha egy kiadó új kötetet jelent be a sorozataidból</string>
+    <string name="settings_reminders_out_this_month">Ebben a hónapban jelenik meg</string>
+    <string name="settings_reminders_out_this_month_caption">1-jén a bejelentett, de még meg nem rendelt kötetekről</string>
 </resources>

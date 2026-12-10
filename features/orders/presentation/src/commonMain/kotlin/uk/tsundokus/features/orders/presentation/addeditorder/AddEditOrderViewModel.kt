@@ -80,7 +80,8 @@ private fun initialState(args: AddEditOrderArgs): AddEditOrderState {
     val blank =
         AddEditOrderState(
             isEdit = args.orderId != null,
-            isbn = args.initialIsbn,
+            // Only a scan means the book is in hand, not an announced volume's ISBN.
+            isbn = args.initialIsbn.ifBlank { prefill.isbn },
             title = prefill.title,
             author = prefill.author,
             publisher = prefill.publisher,
@@ -178,8 +179,7 @@ class AddEditOrderViewModel(
                     markPristine()
                 }
             }
-            // Opened from a scan: the ISBN is already here, so fill in the rest straight away.
-            if (args.initialIsbn.isNotBlank()) lookUpBook(delayMillis = 0)
+            if (_state.value.isbn.isNotBlank()) lookUpBook(delayMillis = 0)
         }
     }
 
